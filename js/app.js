@@ -1082,64 +1082,91 @@ memoryForm.addEventListener("submit", async event => {
 ========================================= */
 
 async function loadPhotos() {
-  photosList.innerHTML =
-    '<p class="empty-state">Fotoğraflar yükleniyor...</p>';
+  photosList.innerHTML = '<p class="empty-state">Fotoğraflarımız hazırlanıyor...</p>';
 
-  const { data, error } = await supabaseClient
-    .from("photos")
-    .select("id, created_by, partner_id, storage_path, caption, created_at")
-    .order("created_at", { ascending: false });
+  // Eski fotoğraf tablosu ve yeni ortak medya tablosu birbirinden bağımsız yüklenir.
+  // Eski tablo yoksa/RLS izin vermiyorsa yeni yüklenen fotoğrafları gizlememeliyiz.
+  const [legacyResult, mediaResult] = await Promise.all([
+    supabaseClient.from("photos")
+      .select("id, created_by, partner_id, storage_path, caption, created_at")
+      .order("created_at", { ascending: false }),
+    supabaseClient.from("couple_media")
+      .select("id, created_by, partner_id, media_type, storage_path, caption, media_date, created_at")
+      .order("created_at", { ascending: false })
+  ]);
 
-  if (error) {
-    console.error("Fotoğraflar yüklenemedi:", error.message);
-
-    photosList.innerHTML =
-      '<p class="empty-state">Fotoğraflar yüklenemedi: ' +
-      escapeHtml(error.message) +
-      "</p>";
-    return;
+  const warnings = [];
+  if (legacyResult.error) {
+    console.warn("Eski fotoğraf kayıtları okunamadı:", legacyResult.error.message);
+    warnings.push("Eski albüm kayıtları okunamadı.");
+  }
+  if (mediaResult.error) {
+    console.warn("Yeni medya kayıtları okunamadı:", mediaResult.error.message);
+    warnings.push("Yeni fotoğraf/video kayıtları okunamadı: " + mediaResult.error.message);
   }
 
-  const { data: mediaData, error: mediaError } = await supabaseClient
-    .from("couple_media")
-    .select("id, created_by, partner_id, media_type, storage_path, caption, media_date, created_at")
-    .order("created_at", { ascending: false });
+  const legacyPhotos = legacyResult.data || [];
+  const mediaItems = mediaResult.data || [];
 
-  if (mediaError) console.info("Video ve yeni albüm desteği için özellik SQL dosyası gerekli:", mediaError.message);
-
-  const photoCards = await Promise.all((data || []).map(async photo => {
+  const photoCards = await Promise.all(legacyPhotos.map(async photo => {
     const { data: signedData, error: signedError } = await supabaseClient.storage
       .from(PHOTO_BUCKET).createSignedUrl(photo.storage_path, 3600);
-    if (signedError || !signedData) return "";
+    if (signedError || !signedData?.signedUrl) {
+      console.warn("Eski fotoğraf bağlantısı oluşturulamadı:", signedError?.message);
+      return "";
+    }
     rememberFavoriteItem("photo", photo);
+    const url = escapeHtml(signedData.signedUrl);
+    const caption = escapeHtml(photo.caption || "Bir anımız");
     return `
       <article class="photo-card content-item" id="${escapeHtml(itemDomId("photo", photo.id))}" data-entry-type="photo" data-entry-date="${escapeHtml(String(photo.created_at || "").slice(0, 10))}">
-        <details class="photo-reveal"><summary><img class="photo-thumb" src="${escapeHtml(signedData.signedUrl)}" alt="" loading="lazy"><span>Fotoğrafı tam ekran aç</span></summary><img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(photo.caption || "Bir anımız")}" loading="lazy"><p>${escapeHtml(photo.caption || "♡")}</p></details>
+        <details class="photo-reveal">
+          <summary><img class="photo-thumb" src="${url}" alt="${caption}" loading="lazy"><span>Fotoğrafı tam ekran görüntüle</span></summary>
+          <img src="${url}" alt="${caption}" loading="lazy">
+          <p>${caption}</p>
+        </details>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(photo.created_by))} ekledi · ${escapeHtml(formatDate(photo.created_at))}</span>
         <div class="content-actions">${favoriteButton("photo", photo.id)}${photo.created_by === currentUser?.id ? `<button type="button" data-delete-table="photos" data-delete-type="photo" data-delete-id="${escapeHtml(photo.id)}" data-delete-path="${escapeHtml(photo.storage_path)}" data-delete-bucket="${PHOTO_BUCKET}">Sil</button>` : ""}</div>
       </article>`;
   }));
 
-  const mediaCards = await Promise.all((mediaData || []).map(async media => {
+  const mediaCards = await Promise.all(mediaItems.map(async media => {
     const { data: signedData, error: signedError } = await supabaseClient.storage
       .from("couple-media").createSignedUrl(media.storage_path, 3600);
-    if (signedError || !signedData) return "";
-    rememberFavoriteItem("media", { ...media, title: media.caption || (media.media_type === "video" ? "Bir videomuz" : "Bir fotoğrafımız") });
-    const visual = media.media_type === "video"
-      ? `<video src="${escapeHtml(signedData.signedUrl)}" controls preload="metadata" aria-label="${escapeHtml(media.caption || "Bir anımız")}"></video>`
-      : `<img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(media.caption || "Bir anımız")}" loading="lazy">`;
+    if (signedError || !signedData?.signedUrl) {
+      console.warn("Medya bağlantısı oluşturulamadı:", signedError?.message);
+      return "";
+    }
+    rememberFavoriteItem("media", {
+      ...media,
+      title: media.caption || (media.media_type === "video" ? "Bir videomuz" : "Bir fotoğrafımız")
+    });
+    const url = escapeHtml(signedData.signedUrl);
+    const caption = escapeHtml(media.caption || "♡");
+    const isVideo = media.media_type === "video";
+    const preview = isVideo
+      ? `<video class="photo-preview-video" src="${url}" controls preload="metadata" aria-label="${caption}"></video>`
+      : `<img class="photo-thumb" src="${url}" alt="${caption}" loading="lazy">`;
     return `
       <article class="photo-card content-item" id="${escapeHtml(itemDomId("media", media.id))}" data-entry-type="photo" data-entry-date="${escapeHtml(String(media.media_date || media.created_at || "").slice(0, 10))}">
-        <details class="photo-reveal"><summary><span class="photo-closed-cover">${media.media_type === "video" ? "▶" : "♡"}</span><span>${media.media_type === "video" ? "Videoyu aç" : "Fotoğrafı tam ekran aç"}</span></summary>${visual}<p>${escapeHtml(media.caption || "♡")}</p></details>
+        <details class="photo-reveal">
+          <summary>${preview}<span>${isVideo ? "Videoyu aç" : "Fotoğrafı tam ekran görüntüle"}</span></summary>
+          ${isVideo ? `<video src="${url}" controls preload="metadata" aria-label="${caption}"></video>` : `<img src="${url}" alt="${caption}" loading="lazy">`}
+          <p>${caption}</p>
+        </details>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(media.created_by))} ekledi · ${escapeHtml(formatDate(media.media_date || media.created_at))}</span>
         <div class="content-actions">${favoriteButton("media", media.id)}${media.created_by === currentUser?.id ? `<button type="button" data-delete-table="couple_media" data-delete-type="media" data-delete-id="${escapeHtml(media.id)}" data-delete-path="${escapeHtml(media.storage_path)}" data-delete-bucket="couple-media">Sil</button>` : ""}</div>
       </article>`;
   }));
 
   const cards = [...photoCards, ...mediaCards].filter(Boolean);
-  photosList.innerHTML = cards.length
+  const warningMarkup = warnings.length
+    ? `<p class="photo-load-warning" role="status">${warnings.map(escapeHtml).join(" ")}</p>`
+    : "";
+  photosList.innerHTML = warningMarkup + (cards.length
     ? cards.join("")
-    : '<p class="empty-state">Henüz fotoğraf veya video eklemedik. ♡</p>';
+    : '<p class="empty-state">Henüz fotoğraf veya video eklemedik. İlk anımızı birlikte ekleyelim. ♡</p>');
+
   bindFavoriteButtons(photosList);
   bindDeleteButtons(photosList);
   applyCollectionFilters();
@@ -1837,25 +1864,30 @@ const collectionTools = document.querySelector(".collection-tools");
 
 
 const collectionRoomDetails = {
-  lettersSection: ["Mektup odası", "Kelimelerimizin saklandığı, kapağı açılmayı bekleyen küçük kitaplık", "✉", "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85"],
-  memoriesSection: ["Anı bahçesi", "Birlikte yaşadığımız günlerin izinde küçük bir zaman yolculuğu", "✧", "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85"],
-  photosSection: ["Fotoğraf galerisi", "Her kare, birlikte olduğumuz bir ana açılan pencere", "▧", "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"],
-  musicSection: ["Bizim plak odamız", "Bize birbirimizi hatırlatan şarkılar, dönen plaklar ve ortak ezgiler", "♫", "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85"],
-  notificationsSection: ["Küçük haberler", "Birbirimize bıraktığımız notlar ve bekleyen sürprizler", "♡", "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85"],
-  favoritesSection: ["Kalbimizin köşesi", "En sevdiğimiz mektuplar, anılar ve fotoğraflar burada", "♥", "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1400&q=85"],
-  specialDaysSection: ["Yıldızlı takvim", "Birlikte beklediğimiz ve kutlayacağımız özel günler", "✧", "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85"]
+  lettersSection: ["Mektup odası", "Kelimelerimizin saklandığı, kapağı açılmayı bekleyen küçük kitaplık", "✉"],
+  memoriesSection: ["Anı bahçesi", "Birlikte yaşadığımız günlerin izinde küçük bir zaman yolculuğu", "✧"],
+  photosSection: ["Fotoğraf galerisi", "Her kare, birlikte olduğumuz bir ana açılan pencere", "▧"],
+  musicSection: ["Bizim plak odamız", "Bize birbirimizi hatırlatan şarkılar, dönen plaklar ve ortak ezgiler", "♫"],
+  notificationsSection: ["Küçük haberler", "Birbirimize bıraktığımız notlar ve bekleyen sürprizler", "♡"],
+  favoritesSection: ["Kalbimizin köşesi", "En sevdiğimiz mektuplar, anılar ve fotoğraflar burada", "♥"],
+  specialDaysSection: ["Yıldızlı takvim", "Birlikte beklediğimiz ve kutlayacağımız özel günler", "✧"]
 };
 
 function ensureCollectionRoom(section) {
-  if (!section || section.querySelector(".collection-room-intro")) return;
-  const [title, subtitle, symbol, imageUrl] = collectionRoomDetails[section.id] || ["Bizim odamız", "Yalnızca ikimize ait", "♡", "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"];
-  const intro = document.createElement("div");
-  intro.className = "collection-room-intro";
+  if (!section) return;
+  let intro = section.querySelector(".collection-room-intro");
+  const [title, subtitle, symbol] = collectionRoomDetails[section.id] || ["Bizim odamız", "Yalnızca ikimize ait", "♡"];
+  if (!intro) {
+    intro = document.createElement("div");
+    intro.className = "collection-room-intro";
+    intro.dataset.room = section.id;
+    const heading = section.querySelector(".section-heading");
+    if (heading) heading.before(intro);
+    else section.prepend(intro);
+  }
+  // Existing banner is refreshed too, so older cached markup cannot preserve broken remote images.
   intro.dataset.room = section.id;
-  intro.innerHTML = `<img class="room-photo" src="${imageUrl}" alt="" loading="eager"><span class="room-symbol" aria-hidden="true">${symbol}</span><div class="room-intro-copy"><span class="eyebrow">KÜÇÜK DÜNYAMIZ · ÖZEL BİR KÖŞE</span><h2>${title}</h2><p>${subtitle}</p></div><span class="room-sparkle" aria-hidden="true">✧</span>`;
-  const heading = section.querySelector(".section-heading");
-  if (heading) heading.before(intro);
-  else section.prepend(intro);
+  intro.innerHTML = `<span class="room-symbol" aria-hidden="true">${symbol}</span><div class="room-intro-copy"><span class="eyebrow">KÜÇÜK DÜNYAMIZ · ÖZEL BİR KÖŞE</span><h2>${title}</h2><p>${subtitle}</p></div><span class="room-sparkle" aria-hidden="true">✧</span>`;
 }
 
 function openPhotoLightbox(source, caption, isVideo = false) {
