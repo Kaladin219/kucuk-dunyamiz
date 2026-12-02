@@ -23,6 +23,8 @@ const pull = document.getElementById("pull");
 const pullHint = document.getElementById("pullHint");
 const openingLamp = document.getElementById("openingLamp");
 const romanticMessage = document.getElementById("romanticMessage");
+const openingThemeSelect = document.getElementById("openingThemeSelect");
+const openingLampSelect = document.getElementById("openingLampSelect");
 
 const login = document.getElementById("login");
 const loginForm = document.getElementById("loginForm");
@@ -326,12 +328,48 @@ function bindDeleteButtons(container) {
 ========================================= */
 
 const romanticMessages = [
-  "Bazı dünyalar keşfedilmeyi bekler...",
-  "Karanlığın içinde bile birbirimizi bulduk.",
-  "Her ışık bir anı, her anı ikimizden bir parça.",
-  "Burası haritalarda yok. Çünkü yalnızca ikimizin kalbinde var.",
-  "Hoş geldin, bu gece de bizim dünyamız. ❤️"
+  "Bazı dünyalar keşfedilmeyi bekler; benim en güzel keşfim sensin. ♡",
+  "Aynı gökyüzüne bakmasak bile, kalbimiz aynı yerde buluşuyor.",
+  "Seninle sıradan bir gün bile, saklamak istediğim bir anıya dönüşüyor.",
+  "Bir ömür bazen tek bir gülüşün içine sığar.",
+  "Dünyanın bütün ışıkları sönse de, sana giden yolu kalbim bulur.",
+  "En sevdiğim yer bir şehir değil; yanında huzur bulduğum her yer.",
+  "Bazı hikâyeler okunmaz, iki kişi tarafından her gün yeniden yazılır.",
+  "Zaman geçsin; biriktirdiğimiz güzellikler hep bizimle kalsın.",
+  "Kalbimin en güzel köşesinde, hep sana ayrılmış bir ışık var.",
+  "Birlikteyken sessizlik bile en güzel şiire dönüşüyor.",
+  "Sana rastlamak, hiç bilmediğim bir şarkının nakaratını ezbere bilmek gibi.",
+  "Her gece yıldızlara bir dilek bıraksam, hepsi yine sana çıkar.",
+  "Aşk bazen büyük sözler değil, küçük şeyleri birlikte saklamaktır.",
+  "İyi ki yollarımız kesişmiş; iyi ki bu hikâyenin içindeyiz.",
+  "Birlikte kurduğumuz bu küçük dünya, kocaman bir mutluluk.",
+  "Gözlerin bir akşam, gülüşün sabah; ben ikisinde de evimdeyim.",
+  "Sana ayırdığım yer kalbimde değil yalnızca; bütün yarınlarımda.",
+  "Bazı insanlar eve benzer. Sen benim en güzel dönüş yolumsun.",
+  "Bir anı daha, bir gülüş daha, bir ömürlük biz daha.",
+  "Bu ışık her yandığında hatırla: burada seni bekleyen biri var. ♡"
 ];
+
+function applyOpeningChoices() {
+  const theme = localStorage.getItem("opening-world-theme") || "forest";
+  const lamp = localStorage.getItem("opening-lamp-style") || "classic";
+  scene.dataset.openingTheme = theme;
+  openingLamp.dataset.lampStyle = lamp;
+  if (openingThemeSelect) openingThemeSelect.value = theme;
+  if (openingLampSelect) openingLampSelect.value = lamp;
+}
+
+openingThemeSelect?.addEventListener("change", () => {
+  scene.dataset.openingTheme = openingThemeSelect.value;
+  localStorage.setItem("opening-world-theme", openingThemeSelect.value);
+});
+
+openingLampSelect?.addEventListener("change", () => {
+  openingLamp.dataset.lampStyle = openingLampSelect.value;
+  localStorage.setItem("opening-lamp-style", openingLampSelect.value);
+});
+
+applyOpeningChoices();
 
 function lightUpWorld() {
   if (lampIsOn) return;
@@ -342,26 +380,24 @@ function lightUpWorld() {
   pull.disabled = true;
   pullHint.style.opacity = "0";
 
-  romanticMessage.textContent = romanticMessages[0];
+  const shuffledMessages = [...romanticMessages].sort(() => Math.random() - 0.5);
+  const selectedMessages = shuffledMessages.slice(0, 3);
+  messageIndex = 0;
+  romanticMessage.textContent = selectedMessages[0];
   romanticMessage.style.opacity = "1";
 
   messageTimer = setInterval(() => {
     messageIndex++;
-
-    if (messageIndex >= romanticMessages.length) {
+    if (messageIndex >= selectedMessages.length) {
       clearInterval(messageTimer);
       return;
     }
-
     romanticMessage.style.opacity = "0";
-
     messageChangeTimer = setTimeout(() => {
-      romanticMessage.textContent =
-        romanticMessages[messageIndex];
-
+      romanticMessage.textContent = selectedMessages[messageIndex];
       romanticMessage.style.opacity = "1";
-    }, 1200);
-  }, 4500);
+    }, 900);
+  }, 5200);
 }
 
 let pointerStartY = null;
