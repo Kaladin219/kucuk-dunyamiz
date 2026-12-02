@@ -674,6 +674,9 @@ async function loadProfile() {
 
 async function openUserWorld() {
   installWorldThemePicker();
+  const soundtrack = document.querySelector('.home-soundtrack');
+  const musicSection = document.getElementById('musicSection');
+  if (soundtrack && musicSection && !musicSection.contains(soundtrack)) musicSection.append(soundtrack);
   if (!currentUser) return;
 
   showDashboard();
