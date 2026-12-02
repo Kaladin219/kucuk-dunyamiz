@@ -2792,7 +2792,7 @@ button {
 }
 .scene .opening-lamp {
   top:5% !important;
-  width:clamp(170px,20vw,245px) !important;
+  width:clamp(145px,15vw,190px) !important;
   height:auto !important;
   transform:translateX(-50%) !important;
   filter:drop-shadow(0 0 24px rgba(255,195,103,.24));
@@ -2863,7 +2863,7 @@ button {
   transition:opacity 1.25s ease,transform 1.25s ease !important;
 }
 .scene .pull-hint {
-  top:calc(5% + clamp(255px,31vw,345px)) !important;
+  top:calc(5% + clamp(320px,26vw,360px)) !important;
   text-shadow:0 2px 18px #000,0 0 20px rgba(255,210,140,.35);
   letter-spacing:2px;
 }
@@ -2871,3 +2871,6 @@ button {
   .scene .opening-lamp { top:8% !important; width:clamp(145px,42vw,190px) !important; }
   .scene .pull-hint { top:calc(8% + 235px) !important; font-size:12px !important; }
 }
+
+/* Keep the first impression cinematic and uncluttered; landscape selection remains in the dashboard. */
+.scene .opening-photo-picker { display:none !important; }
