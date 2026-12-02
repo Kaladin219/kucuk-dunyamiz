@@ -2435,3 +2435,29 @@ button {
 @media(prefers-reduced-motion:reduce) {
  .garden-scene,.romantic-lantern,.opening-lamp-glow,.pull span,.lantern-flame { animation:none !important; }
 }
+
+
+/* FINAL ENTRY WALLPAPER OVERRIDE: the old theme rules used !important and hid the photo */
+.scene[data-opening-theme="rose"] .garden-scene,
+.scene[data-opening-theme="forest"] .garden-scene,
+.scene[data-opening-theme="midnight"] .garden-scene,
+.scene[data-opening-theme="ocean"] .garden-scene,
+.scene[data-opening-theme="amber"] .garden-scene,
+.scene .garden-scene {
+  z-index:0 !important;
+  background:
+    linear-gradient(90deg,rgba(5,9,16,.10),rgba(5,9,16,.06) 46%,rgba(5,9,16,.34)),
+    url("../img/romantic-garden.png") center 48% / cover no-repeat !important;
+  filter:saturate(1.12) brightness(.92) !important;
+}
+.scene .dark-curtain {
+  z-index:1 !important;
+  background:
+    linear-gradient(90deg,rgba(5,9,16,.10),rgba(5,9,16,.08) 46%,rgba(5,9,16,.42)),
+    linear-gradient(0deg,rgba(5,9,16,.28),transparent 55%) !important;
+  opacity:1;
+}
+.scene.lit .dark-curtain { opacity:.28 !important; }
+.scene .opening-lamp,.scene .pull-hint,.scene .romantic-message,.scene .login,.scene .opening-footer {
+  z-index:3 !important;
+}
