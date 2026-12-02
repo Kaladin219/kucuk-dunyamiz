@@ -70,6 +70,28 @@ const specialDayForm = document.getElementById("specialDayForm");
 
 const toast = document.getElementById("toast");
 
+/* Kişiselleştirilebilir dünya temaları */
+const worldThemes = { forest: true, rose: true, midnight: true };
+function applyWorldTheme(theme) {
+  const safeTheme = Object.prototype.hasOwnProperty.call(worldThemes, theme) ? theme : 'forest';
+  document.documentElement.dataset.theme = safeTheme;
+  try { localStorage.setItem('little-world-theme', safeTheme); } catch {}
+  const picker = document.getElementById('worldThemeSelect');
+  if (picker) picker.value = safeTheme;
+}
+function installWorldThemePicker() {
+  const right = document.querySelector('.topbar-right');
+  if (!right || document.getElementById('worldThemeSelect')) return;
+  const wrapper = document.createElement('label');
+  wrapper.className = 'theme-picker-wrap';
+  wrapper.innerHTML = '<span>Atmosfer</span><select id="worldThemeSelect" aria-label="Dünya temasını seç"><option value="forest">Kuzey ışıkları</option><option value="rose">Gül bahçesi</option><option value="midnight">Gece göğü</option></select>';
+  right.insertBefore(wrapper, right.firstChild);
+  wrapper.querySelector('select').addEventListener('change', event => applyWorldTheme(event.target.value));
+  let saved = 'forest';
+  try { saved = localStorage.getItem('little-world-theme') || 'forest'; } catch {}
+  applyWorldTheme(saved);
+}
+
 /* =========================================
    UYGULAMA DURUMU
 ========================================= */
@@ -651,6 +673,7 @@ async function loadProfile() {
 ========================================= */
 
 async function openUserWorld() {
+  installWorldThemePicker();
   if (!currentUser) return;
 
   showDashboard();
@@ -731,7 +754,7 @@ async function loadLetters() {
     return `
       <article class="content-item ${isLockedCapsule ? "future-capsule" : ""}" id="${escapeHtml(itemDomId("letter", letter.id))}" data-entry-type="letter" data-entry-date="${escapeHtml(String(letter.delivery_date || letter.created_at || "").slice(0, 10))}">
         <h3>${isLockedCapsule ? (letter.is_locked_placeholder ? "🔒 Sana tarihli bir mektup var" : "🔒 Zaman kapsülün hazır") : escapeHtml(letter.title)}</h3>
-        <p>${isLockedCapsule ? (letter.is_locked_placeholder ? `Partnerin sana bir mektup bıraktı. ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.` : `Yalnızca senin görebildiğin bu mektup ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.`) : escapeHtml(letter.content)}</p>
+        <p class="content-teaser">${isLockedCapsule ? (letter.is_locked_placeholder ? `Partnerin sana bir mektup bıraktı. ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.` : `Yalnızca senin görebildiğin bu mektup ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.`) : "Mektubun satırları kitabın içinde saklı. Okumak için kitabı aç. ♡"}</p>
         <span class="content-meta">
           ${escapeHtml(formatDate(date))}
           ${isLockedCapsule ? " · AÇILMAYI BEKLİYOR" : (letter.is_shared ? " · PAYLAŞILAN MEKTUP" : " · ÖZEL MEKTUP")}
@@ -910,7 +933,7 @@ async function loadMemories() {
     return `
     <article class="content-item" id="${escapeHtml(itemDomId("memory", memory.id))}" data-entry-type="memory" data-entry-date="${escapeHtml(String(memory.memory_date || memory.created_at || "").slice(0, 10))}">
       <h3>${escapeHtml(memory.title)}</h3>
-      <p>${escapeHtml(memory.description || "")}</p>
+      <p class="content-teaser">Bu anının hikâyesi burada saklı. ♡</p><details class="memory-reveal"><summary>Anının hikâyesini oku</summary><p>${escapeHtml(memory.description || "Bu anıya henüz bir not eklenmemiş.")}</p></details>
       <span class="content-meta">
         ${escapeHtml(formatDate(memory.memory_date))}
       </span>
@@ -1024,8 +1047,7 @@ async function loadPhotos() {
     rememberFavoriteItem("photo", photo);
     return `
       <article class="photo-card content-item" id="${escapeHtml(itemDomId("photo", photo.id))}" data-entry-type="photo" data-entry-date="${escapeHtml(String(photo.created_at || "").slice(0, 10))}">
-        <img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(photo.caption || "Bir anımız")}" loading="lazy">
-        <p>${escapeHtml(photo.caption || "♡")}</p>
+        <details class="photo-reveal"><summary><span class="photo-closed-cover">♡</span><span>Fotoğrafı görüntüle</span></summary><img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(photo.caption || "Bir anımız")}" loading="lazy"><p>${escapeHtml(photo.caption || "♡")}</p></details>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(photo.created_by))} ekledi · ${escapeHtml(formatDate(photo.created_at))}</span>
         <div class="content-actions">${favoriteButton("photo", photo.id)}${photo.created_by === currentUser?.id ? `<button type="button" data-delete-table="photos" data-delete-type="photo" data-delete-id="${escapeHtml(photo.id)}" data-delete-path="${escapeHtml(photo.storage_path)}" data-delete-bucket="${PHOTO_BUCKET}">Sil</button>` : ""}</div>
       </article>`;
@@ -1041,7 +1063,7 @@ async function loadPhotos() {
       : `<img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(media.caption || "Bir anımız")}" loading="lazy">`;
     return `
       <article class="photo-card content-item" id="${escapeHtml(itemDomId("media", media.id))}" data-entry-type="photo" data-entry-date="${escapeHtml(String(media.media_date || media.created_at || "").slice(0, 10))}">
-        ${visual}<p>${escapeHtml(media.caption || "♡")}</p>
+        <details class="photo-reveal"><summary><span class="photo-closed-cover">✧</span><span>${media.media_type === "video" ? "Videoyu görüntüle" : "Fotoğrafı görüntüle"}</span></summary>${visual}<p>${escapeHtml(media.caption || "♡")}</p></details>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(media.created_by))} ekledi · ${escapeHtml(formatDate(media.media_date || media.created_at))}</span>
         <div class="content-actions">${favoriteButton("media", media.id)}${media.created_by === currentUser?.id ? `<button type="button" data-delete-table="couple_media" data-delete-type="media" data-delete-id="${escapeHtml(media.id)}" data-delete-path="${escapeHtml(media.storage_path)}" data-delete-bucket="couple-media">Sil</button>` : ""}</div>
       </article>`;
