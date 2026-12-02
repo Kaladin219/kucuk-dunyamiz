@@ -1427,3 +1427,133 @@ button {
     animation: none !important;
   }
 }
+
+
+/* =================================
+   VINTAGE MEKTUP DEFTERİ
+================================= */
+.letter-open-button {
+  padding: 9px 13px;
+  border: 1px solid var(--gold);
+  background: rgba(214,183,121,.07);
+  color: var(--gold-light);
+  font-size: 12px;
+}
+.letter-open-button:hover { background: rgba(214,183,121,.16); }
+.letter-locked-label { color: var(--muted); font-size: 11px; }
+#letterBody {
+  min-height: 210px;
+  line-height: 1.9;
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+#letterFontStyle {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #0d1d13;
+  color: var(--cream);
+}
+.letter-reader-modal {
+  width: min(900px, calc(100% - 24px));
+  max-width: 900px;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  border-color: rgba(196,157,94,.55);
+  background: radial-gradient(ellipse at center, #342719, #17170f 75%);
+}
+.letter-reader-modal::backdrop { background: rgba(0,0,0,.84); backdrop-filter: blur(5px); }
+.letter-reader-scene {
+  min-height: 590px;
+  display: grid;
+  place-items: center;
+  padding: 65px 28px 35px;
+  perspective: 1800px;
+}
+.reader-close { z-index: 5; color: #f0dba9; }
+.vintage-book {
+  position: relative;
+  width: min(680px, 100%);
+  height: 440px;
+  transform-style: preserve-3d;
+  cursor: default;
+}
+.book-cover, .book-page {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+}
+.book-cover {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 35px;
+  text-align: center;
+  color: #ead4a6;
+  border: 5px double #b58b51;
+  background: linear-gradient(110deg,#291b13,#63462b 12%,#3e2a1c 48%,#694b2d 100%);
+  box-shadow: 12px 15px 28px rgba(0,0,0,.48), inset 8px 0 12px rgba(0,0,0,.3);
+  transform-origin: left center;
+  transition: transform 1.25s cubic-bezier(.2,.72,.2,1), box-shadow 1s;
+  backface-visibility: hidden;
+  appearance: none;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+.book-cover:focus-visible { outline: 2px solid #f1d9a8; outline-offset: 5px; }
+.book-cover-ornament { font-size: 55px; }
+.book-cover-kicker, .book-cover-bottom { font: 10px Arial,sans-serif; letter-spacing: 4px; }
+.book-cover strong { max-width: 80%; font-size: clamp(24px,4vw,38px); font-weight: normal; line-height: 1.3; }
+.book-cover-seal {
+  display: grid; place-items: center; width: 52px; height: 52px;
+  border-radius: 50%; color: #f5dfb2; font-size: 27px;
+  background: radial-gradient(circle at 35% 30%,#a94e3d,#68251e 75%);
+  box-shadow: 0 4px 12px #160d09;
+}
+.book-page {
+  z-index: 1;
+  padding: 22px;
+  background: #d9c69e;
+  box-shadow: 8px 12px 25px rgba(0,0,0,.38);
+}
+.paper-inner {
+  height: 100%;
+  overflow: auto;
+  padding: 35px clamp(22px,6vw,65px);
+  color: #493725;
+  border: 1px solid rgba(112,78,43,.35);
+  background: repeating-linear-gradient(0deg,rgba(118,87,49,.035) 0,rgba(118,87,49,.035) 1px,transparent 1px,transparent 31px), radial-gradient(ellipse at 15% 12%,rgba(255,255,255,.45),transparent 60%),#eadbb9;
+  box-shadow: inset 0 0 35px rgba(91,61,31,.13);
+}
+.paper-date { display:block; margin-bottom:18px; text-align:right; color:#876b49; font-size:12px; font-style:italic; }
+.paper-inner h2 { margin:0 0 22px; color:#553b28; font-size:clamp(22px,3vw,30px); font-weight:normal; }
+.paper-inner p {
+  margin:0;
+  color:#493725;
+  font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  font-size:clamp(14px,1.8vw,17px);
+  line-height:2.05;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.paper-inner p.classic-writing { font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.9; }
+.paper-signature { display:block; margin-top:28px; text-align:right; color:#76533a; font-size:19px; font-style:italic; overflow-wrap:anywhere; }
+.vintage-book.opened .book-cover { transform:rotateY(-155deg); box-shadow:0 8px 15px rgba(0,0,0,.2); }
+.vintage-book.opened .book-page { z-index:3; }
+.book-open-hint { margin:28px 0 0; color:#e5c994; text-align:center; font-size:12px; letter-spacing:.5px; }
+@media (max-width:700px) {
+  .letter-reader-modal { width:calc(100% - 12px); max-height:calc(100dvh - 12px); }
+  .letter-reader-scene { min-height:0; padding:62px 12px 22px; }
+  .vintage-book { width:100%; height:min(62vh,390px); min-height:310px; }
+  .book-cover { padding:22px 14px; }
+  .book-cover-ornament { font-size:42px; }
+  .book-cover-kicker,.book-cover-bottom { font-size:8px; letter-spacing:2px; }
+  .book-cover strong { font-size:clamp(22px,6vw,30px); }
+  .book-page { padding:10px; }
+  .paper-inner { padding:22px 18px; }
+  .paper-inner p { font-size:13px; line-height:1.9; }
+}
+@media (prefers-reduced-motion: reduce) { .book-cover { transition-duration:.01ms !important; } }
