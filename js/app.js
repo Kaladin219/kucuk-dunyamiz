@@ -1833,6 +1833,24 @@ collectionSections.forEach(section => {
   section.prepend(backButton);
 });
 
+/* folder-card-immersive-click: allow opening a room by clicking anywhere on its cover/card */
+document.querySelectorAll(".folder-grid .feature-card").forEach(card => {
+  card.setAttribute("role", "link");
+  card.setAttribute("tabindex", "0");
+  const trigger = card.querySelector("[data-scroll]");
+  const enter = () => { if (trigger) openCollection(trigger.dataset.scroll); };
+  card.addEventListener("click", event => {
+    if (event.target.closest("button")) return;
+    enter();
+  });
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      enter();
+    }
+  });
+});
+
 document.querySelectorAll("[data-scroll]").forEach(button => {
   button.addEventListener("click", () => openCollection(button.dataset.scroll));
 });
