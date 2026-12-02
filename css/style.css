@@ -1789,7 +1789,7 @@ button {
 }
 .scene.lit .dark-curtain { opacity: .48; }
 .scene::before {
-  z-index: 0 !important;
+  z-index: 2 !important;
   inset: -35%;
   background:
     radial-gradient(ellipse 42% 25% at 20% 28%, rgba(34,255,177,.55), transparent 74%),
@@ -1809,7 +1809,7 @@ button {
   100% { transform: translate(0,4%) rotate(-2deg) scale(1.06); }
 }
 .scene::after {
-  z-index: 1 !important;
+  z-index: 3 !important;
   inset: 0;
   opacity: .65;
   background-image:
