@@ -460,12 +460,27 @@
     <label for="letterBody">Mektubun</label>
     <textarea
       id="letterBody"
-      rows="7"
-      placeholder="İçinden geçenleri buraya yaz..."
+      rows="9"
+      maxlength="12000"
+      placeholder="Sevgilim... İçinden geçenleri, söylemek istediklerini burada sakla..."
       required
     ></textarea>
 
-    <label for="letterDeliveryDate">Gelecekte açılsın mı? (isteğe bağlı)</label>
+    <label for="letterFontStyle">Yazı karakteri</label>
+    <select id="letterFontStyle">
+      <option value="handwritten" selected>El yazısı gibi</option>
+      <option value="classic">Klasik kitap yazısı</option>
+    </select>
+
+    <label for="letterSignature">Mektubun sonunda imzan</label>
+    <input
+      id="letterSignature"
+      type="text"
+      maxlength="80"
+      placeholder="Sevgiyle, Nurullah"
+    >
+
+    <label for="letterDeliveryDate">Ne zaman açılsın? (isteğe bağlı)</label>
     <input type="date" id="letterDeliveryDate">
 
     <label class="check-label">
@@ -479,6 +494,31 @@
       Mektubu sakla ♡
     </button>
   </form>
+</dialog>
+
+<!-- VINTAGE KİTAP MEKTUP OKUYUCU -->
+<dialog class="app-modal letter-reader-modal" id="letterReaderModal" aria-labelledby="readerTitle">
+  <button type="button" class="modal-close reader-close" data-close aria-label="Kapat">×</button>
+  <div class="letter-reader-scene">
+    <div class="vintage-book" id="vintageBook">
+      <button type="button" class="book-cover" id="bookCover" aria-label="Mektup kitabını aç" aria-expanded="false">
+        <span class="book-cover-ornament">❦</span>
+        <span class="book-cover-kicker">KÜÇÜK DÜNYAMIZ</span>
+        <strong id="readerCoverTitle">Sana birkaç kelimem var</strong>
+        <span class="book-cover-seal">♡</span>
+        <span class="book-cover-bottom">İKİ KALP · TEK DÜNYA</span>
+      </button>
+      <article class="book-page">
+        <div class="paper-inner">
+          <span class="paper-date" id="readerDate"></span>
+          <h2 id="readerTitle"></h2>
+          <p id="readerContent"></p>
+          <span class="paper-signature" id="readerSignature">Sevgiyle, ♡</span>
+        </div>
+      </article>
+    </div>
+    <p class="book-open-hint" id="bookOpenHint">Mektubunu okumak için kitabın kapağını aç</p>
+  </div>
 </dialog>
 
 
