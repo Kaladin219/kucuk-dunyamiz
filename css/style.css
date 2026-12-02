@@ -2332,3 +2332,106 @@ button {
 .folder-cover::after {
   background:linear-gradient(180deg,rgba(5,14,9,.02),rgba(5,14,9,.34)) !important;
 }
+
+
+/* ROMANTIC ENTRY SCENE — photographic garden, ornate hanging lantern */
+.scene { background:#090e18 !important; isolation:isolate; }
+.garden-scene {
+  z-index:0 !important;
+  inset:-2% !important;
+  background:
+    linear-gradient(90deg,rgba(5,9,16,.22),rgba(5,9,16,.08) 48%,rgba(5,9,16,.40)),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2400&q=90") center 48%/cover no-repeat !important;
+  filter:saturate(1.08) brightness(.88);
+  animation:entry-garden-breathe 34s ease-in-out infinite alternate;
+}
+@keyframes entry-garden-breathe { from{transform:scale(1.02)} to{transform:scale(1.10) translate3d(-.8%,.5%,0)} }
+.dark-curtain {
+  z-index:1 !important;
+  background:
+    radial-gradient(ellipse at 30% 42%,rgba(255,195,139,.10),transparent 38%),
+    linear-gradient(90deg,rgba(5,8,15,.20),rgba(5,8,15,.12) 48%,rgba(5,8,15,.64)),
+    linear-gradient(0deg,rgba(5,8,15,.42),transparent 48%,rgba(5,8,15,.15)) !important;
+}
+.scene > :not(.garden-scene):not(.dark-curtain) { z-index:2; }
+.opening-lamp {
+  top:5%; left:31%; width:240px; height:470px;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 16px 36px rgba(0,0,0,.42));
+}
+.opening-lamp-glow {
+  top:110px; left:50%; transform:translateX(-50%);
+  width:390px; height:390px;
+  background:radial-gradient(circle,rgba(255,207,132,.36),rgba(255,180,111,.15) 36%,rgba(255,142,102,.05) 58%,transparent 73%);
+  filter:blur(15px); opacity:.82;
+  animation:lantern-glow-breathe 4s ease-in-out infinite;
+}
+@keyframes lantern-glow-breathe { 50%{opacity:1;transform:translateX(-50%) scale(1.12)} }
+.lantern-halo {
+  position:absolute; top:55px; left:50%; width:290px; height:290px;
+  transform:translateX(-50%); border:1px solid rgba(255,221,173,.14);
+  border-radius:50%; box-shadow:0 0 80px rgba(255,188,119,.12),inset 0 0 70px rgba(255,188,119,.08);
+}
+.romantic-lantern {
+  position:relative; z-index:3; width:220px; height:365px; overflow:visible;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.32));
+  animation:lantern-sway 5.5s ease-in-out infinite;
+  transform-origin:50% 3%;
+}
+@keyframes lantern-sway { 0%,100%{transform:rotate(-1.4deg)} 50%{transform:rotate(1.4deg)} }
+.lantern-flame { animation:flame-flicker 2.4s ease-in-out infinite alternate; transform-origin:center; }
+@keyframes flame-flicker { to{opacity:.72;transform:scale(.88)} }
+.opening-cord { width:3px; height:42px; background:linear-gradient(#f4d99e,#a97842); box-shadow:0 0 12px rgba(255,212,151,.35); }
+.pull { width:44px; height:54px; cursor:pointer; }
+.pull span {
+  width:19px; height:25px; border-radius:55% 45% 60% 40%;
+  background:linear-gradient(145deg,#ffe5b1,#b97848);
+  box-shadow:0 0 18px rgba(255,211,149,.9),inset 2px 2px 5px rgba(255,255,255,.55);
+  transform:rotate(45deg);
+  animation:pull-pendant 2.2s ease-in-out infinite;
+}
+@keyframes pull-pendant { 50%{transform:translateY(5px) rotate(45deg)} }
+.pull-hint {
+  top:56%; left:31%; width:min(440px,40vw);
+  color:#ffe8c8; font:italic 17px Georgia,serif;
+  letter-spacing:1px; text-shadow:0 3px 20px #000;
+}
+.romantic-message {
+  top:65%; left:31%; width:min(540px,43vw);
+  color:#ffe6c4; font:italic clamp(20px,2.4vw,30px)/1.55 Georgia,serif;
+  text-shadow:0 3px 24px rgba(0,0,0,.8);
+}
+.login {
+  z-index:4 !important;
+  top:50%; right:clamp(5%,8vw,130px); width:min(410px,88%);
+  padding:38px 36px; border:1px solid rgba(255,224,193,.38);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(24,22,32,.78),rgba(13,17,28,.76));
+  box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.15);
+  backdrop-filter:blur(20px) saturate(135%);
+}
+.login-heading h1 { color:#ffe5c4; font:400 36px Georgia,serif; }
+.login-heading p { color:rgba(255,235,219,.78); }
+.login label { color:#f2d2b2; }
+.login input { border-radius:12px; border-color:rgba(255,221,185,.24); background:rgba(255,255,255,.08); }
+.submit-button { border-radius:999px !important; background:linear-gradient(110deg,#a65e68,#c28a69) !important; color:#fff6ec !important; }
+.opening-footer { z-index:3 !important; color:rgba(255,232,208,.72); }
+.opening-customizer { display:none !important; }
+.scene.lit .opening-lamp { opacity:0; transform:translate(-50%,-55px) rotate(8deg); }
+.scene.lit .dark-curtain { opacity:.30; }
+@media(max-width:760px) {
+  .garden-scene { background-position:38% center !important; }
+  .opening-lamp { top:1%; left:50%; transform:translateX(-50%) scale(.67); transform-origin:top center; }
+  .opening-lamp-glow { width:320px; height:320px; }
+  .pull-hint { top:37%; left:50%; width:90%; font-size:14px; }
+  .romantic-message { top:43%; left:50%; width:90%; font-size:19px; }
+  .login { top:auto; right:auto; left:50%; bottom:7%; width:min(410px,90%); padding:22px 22px; transform:translate(-50%,0); }
+  .scene.lit .login { transform:translate(-50%,0); }
+  .login-heading { margin-bottom:12px; }
+  .login-heading h1 { font-size:27px; }
+  .login label { margin:9px 0 5px; }
+  .login input { padding:10px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .garden-scene,.romantic-lantern,.opening-lamp-glow,.pull span,.lantern-flame { animation:none !important; }
+}
