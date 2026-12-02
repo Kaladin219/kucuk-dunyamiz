@@ -1576,3 +1576,177 @@ button {
 .memory-reveal[open]>p{margin:14px 0 4px;white-space:pre-wrap;line-height:1.8}.photo-closed-cover{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:var(--theme-accent);background:var(--theme-glow)}
 .photo-reveal img,.photo-reveal video{display:block;max-width:100%;max-height:540px;margin-top:14px;border-radius:12px}.photo-reveal[open]{animation:collection-arrive .35s ease both}
 @media(max-width:700px){.theme-picker-wrap{width:100%;justify-content:flex-end}.theme-picker-wrap select{max-width:130px}}
+
+
+/* =========================================
+   ROMANTİK AÇILIŞ — YENİ SAHNELER
+========================================= */
+.scene {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(35, 91, 73, .26), transparent 55%),
+    #07110d;
+}
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+}
+.scene::before {
+  background:
+    radial-gradient(ellipse at 18% 25%, rgba(25, 218, 147, .22), transparent 34%),
+    radial-gradient(ellipse at 82% 32%, rgba(75, 120, 232, .18), transparent 35%),
+    radial-gradient(ellipse at 52% 85%, rgba(202, 150, 100, .13), transparent 38%);
+  filter: blur(35px);
+  animation: opening-aurora 18s ease-in-out infinite alternate;
+}
+.scene::after {
+  opacity: .46;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff4d4 45%, transparent 60%),
+    radial-gradient(1px 1px at 26% 72%, #fff 45%, transparent 60%),
+    radial-gradient(2px 2px at 78% 22%, #fff0c7 45%, transparent 60%),
+    radial-gradient(1px 1px at 88% 68%, #fff 45%, transparent 60%),
+    radial-gradient(1px 1px at 56% 12%, #fff 45%, transparent 60%),
+    radial-gradient(2px 2px at 42% 86%, #fff0c7 45%, transparent 60%);
+  animation: star-drift 24s linear infinite;
+}
+@keyframes opening-aurora {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-3deg) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) rotate(4deg) scale(1.12); }
+}
+@keyframes star-drift { to { transform: translate3d(2%, -2%, 0); } }
+
+.scene[data-opening-theme="rose"]::before {
+  background:
+    radial-gradient(ellipse at 20% 28%, rgba(245, 105, 151, .27), transparent 38%),
+    radial-gradient(ellipse at 78% 30%, rgba(174, 101, 173, .24), transparent 38%),
+    radial-gradient(ellipse at 50% 85%, rgba(245, 187, 165, .16), transparent 42%);
+}
+.scene[data-opening-theme="midnight"]::before {
+  background:
+    radial-gradient(ellipse at 22% 26%, rgba(73, 99, 202, .32), transparent 38%),
+    radial-gradient(ellipse at 80% 34%, rgba(115, 93, 196, .25), transparent 38%),
+    radial-gradient(ellipse at 52% 85%, rgba(54, 130, 177, .16), transparent 42%);
+}
+.scene[data-opening-theme="ocean"]::before {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(42, 190, 202, .3), transparent 38%),
+    radial-gradient(ellipse at 82% 34%, rgba(51, 120, 191, .28), transparent 38%),
+    radial-gradient(ellipse at 52% 85%, rgba(125, 210, 206, .15), transparent 42%);
+}
+.scene[data-opening-theme="amber"]::before {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(222, 146, 54, .28), transparent 38%),
+    radial-gradient(ellipse at 82% 34%, rgba(165, 89, 49, .24), transparent 38%),
+    radial-gradient(ellipse at 52% 85%, rgba(236, 193, 111, .17), transparent 42%);
+}
+.opening-lamp { z-index: 2; }
+.opening-lamp-image {
+  transition: all .65s cubic-bezier(.2,.8,.2,1);
+  animation: lamp-float 4s ease-in-out infinite;
+}
+@keyframes lamp-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.opening-lamp[data-lamp-style="moon"] .opening-lamp-image {
+  width: 94px; height: 94px; border-radius: 50%;
+  border: 1px solid rgba(255,244,206,.8);
+  background: radial-gradient(circle at 35% 30%, #fff8dc, #d6bd82 58%, #79664a);
+  color: #fff; font-size: 52px;
+  box-shadow: 0 0 32px rgba(255,231,169,.62), 0 0 100px rgba(255,220,142,.24);
+}
+.opening-lamp[data-lamp-style="moon"] .opening-lamp-image::before { display:none; }
+.opening-lamp[data-lamp-style="crystal"] .opening-lamp-image {
+  width: 76px; height: 104px; border-radius: 48% 48% 56% 56%;
+  clip-path: polygon(50% 0, 90% 22%, 100% 70%, 50% 100%, 0 70%, 10% 22%);
+  border: 1px solid #d5f7ef;
+  background: linear-gradient(145deg, #e6fff8, #70bdb2 48%, #426f91);
+  color: #fff; box-shadow: 0 0 45px rgba(138,255,235,.65);
+}
+.opening-lamp[data-lamp-style="crystal"] .opening-lamp-image::before { display:none; }
+.opening-lamp[data-lamp-style="flower"] .opening-lamp-image {
+  border-radius: 48% 48% 42% 42%;
+  border: 2px solid #e8a7c0;
+  background: radial-gradient(circle, #fff2d6 0 22%, #d77fa5 25% 60%, #75405e 100%);
+  color: #fff4e8; box-shadow: 0 0 38px rgba(244,145,187,.55);
+}
+.opening-lamp[data-lamp-style="heart"] .opening-lamp-image {
+  border: 1px solid #f1a0bd; border-radius: 28px;
+  background: linear-gradient(145deg, #ffb6cb, #a83e70);
+  color: white; box-shadow: 0 0 42px rgba(255,105,159,.62);
+}
+.opening-lamp[data-lamp-style="heart"] .opening-lamp-image::before { background:#b75b80; }
+.opening-customizer {
+  position: absolute; z-index: 5; top: 24px; right: 28px;
+  display: flex; gap: 10px; align-items: center;
+  padding: 10px 12px; border: 1px solid rgba(255,239,205,.2);
+  border-radius: 16px; background: rgba(5,12,16,.48);
+  backdrop-filter: blur(14px); box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+.opening-customizer label {
+  display: grid; gap: 5px; color: rgba(255,239,205,.72);
+  font: 9px Arial,sans-serif; letter-spacing: 1.8px;
+}
+.opening-customizer select {
+  max-width: 150px; border: 0; outline: 0; color: #fff2d6;
+  background: transparent; font: 12px Georgia,serif; cursor: pointer;
+}
+.opening-customizer option { color: #1d2925; }
+.romantic-message {
+  top: 34%; max-width: 620px; padding: 0 18px;
+  font-family: Georgia,serif; font-style: italic;
+  text-wrap: balance; animation: quote-glow 5s ease-in-out infinite;
+}
+@keyframes quote-glow { 0%,100% { text-shadow: 0 2px 18px #000; } 50% { text-shadow: 0 0 24px rgba(255,224,170,.55), 0 2px 18px #000; } }
+.login {
+  right: auto; left: 50%; top: 58%;
+  width: min(430px, calc(100% - 34px));
+  padding: 38px 36px 32px;
+  transform: translate(-50%, -38%) scale(.96);
+  border: 1px solid rgba(242,211,161,.32);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(17,30,27,.88), rgba(7,13,19,.78));
+  box-shadow: 0 25px 90px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.09), 0 0 55px rgba(209,171,111,.09);
+}
+.scene.lit .login { transform: translate(-50%, -50%) scale(1); }
+.login::before {
+  content: "✧  ♡  ✧"; display: block; margin: -12px 0 18px;
+  color: rgba(236,205,151,.8); text-align: center; letter-spacing: 12px;
+}
+.login-heading h1 { font-size: clamp(29px,4vw,37px); letter-spacing: .5px; text-shadow: 0 0 28px rgba(239,201,138,.18); }
+.login-heading p { max-width: 290px; margin: 0 auto; font-size: 14px; }
+.login input {
+  border-radius: 12px; padding: 15px 16px;
+  background: rgba(255,255,255,.075);
+  border-color: rgba(242,211,161,.22);
+}
+.password-wrapper input { padding-right: 68px; }
+.submit-button {
+  border-radius: 14px; padding: 15px;
+  background: linear-gradient(115deg,#c59a59,#f0d7a1,#b7834a);
+  box-shadow: 0 8px 26px rgba(190,145,78,.2);
+}
+.submit-button:hover { box-shadow: 0 10px 34px rgba(230,188,119,.32); }
+.pull-hint { top: 30%; font-size: 13px; letter-spacing: 1.2px; }
+.opening-footer { letter-spacing: 5px; }
+
+@media (max-width: 700px) {
+  .opening-customizer {
+    top: 14px; right: 12px; left: 12px;
+    justify-content: center; gap: 14px;
+    padding: 9px 10px;
+  }
+  .opening-customizer label { font-size: 8px; }
+  .opening-customizer select { max-width: 130px; font-size: 11px; }
+  .opening-lamp { top: 12%; }
+  .pull-hint { top: 34%; padding: 0 14px; }
+  .romantic-message { top: 38%; font-size: 18px; }
+  .login { top: 59%; padding: 28px 23px 24px; }
+  .scene.lit .login { transform: translate(-50%, -50%) scale(1); }
+  .opening-footer { bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene::before, .scene::after, .opening-lamp-image, .romantic-message { animation: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
