@@ -2752,3 +2752,122 @@ button {
   .landscape-picker-wrap { width: 100%; }
   .landscape-picker-wrap select { max-width: 100%; width: 100%; }
 }
+
+
+/* MYSTIC LANTERN OPENING — Dec 03 2026 */
+.scene:not(.lit) .garden-scene {
+  filter: saturate(.82) brightness(.42) blur(1.6px) !important;
+  transform: scale(1.045) !important;
+  transition: filter 1.8s ease, transform 2.2s ease !important;
+}
+.scene.lit .garden-scene {
+  filter: saturate(1.18) brightness(1.04) blur(0) !important;
+  transform: scale(1.02) !important;
+}
+.scene:not(.lit) .dark-curtain {
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(12,48,35,.10), rgba(0,5,9,.78) 76%),
+    linear-gradient(180deg,rgba(0,5,10,.42),rgba(0,5,10,.24) 48%,rgba(0,5,10,.72)) !important;
+  opacity: 1 !important;
+  transition: opacity 2s ease, background 2s ease !important;
+}
+.scene.lit .dark-curtain { opacity: .20 !important; }
+.scene::before {
+  content:"";
+  position:absolute; inset:-12%;
+  z-index:2;
+  pointer-events:none;
+  opacity:.46;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(36,130,91,.16),transparent 38%),
+    radial-gradient(ellipse at 78% 18%,rgba(40,118,103,.13),transparent 34%);
+  filter:blur(42px);
+  animation: aurora-drift 13s ease-in-out infinite alternate;
+  transition:opacity 2s ease;
+}
+.scene.lit::before { opacity:.9; }
+@keyframes aurora-drift {
+  from { transform:translate3d(-2%,1%,0) scale(1); }
+  to { transform:translate3d(3%,-2%,0) scale(1.12); }
+}
+.scene .opening-lamp {
+  top:5% !important;
+  width:clamp(170px,20vw,245px) !important;
+  height:auto !important;
+  transform:translateX(-50%) !important;
+  filter:drop-shadow(0 0 24px rgba(255,195,103,.24));
+}
+.scene .romantic-lantern {
+  display:block;
+  width:100% !important;
+  height:auto !important;
+  overflow:visible;
+  filter:drop-shadow(0 0 15px rgba(255,198,112,.38));
+  animation: lantern-sway 5.5s ease-in-out infinite;
+  transform-origin:50% 0;
+}
+@keyframes lantern-sway {
+  0%,100% { transform:rotate(-1.1deg); }
+  50% { transform:rotate(1.1deg); }
+}
+.scene .opening-lamp-glow {
+  top:70px !important;
+  width:clamp(260px,34vw,420px) !important;
+  height:clamp(260px,34vw,420px) !important;
+  opacity:.22 !important;
+  background:radial-gradient(circle,rgba(255,202,119,.44),rgba(255,170,75,.12) 38%,transparent 72%) !important;
+  filter:blur(20px) !important;
+}
+.scene .opening-cord {
+  width:3px !important;
+  height:clamp(58px,8vh,92px) !important;
+  margin-top:-1px;
+  background:linear-gradient(90deg,#65451f,#ffe0a0 48%,#8c622d) !important;
+  box-shadow:0 0 7px rgba(255,211,137,.55);
+  border-radius:3px;
+  position:relative;
+}
+.scene .pull {
+  width:34px !important;
+  height:52px !important;
+  margin-top:-2px;
+  cursor:grab;
+  touch-action:none;
+  filter:drop-shadow(0 0 9px rgba(255,207,129,.65));
+}
+.scene .pull span {
+  width:17px !important;
+  height:23px !important;
+  border-radius:48% 48% 55% 55% !important;
+  background:linear-gradient(135deg,#fff0bd,#c08a43 55%,#6e451e) !important;
+  border:1px solid rgba(255,230,174,.85);
+  box-shadow:0 0 16px rgba(255,207,129,.72),inset 0 1px 3px rgba(255,255,255,.7) !important;
+  position:relative;
+}
+.scene .pull span::after {
+  content:"";
+  position:absolute;
+  left:50%; top:75%;
+  width:2px; height:15px;
+  background:linear-gradient(#c08a43,#f4d18a);
+  transform:translateX(-50%);
+}
+.scene:not(.lit) .pull { animation: cord-tease 2.8s ease-in-out infinite; }
+@keyframes cord-tease {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(5px); }
+}
+.scene.lit .opening-lamp {
+  opacity:0 !important;
+  transform:translate(-50%,-34px) scale(.92) !important;
+  transition:opacity 1.25s ease,transform 1.25s ease !important;
+}
+.scene .pull-hint {
+  top:calc(5% + clamp(255px,31vw,345px)) !important;
+  text-shadow:0 2px 18px #000,0 0 20px rgba(255,210,140,.35);
+  letter-spacing:2px;
+}
+@media(max-width:700px) {
+  .scene .opening-lamp { top:8% !important; width:clamp(145px,42vw,190px) !important; }
+  .scene .pull-hint { top:calc(8% + 235px) !important; font-size:12px !important; }
+}
