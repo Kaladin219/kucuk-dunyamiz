@@ -1837,22 +1837,22 @@ const collectionTools = document.querySelector(".collection-tools");
 
 
 const collectionRoomDetails = {
-  lettersSection: ["Mektup odası", "Kelimelerimizin saklandığı, kapağı açılmayı bekleyen küçük kitaplık", "✉"],
-  memoriesSection: ["Anı bahçesi", "Birlikte yaşadığımız günlerin izinde küçük bir zaman yolculuğu", "✧"],
-  photosSection: ["Fotoğraf galerisi", "Her kare, birlikte olduğumuz bir ana açılan pencere", "▧"],
-  musicSection: ["Bizim plak odamız", "Bize birbirimizi hatırlatan şarkılar, dönen plaklar ve ortak ezgiler", "♫"],
-  notificationsSection: ["Küçük haberler", "Birbirimize bıraktığımız notlar ve bekleyen sürprizler", "♡"],
-  favoritesSection: ["Kalbimizin köşesi", "En sevdiğimiz mektuplar, anılar ve fotoğraflar burada", "♥"],
-  specialDaysSection: ["Yıldızlı takvim", "Birlikte beklediğimiz ve kutlayacağımız özel günler", "✧"]
+  lettersSection: ["Mektup odası", "Kelimelerimizin saklandığı, kapağı açılmayı bekleyen küçük kitaplık", "✉", "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85"],
+  memoriesSection: ["Anı bahçesi", "Birlikte yaşadığımız günlerin izinde küçük bir zaman yolculuğu", "✧", "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85"],
+  photosSection: ["Fotoğraf galerisi", "Her kare, birlikte olduğumuz bir ana açılan pencere", "▧", "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"],
+  musicSection: ["Bizim plak odamız", "Bize birbirimizi hatırlatan şarkılar, dönen plaklar ve ortak ezgiler", "♫", "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85"],
+  notificationsSection: ["Küçük haberler", "Birbirimize bıraktığımız notlar ve bekleyen sürprizler", "♡", "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85"],
+  favoritesSection: ["Kalbimizin köşesi", "En sevdiğimiz mektuplar, anılar ve fotoğraflar burada", "♥", "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1400&q=85"],
+  specialDaysSection: ["Yıldızlı takvim", "Birlikte beklediğimiz ve kutlayacağımız özel günler", "✧", "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85"]
 };
 
 function ensureCollectionRoom(section) {
   if (!section || section.querySelector(".collection-room-intro")) return;
-  const [title, subtitle, symbol] = collectionRoomDetails[section.id] || ["Bizim odamız", "Yalnızca ikimize ait", "♡"];
+  const [title, subtitle, symbol, imageUrl] = collectionRoomDetails[section.id] || ["Bizim odamız", "Yalnızca ikimize ait", "♡", "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"];
   const intro = document.createElement("div");
   intro.className = "collection-room-intro";
   intro.dataset.room = section.id;
-  intro.innerHTML = `<span class="room-symbol" aria-hidden="true">${symbol}</span><div><span class="eyebrow">KÜÇÜK DÜNYAMIZ · ÖZEL BİR KÖŞE</span><h2>${title}</h2><p>${subtitle}</p></div><span class="room-sparkle" aria-hidden="true">✧</span>`;
+  intro.innerHTML = `<img class="room-photo" src="${imageUrl}" alt="" loading="eager"><span class="room-symbol" aria-hidden="true">${symbol}</span><div class="room-intro-copy"><span class="eyebrow">KÜÇÜK DÜNYAMIZ · ÖZEL BİR KÖŞE</span><h2>${title}</h2><p>${subtitle}</p></div><span class="room-sparkle" aria-hidden="true">✧</span>`;
   const heading = section.querySelector(".section-heading");
   if (heading) heading.before(intro);
   else section.prepend(intro);
