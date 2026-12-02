@@ -1542,7 +1542,7 @@ button {
 .paper-inner p.classic-writing { font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.9; }
 .paper-signature { display:block; margin-top:28px; text-align:right; color:#76533a; font-size:19px; font-style:italic; overflow-wrap:anywhere; }
 .vintage-book.opened .book-cover { transform:rotateY(-155deg); box-shadow:0 8px 15px rgba(0,0,0,.2); }
-.vintage-book.opened .book-page { z-index:3; }
+.vintage-book.opened .book-page { z-index:4; }
 .book-open-hint { margin:28px 0 0; color:#e5c994; text-align:center; font-size:12px; letter-spacing:.5px; }
 @media (max-width:700px) {
   .letter-reader-modal { width:calc(100% - 12px); max-height:calc(100dvh - 12px); }
@@ -1765,7 +1765,7 @@ button {
   isolation: isolate;
 }
 .garden-scene {
-  z-index: 0 !important;
+  z-index: 2 !important;
   inset: 0;
   background:
     radial-gradient(ellipse at 18% 72%, rgba(12, 88, 76, .68), transparent 40%),
@@ -1780,7 +1780,7 @@ button {
   to { transform: scale(1.15) translate3d(1%,-1%,0); }
 }
 .dark-curtain {
-  z-index: 1 !important;
+  z-index: 3 !important;
   background:
     linear-gradient(90deg, rgba(2,8,13,.30), rgba(3,8,16,.12) 48%, rgba(2,7,13,.48)),
     linear-gradient(180deg, rgba(2,7,12,.18), rgba(2,7,12,.38) 65%, rgba(2,7,12,.70)) !important;
@@ -1852,7 +1852,7 @@ button {
 }
 @keyframes pull-pulse { 50% { transform: scale(1.28); box-shadow: 0 0 22px #fff,0 0 42px #ffc96e; } }
 .pull-hint {
-  z-index: 3; top: 27%; width: min(90%,560px);
+  z-index: 4; top: 27%; width: min(90%,560px);
   color: #fff0cf; font-size: 14px; letter-spacing: 2px;
   text-shadow: 0 2px 18px #000, 0 0 22px rgba(255,205,127,.4);
 }
