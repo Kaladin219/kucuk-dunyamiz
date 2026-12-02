@@ -1294,17 +1294,17 @@ async function loadMusic() {
 
     return `
       <article class="content-item music-item" id="${escapeHtml(itemDomId("music", song.id))}" data-entry-type="music" data-entry-date="${escapeHtml(String(song.created_at || "").slice(0, 10))}">
+        <div class="vinyl-stage">
+          <div class="vinyl-record" aria-hidden="true"><span class="vinyl-label">♡</span></div>
+          <div class="vinyl-copy"><span class="eyebrow">BİZİM PLAĞIMIZ</span><h3>${escapeHtml(song.title || "Bizim şarkımız")}</h3><p>${escapeHtml(song.artist || "Birlikte dinlediğimiz ezgi")}</p><span class="vinyl-status">${visibility} · ${escapeHtml(formatDate(song.created_at))}</span></div>
+        </div>
         <div class="music-item-heading">
-          <div>
-            <h3>♫ Sakladığımız bir şarkı</h3>
-            <span class="content-meta">Şarkı ayrıntıları kapalı · ${visibility}</span>
-            <span class="content-meta content-author">${escapeHtml(getCreatorName(song.created_by))} ekledi · ${escapeHtml(formatDate(song.created_at))}</span>
-          </div>
+          <span class="content-meta content-author">${escapeHtml(getCreatorName(song.created_by))} ekledi</span>
           ${isMine ? `<button type="button" data-delete-table="music" data-delete-type="music" data-delete-id="${escapeHtml(song.id)}" data-delete-path="${escapeHtml(song.storage_path || "")}" data-delete-bucket="couple-media">Sil</button>` : ""}
         </div>
+        ${audioMarkup ? `<div class="vinyl-audio-wrap">${audioMarkup}</div>` : ""}
+        ${safeUrl ? `<a class="music-link vinyl-open-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Şarkıyı dinle ↗</a>` : '<span class="content-meta">Bağlantı kullanılamıyor</span>'}
         ${song.caption ? `<details class="memory-reveal"><summary>Bu şarkının hikâyesini oku</summary><p>${escapeHtml(song.caption)}</p></details>` : ""}
-        ${audioMarkup ? `<details class="memory-reveal"><summary>Şarkıyı dinle</summary>${audioMarkup}</details>` : ""}
-        ${safeUrl ? `<details class="memory-reveal"><summary>Şarkı bağlantısını aç</summary><a class="music-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Şarkıyı aç ↗</a></details>` : '<span class="content-meta">Bağlantı kullanılamıyor</span>'}
         <div class="content-actions">${favoriteButton("music", song.id)}</div>
       </article>
     `;
@@ -1835,11 +1835,54 @@ const folderGrid = document.querySelector(".folder-grid");
 const collectionSections = [...document.querySelectorAll(".collection-section")];
 const collectionTools = document.querySelector(".collection-tools");
 
+
+const collectionRoomDetails = {
+  lettersSection: ["Mektup odası", "Kelimelerimizin saklandığı, kapağı açılmayı bekleyen küçük kitaplık", "✉"],
+  memoriesSection: ["Anı bahçesi", "Birlikte yaşadığımız günlerin izinde küçük bir zaman yolculuğu", "✧"],
+  photosSection: ["Fotoğraf galerisi", "Her kare, birlikte olduğumuz bir ana açılan pencere", "▧"],
+  musicSection: ["Bizim plak odamız", "Bize birbirimizi hatırlatan şarkılar, dönen plaklar ve ortak ezgiler", "♫"],
+  notificationsSection: ["Küçük haberler", "Birbirimize bıraktığımız notlar ve bekleyen sürprizler", "♡"],
+  favoritesSection: ["Kalbimizin köşesi", "En sevdiğimiz mektuplar, anılar ve fotoğraflar burada", "♥"],
+  specialDaysSection: ["Yıldızlı takvim", "Birlikte beklediğimiz ve kutlayacağımız özel günler", "✧"]
+};
+
+function ensureCollectionRoom(section) {
+  if (!section || section.querySelector(".collection-room-intro")) return;
+  const [title, subtitle, symbol] = collectionRoomDetails[section.id] || ["Bizim odamız", "Yalnızca ikimize ait", "♡"];
+  const intro = document.createElement("div");
+  intro.className = "collection-room-intro";
+  intro.dataset.room = section.id;
+  intro.innerHTML = `<span class="room-symbol" aria-hidden="true">${symbol}</span><div><span class="eyebrow">KÜÇÜK DÜNYAMIZ · ÖZEL BİR KÖŞE</span><h2>${title}</h2><p>${subtitle}</p></div><span class="room-sparkle" aria-hidden="true">✧</span>`;
+  const heading = section.querySelector(".section-heading");
+  if (heading) heading.before(intro);
+  else section.prepend(intro);
+}
+
+function openPhotoLightbox(source, caption, isVideo = false) {
+  let dialog = document.getElementById("photoLightbox");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "photoLightbox";
+    dialog.className = "photo-lightbox";
+    dialog.innerHTML = `<button type="button" class="photo-lightbox-close" aria-label="Kapat">×</button><div class="photo-lightbox-content"></div><p class="photo-lightbox-caption"></p>`;
+    document.body.append(dialog);
+    dialog.querySelector(".photo-lightbox-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  }
+  const content = dialog.querySelector(".photo-lightbox-content");
+  content.innerHTML = isVideo
+    ? `<video src="${escapeHtml(source)}" controls autoplay playsinline></video>`
+    : `<img src="${escapeHtml(source)}" alt="${escapeHtml(caption || "Birlikte sakladığımız an")}" />`;
+  dialog.querySelector(".photo-lightbox-caption").textContent = caption || "♡";
+  dialog.showModal();
+}
+
 function openCollection(sectionId, scrollTarget = null) {
   const section = document.getElementById(sectionId);
   if (!section || !section.classList.contains("collection-section")) return;
   folderGrid?.classList.add("is-hidden");
   collectionSections.forEach(item => item.classList.toggle("is-hidden", item !== section));
+  ensureCollectionRoom(section);
   collectionTools?.classList.remove("is-hidden");
   section.scrollIntoView({ behavior: "smooth", block: "start" });
   if (scrollTarget) setTimeout(() => scrollTarget.scrollIntoView({ behavior: "smooth", block: "center" }), 250);
@@ -1887,6 +1930,28 @@ globalSearch.addEventListener("input", applyCollectionFilters);
 typeFilter.addEventListener("change", applyCollectionFilters);
 dateFilter.addEventListener("change", applyCollectionFilters);
 backgroundMusicSelect.addEventListener("change", saveSharedBackgroundMusicSelection);
+
+photosList.addEventListener("click", event => {
+  const image = event.target.closest(".photo-reveal img");
+  const video = event.target.closest(".photo-reveal video");
+  if (image) {
+    event.preventDefault();
+    openPhotoLightbox(image.currentSrc || image.src, image.alt || image.closest(".photo-reveal")?.querySelector("p")?.textContent || "♡");
+  } else if (video) {
+    event.preventDefault();
+    openPhotoLightbox(video.currentSrc || video.src, video.getAttribute("aria-label") || "♡", true);
+  }
+});
+
+musicList.addEventListener("play", event => {
+  if (event.target.matches("audio")) event.target.closest(".music-item")?.classList.add("is-playing");
+}, true);
+musicList.addEventListener("pause", event => {
+  if (event.target.matches("audio")) event.target.closest(".music-item")?.classList.remove("is-playing");
+}, true);
+musicList.addEventListener("ended", event => {
+  if (event.target.matches("audio")) event.target.closest(".music-item")?.classList.remove("is-playing");
+}, true);
 
 /* =========================================
    ÇIKIŞ
