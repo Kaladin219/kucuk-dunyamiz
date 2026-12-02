@@ -756,7 +756,7 @@ async function loadLetters() {
 
     return `
       <article class="content-item ${isLockedCapsule ? "future-capsule" : ""}" id="${escapeHtml(itemDomId("letter", letter.id))}" data-entry-type="letter" data-entry-date="${escapeHtml(String(letter.delivery_date || letter.created_at || "").slice(0, 10))}">
-        <h3>${isLockedCapsule ? (letter.is_locked_placeholder ? "🔒 Sana tarihli bir mektup var" : "🔒 Zaman kapsülün hazır") : escapeHtml(letter.title)}</h3>
+        <h3>${isLockedCapsule ? "🔒 Tarihli bir mektubun var" : "✉ Kapalı bir mektup"}</h3>
         <p class="content-teaser">${isLockedCapsule ? (letter.is_locked_placeholder ? `Partnerin sana bir mektup bıraktı. ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.` : `Yalnızca senin görebildiğin bu mektup ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.`) : "Mektubun satırları kitabın içinde saklı. Okumak için kitabı aç. ♡"}</p>
         <span class="content-meta">
           ${escapeHtml(formatDate(date))}
@@ -935,7 +935,7 @@ async function loadMemories() {
     rememberFavoriteItem("memory", memory);
     return `
     <article class="content-item" id="${escapeHtml(itemDomId("memory", memory.id))}" data-entry-type="memory" data-entry-date="${escapeHtml(String(memory.memory_date || memory.created_at || "").slice(0, 10))}">
-      <h3>${escapeHtml(memory.title)}</h3>
+      <h3>✧ Kapalı bir anı</h3>
       <p class="content-teaser">Bu anının hikâyesi burada saklı. ♡</p><details class="memory-reveal"><summary>Anının hikâyesini oku</summary><p>${escapeHtml(memory.description || "Bu anıya henüz bir not eklenmemiş.")}</p></details>
       <span class="content-meta">
         ${escapeHtml(formatDate(memory.memory_date))}
@@ -1448,7 +1448,7 @@ async function loadSpecialDays() {
     try {
       if (!localStorage.getItem(key)) {
         const daysLeft = Math.round((nearest.nextDate - today) / 86400000);
-        showToast(daysLeft === 0 ? `Bugün özel günümüz: ${nearest.title} ♡` : `${nearest.title} için ${daysLeft} gün kaldı. ♡`);
+        showToast(daysLeft === 0 ? "Bugün takvimimizde özel bir gün var. ♡" : `Takvimimizdeki özel güne ${daysLeft} gün kaldı. ♡`);
         localStorage.setItem(key, "shown");
       }
     } catch { /* Gizlilik ayarları localStorage kullanımını engellese de takvim çalışır. */ }
