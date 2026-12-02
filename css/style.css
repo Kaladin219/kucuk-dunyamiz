@@ -2733,3 +2733,22 @@ button {
   .collection-room-intro .room-sparkle { display:none; }
   .photo-grid { grid-template-columns:1fr; }
 }
+
+
+/* High-resolution selectable landscape wallpapers */
+.dashboard::before {
+  background:
+    linear-gradient(180deg, rgba(4, 9, 17, .78), rgba(4, 9, 17, .68) 45%, rgba(4, 9, 17, .9)),
+    var(--dashboard-wallpaper, url("../img/romantic-garden.png")) center / cover fixed no-repeat !important;
+  opacity: 1;
+}
+.dashboard .hero {
+  background:
+    linear-gradient(180deg, rgba(4, 9, 17, .28), rgba(4, 9, 17, .72)),
+    var(--dashboard-wallpaper, url("../img/romantic-garden.png")) center 48% / cover no-repeat !important;
+}
+.landscape-picker-wrap select { max-width: 190px; }
+@media (max-width: 760px) {
+  .landscape-picker-wrap { width: 100%; }
+  .landscape-picker-wrap select { max-width: 100%; width: 100%; }
+}
