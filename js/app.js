@@ -252,7 +252,7 @@ function renderFavorites() {
     const item = favoriteCatalog.get(`${row.item_type}:${row.item_id}`);
     if (!item) return "";
     return `<article class="content-item" data-entry-type="favorite">
-      <h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary)}</p>
+      <h3>♡ Sakladığımız bir favori</h3><p class="content-teaser">Bu içerik favorilerinde saklı. Ayrıntısını görmek için kendi klasörünü aç.</p>
       <div class="content-actions"><button type="button" data-jump-to="${escapeHtml(itemDomId(item.type, item.id))}">İçeriğe git</button>${favoriteButton(row.item_type, row.item_id)}</div>
     </article>`;
   }).filter(Boolean);
@@ -1229,15 +1229,15 @@ async function loadMusic() {
       <article class="content-item music-item" id="${escapeHtml(itemDomId("music", song.id))}" data-entry-type="music" data-entry-date="${escapeHtml(String(song.created_at || "").slice(0, 10))}">
         <div class="music-item-heading">
           <div>
-            <h3>${escapeHtml(song.title)}</h3>
-            <span class="content-meta">${escapeHtml(song.artist || "Sanatçı belirtilmedi")} · ${escapeHtml(song.platform || getMusicPlatform(song.url || ""))} · ${visibility}</span>
+            <h3>♫ Sakladığımız bir şarkı</h3>
+            <span class="content-meta">Şarkı ayrıntıları kapalı · ${visibility}</span>
             <span class="content-meta content-author">${escapeHtml(getCreatorName(song.created_by))} ekledi · ${escapeHtml(formatDate(song.created_at))}</span>
           </div>
           ${isMine ? `<button type="button" data-delete-table="music" data-delete-type="music" data-delete-id="${escapeHtml(song.id)}" data-delete-path="${escapeHtml(song.storage_path || "")}" data-delete-bucket="couple-media">Sil</button>` : ""}
         </div>
-        ${song.caption ? `<p>${escapeHtml(song.caption)}</p>` : ""}
-        ${audioMarkup}
-        ${safeUrl ? `<a class="music-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Şarkıyı aç ↗</a>` : '<span class="content-meta">Bağlantı kullanılamıyor</span>'}
+        ${song.caption ? `<details class="memory-reveal"><summary>Bu şarkının hikâyesini oku</summary><p>${escapeHtml(song.caption)}</p></details>` : ""}
+        ${audioMarkup ? `<details class="memory-reveal"><summary>Şarkıyı dinle</summary>${audioMarkup}</details>` : ""}
+        ${safeUrl ? `<details class="memory-reveal"><summary>Şarkı bağlantısını aç</summary><a class="music-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Şarkıyı aç ↗</a></details>` : '<span class="content-meta">Bağlantı kullanılamıyor</span>'}
         <div class="content-actions">${favoriteButton("music", song.id)}</div>
       </article>
     `;
@@ -1359,7 +1359,7 @@ async function loadNotifications() {
     <article class="content-item notification-item ${notification.is_read ? "" : "is-unread"}" data-entry-type="notification">
       <div class="music-item-heading">
         <div>
-          <h3>${escapeHtml(notification.title)}</h3>
+          <h3>♡ Yeni bir haberimiz var</h3>
           <span class="content-meta">${escapeHtml(formatDate(notification.created_at))}${notification.item_type ? ` · ${escapeHtml(notification.item_type)}` : ""}</span>
         </div>
         <div class="content-actions">
@@ -1367,7 +1367,7 @@ async function loadNotifications() {
           ${notification.actor_id === currentUser?.id ? `<button type="button" data-delete-notification="${escapeHtml(notification.id)}">Sil</button>` : ""}
         </div>
       </div>
-      ${notification.message ? `<p>${escapeHtml(notification.message)}</p>` : ""}
+      ${notification.message ? `<details class="memory-reveal notification-reveal"><summary>Bildirim ayrıntısını aç</summary><p>${escapeHtml(notification.message)}</p></details>` : ""}
     </article>
   `).join("");
 
@@ -1456,8 +1456,8 @@ async function loadSpecialDays() {
     const nextDate = `${day.nextDate.getFullYear()}-${String(day.nextDate.getMonth() + 1).padStart(2, "0")}-${String(day.nextDate.getDate()).padStart(2, "0")}`;
     rememberFavoriteItem("special_day", day);
     return `<article class="content-item" id="${escapeHtml(itemDomId("special_day", day.id))}" data-entry-type="special_day" data-entry-date="${escapeHtml(nextDate)}">
-      <h3>${escapeHtml(day.title)}</h3>
-      <p>${escapeHtml(day.description || "Birlikte kutlayacağımız özel bir gün.")}</p>
+      <h3>✧ Takvimimizde saklı bir gün</h3>
+      <details class="memory-reveal"><summary>Özel günün ayrıntılarını aç</summary><p><strong>${escapeHtml(day.title)}</strong></p><p>${escapeHtml(day.description || "Birlikte kutlayacağımız özel bir gün.")}</p></details>
       <span class="content-meta">${escapeHtml(formatDate(nextDate))} · ${day.is_annual ? "Her yıl" : "Tek seferlik"} · ${daysLeft === 0 ? "Bugün" : `${daysLeft} gün kaldı`}</span>
       <span class="content-meta content-author">${escapeHtml(getCreatorName(day.created_by))} ekledi</span>
       ${day.created_by === currentUser?.id ? `<div class="content-actions"><button type="button" data-delete-table="couple_special_days" data-delete-type="special_day" data-delete-id="${escapeHtml(day.id)}">Sil</button></div>` : ""}
