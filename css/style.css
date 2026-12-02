@@ -2584,3 +2584,20 @@ button {
 
 .photo-reveal summary .photo-thumb { display:block; flex:0 0 96px; width:96px; height:66px; object-fit:cover; border-radius:9px; box-shadow:0 4px 14px rgba(0,0,0,.12); }
 .photo-reveal summary span:not(.photo-closed-cover) { font-weight:600; }
+
+
+/* ROOM IMAGE ELEMENT FIX: use visible img elements, not CSS-only backgrounds */
+.collection-room-intro { min-height:210px !important; }
+.collection-room-intro .room-photo {
+  position:absolute; inset:0; z-index:-1; display:block; width:100%; height:100%;
+  object-fit:cover; object-position:center 48%; opacity:1;
+  filter:saturate(1.12) brightness(.88);
+}
+.collection-room-intro::before { display:none !important; }
+.collection-room-intro::after { z-index:0 !important; background:linear-gradient(90deg,rgba(8,15,17,.76),rgba(8,15,17,.30) 62%,rgba(8,15,17,.12)) !important; }
+.collection-room-intro .room-photo,
+.collection-room-intro .room-symbol,
+.collection-room-intro .room-intro-copy,
+.collection-room-intro .room-sparkle { position:relative; z-index:1; }
+.collection-room-intro .room-photo { position:absolute; z-index:-1; }
+.collection-room-intro .room-intro-copy { flex:1; min-width:0; }
