@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07110d">
   <title>Küçük Dünyamız ❤️</title>
-  <link rel="stylesheet" href="css/style.css?v=world-immersive-20261203-visible-wallpaper">
+  <link rel="stylesheet" href="css/style.css?v=romantic-entry-garden-lantern-20261203">
 </head>
 <body>
 
@@ -16,11 +16,44 @@
   <div class="garden-scene"></div>
   <div class="dark-curtain" id="darkCurtain"></div>
 
-  <div class="opening-lamp" id="openingLamp">
+  <div class="opening-lamp" id="openingLamp" aria-label="Romantik bahçe feneri">
     <div class="opening-lamp-glow"></div>
-    <div class="opening-lamp-image">♡</div>
+    <div class="lantern-halo"></div>
+    <svg class="romantic-lantern" viewBox="0 0 240 390" role="img" aria-label="Güllerle süslü, kalp motifli eski altın fener">
+      <defs>
+        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".35" stop-color="#b88745"/><stop offset=".7" stop-color="#f4d18a"/><stop offset="1" stop-color="#70451f"/></linearGradient>
+        <radialGradient id="flame"><stop stop-color="#fffde1"/><stop offset=".35" stop-color="#ffe7a0"/><stop offset=".75" stop-color="#f6a94f"/><stop offset="1" stop-color="#df7139" stop-opacity="0"/></radialGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7d7" stop-opacity=".75"/><stop offset=".5" stop-color="#f6c978" stop-opacity=".12"/><stop offset="1" stop-color="#fff0c8" stop-opacity=".48"/></linearGradient>
+      </defs>
+      <path d="M120 4 C120 4 120 20 120 29" stroke="url(#brass)" stroke-width="5" fill="none"/>
+      <path d="M96 35 C96 8 144 8 144 35" fill="none" stroke="url(#brass)" stroke-width="7"/>
+      <path d="M83 47 Q120 24 157 47 L170 73 Q120 91 70 73 Z" fill="url(#brass)" stroke="#ffe3a3" stroke-width="2"/>
+      <path d="M76 75 Q120 92 164 75 L154 105 L86 105 Z" fill="#6d492b" stroke="url(#brass)" stroke-width="4"/>
+      <path d="M87 104 L153 104 L166 251 Q120 286 74 251 Z" fill="url(#glass)" stroke="url(#brass)" stroke-width="5"/>
+      <path d="M98 116 L98 244 M142 116 L142 244" stroke="#fff0bd" stroke-opacity=".62" stroke-width="3"/>
+      <ellipse cx="120" cy="189" rx="38" ry="62" fill="url(#flame)" class="lantern-flame"/>
+      <path d="M120 146 C101 172 112 182 120 194 C134 177 138 163 120 146Z" fill="#fff5c9"/>
+      <path d="M120 160 C112 176 116 184 120 190 C127 178 129 170 120 160Z" fill="#f3a64f"/>
+      <path d="M106 204 C106 190 120 184 120 198 C120 184 134 190 134 204 C134 218 120 226 120 226 C120 226 106 218 106 204Z" fill="#fff0bd" opacity=".92"/>
+      <path d="M74 251 Q120 279 166 251 L157 275 Q120 296 83 275Z" fill="url(#brass)" stroke="#ffe3a3" stroke-width="3"/>
+      <path d="M83 278 Q120 295 157 278 L145 299 L95 299Z" fill="#6d492b" stroke="url(#brass)" stroke-width="3"/>
+      <path d="M120 299 L120 316" stroke="url(#brass)" stroke-width="5"/>
+      <path d="M111 318 Q120 307 129 318 Q139 331 120 345 Q101 331 111 318Z" fill="url(#brass)" stroke="#ffe3a3" stroke-width="2"/>
+      <g fill="none" stroke="#78936b" stroke-width="4" stroke-linecap="round">
+        <path d="M66 242 C35 224 31 189 49 167 C61 151 69 136 65 119"/>
+        <path d="M174 242 C205 224 209 189 191 167 C179 151 171 136 175 119"/>
+        <path d="M47 196 Q24 180 19 161 M193 196 Q216 180 221 161"/>
+      </g>
+      <g fill="#e9a1aa" stroke="#8d4358" stroke-width="1.5">
+        <circle cx="49" cy="164" r="10"/><circle cx="65" cy="121" r="9"/><circle cx="191" cy="164" r="10"/><circle cx="175" cy="121" r="9"/>
+      </g>
+      <g fill="#f6c2c2">
+        <circle cx="49" cy="164" r="4"/><circle cx="65" cy="121" r="3.5"/><circle cx="191" cy="164" r="4"/><circle cx="175" cy="121" r="3.5"/>
+      </g>
+      <g fill="#829b6c"><ellipse cx="37" cy="184" rx="12" ry="5" transform="rotate(35 37 184)"/><ellipse cx="203" cy="184" rx="12" ry="5" transform="rotate(-35 203 184)"/><ellipse cx="58" cy="139" rx="10" ry="4" transform="rotate(-35 58 139)"/><ellipse cx="182" cy="139" rx="10" ry="4" transform="rotate(35 182 139)"/></g>
+    </svg>
     <div class="opening-cord"></div>
-    <button id="pull" class="pull" aria-label="Lambanın ipini aşağı çek">
+    <button id="pull" class="pull" aria-label="Fenerin püskülünü çek ve bahçemizi aydınlat">
       <span></span>
     </button>
   </div>
@@ -93,27 +126,6 @@
 
     <p id="authMessage" class="auth-message" role="status"></p>
   </section>
-
-  <div class="opening-customizer" aria-label="Açılış görünümünü kişiselleştir">
-    <label>GECE TEMASI
-      <select id="openingThemeSelect" aria-label="Açılış teması">
-        <option value="forest">Kuzey ışıkları</option>
-        <option value="rose">Gül bahçesi</option>
-        <option value="midnight">Yıldızlı gece</option>
-        <option value="ocean">Ay ışıklı deniz</option>
-        <option value="amber">Kehribar düşü</option>
-      </select>
-    </label>
-    <label>LAMBA TARZI
-      <select id="openingLampSelect" aria-label="Lamba tarzı">
-        <option value="classic">Vintage fener</option>
-        <option value="moon">Ay lambası</option>
-        <option value="crystal">Kristal ışık</option>
-        <option value="flower">Çiçek fener</option>
-        <option value="heart">Kalp ışığı</option>
-      </select>
-    </label>
-  </div>
 
   <div class="opening-footer">
     <span>İKİ KALP · TEK DÜNYA</span>
