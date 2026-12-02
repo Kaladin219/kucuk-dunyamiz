@@ -385,7 +385,12 @@ const openingLandscapes = [
   { name: "Yeşil orman yolu", url: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2560&q=90" },
   { name: "Ağaçların arasından gün ışığı", url: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2560&q=90" },
   { name: "Uzak dağ manzarası", url: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Romantik doğa kaçamağı", url: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2560&q=90" }
+  { name: "Romantik doğa kaçamağı", url: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Güller içinde gizli patika", url: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Orman şelalesi", url: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Lavanta tarlasında gün batımı", url: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Yıldızlı gece", url: "https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Sessiz sahil", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2560&q=90" }
 ];
 
 function selectOpeningLandscape(index, remember = true) {
