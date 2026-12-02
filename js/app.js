@@ -689,7 +689,7 @@ async function loadLetters() {
 
   const { data, error } = await supabaseClient
     .from("letters")
-    .select("id, title, content, delivery_date, created_by, partner_id, is_shared, created_at")
+    .select("id, title, content, delivery_date, created_by, partner_id, is_shared, created_at, signature, font_style")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -737,12 +737,22 @@ async function loadLetters() {
           ${isLockedCapsule ? " · AÇILMAYI BEKLİYOR" : (letter.is_shared ? " · PAYLAŞILAN MEKTUP" : " · ÖZEL MEKTUP")}
         </span>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(letter.created_by))} yazdı · ${escapeHtml(formatDate(letter.created_at))}${letter.delivery_date ? " · ZAMAN KAPSÜLÜ" : ""}</span>
-        <div class="content-actions">${letter.is_locked_placeholder ? "" : favoriteButton("letter", letter.id)}${letter.created_by === currentUser?.id ? `<button type="button" data-delete-table="letters" data-delete-type="letter" data-delete-id="${escapeHtml(letter.id)}">Sil</button>` : ""}</div>
+        <div class="content-actions">
+          ${isLockedCapsule ? '<span class="letter-locked-label">🔒 Açılma tarihi bekleniyor</span>' : `<button type="button" class="letter-open-button" data-open-letter="${escapeHtml(letter.id)}">Kitabı aç ve oku ♡</button>`}
+          ${letter.is_locked_placeholder ? "" : favoriteButton("letter", letter.id)}
+          ${letter.created_by === currentUser?.id ? `<button type="button" data-delete-table="letters" data-delete-type="letter" data-delete-id="${escapeHtml(letter.id)}">Sil</button>` : ""}
+        </div>
       </article>
     `;
   }).join("");
   bindFavoriteButtons(lettersList);
   bindDeleteButtons(lettersList);
+  lettersList.querySelectorAll("[data-open-letter]").forEach(button => {
+    button.addEventListener("click", () => {
+      const letter = visibleLetters.find(item => String(item.id) === button.dataset.openLetter);
+      if (letter && !isFutureDelivery(letter.delivery_date)) openLetterBook(letter);
+    });
+  });
   const capsuleReady = visibleLetters.find(letter => letter.delivery_date && !isFutureDelivery(letter.delivery_date));
   if (capsuleReady) {
     const key = `opened-capsule:${currentUser.id}:${capsuleReady.id}`;
@@ -755,6 +765,43 @@ async function loadLetters() {
   }
   applyCollectionFilters();
 }
+
+/* =========================================
+   VINTAGE KİTAP MEKTUP OKUYUCU
+========================================= */
+
+function openLetterBook(letter) {
+  if (!letter || isFutureDelivery(letter.delivery_date)) {
+    showToast("Bu mektup henüz açılmaya hazır değil. ♡");
+    return;
+  }
+
+  document.getElementById("readerCoverTitle").textContent = letter.title || "Sana birkaç kelimem var";
+  document.getElementById("readerTitle").textContent = letter.title || "Sevgili günlük";
+  document.getElementById("readerDate").textContent = formatDate(letter.created_at);
+  document.getElementById("readerContent").textContent = letter.content || "";
+  document.getElementById("readerSignature").textContent = letter.signature || `Sevgiyle, ${getCreatorName(letter.created_by)} ♡`;
+
+  const book = document.getElementById("vintageBook");
+  const cover = document.getElementById("bookCover");
+  book.classList.remove("opened");
+  cover.setAttribute("aria-expanded", "false");
+  cover.setAttribute("aria-label", "Mektup kitabını aç");
+  document.getElementById("readerContent").classList.toggle("classic-writing", letter.font_style === "classic");
+  document.getElementById("bookOpenHint").textContent = "Mektubunu okumak için kitabın kapağını aç";
+  document.getElementById("letterReaderModal").showModal();
+}
+
+document.getElementById("bookCover").addEventListener("click", () => {
+  const book = document.getElementById("vintageBook");
+  const cover = document.getElementById("bookCover");
+  const opened = book.classList.toggle("opened");
+  cover.setAttribute("aria-expanded", String(opened));
+  cover.setAttribute("aria-label", opened ? "Kitap açıldı" : "Mektup kitabını aç");
+  document.getElementById("bookOpenHint").textContent = opened
+    ? "Bu satırlar yalnızca ikinize ait. ♡"
+    : "Mektubunu okumak için kitabın kapağını aç";
+});
 
 /* =========================================
    MEKTUP EKLE
@@ -801,7 +848,9 @@ letterForm.addEventListener("submit", async event => {
       title,
       content,
       is_shared: isShared,
-      delivery_date: deliveryDate
+      delivery_date: deliveryDate ? `${deliveryDate}T00:00:00` : null,
+      font_style: document.getElementById("letterFontStyle").value,
+      signature: document.getElementById("letterSignature").value.trim() || null
     });
 
   submitButton.disabled = false;
@@ -817,6 +866,8 @@ letterForm.addEventListener("submit", async event => {
   letterForm.reset();
   document.getElementById("letterShared").checked = true;
   document.getElementById("letterDeliveryDate").value = "";
+  document.getElementById("letterFontStyle").value = "handwritten";
+  document.getElementById("letterSignature").value = "";
 
   document.getElementById("letterModal").close();
 
