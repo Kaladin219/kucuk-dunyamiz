@@ -1114,7 +1114,7 @@ async function loadPhotos() {
     rememberFavoriteItem("photo", photo);
     return `
       <article class="photo-card content-item" id="${escapeHtml(itemDomId("photo", photo.id))}" data-entry-type="photo" data-entry-date="${escapeHtml(String(photo.created_at || "").slice(0, 10))}">
-        <details class="photo-reveal"><summary><span class="photo-closed-cover">♡</span><span>Fotoğrafı görüntüle</span></summary><img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(photo.caption || "Bir anımız")}" loading="lazy"><p>${escapeHtml(photo.caption || "♡")}</p></details>
+        <details class="photo-reveal"><summary><img class="photo-thumb" src="${escapeHtml(signedData.signedUrl)}" alt="" loading="lazy"><span>Fotoğrafı tam ekran aç</span></summary><img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(photo.caption || "Bir anımız")}" loading="lazy"><p>${escapeHtml(photo.caption || "♡")}</p></details>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(photo.created_by))} ekledi · ${escapeHtml(formatDate(photo.created_at))}</span>
         <div class="content-actions">${favoriteButton("photo", photo.id)}${photo.created_by === currentUser?.id ? `<button type="button" data-delete-table="photos" data-delete-type="photo" data-delete-id="${escapeHtml(photo.id)}" data-delete-path="${escapeHtml(photo.storage_path)}" data-delete-bucket="${PHOTO_BUCKET}">Sil</button>` : ""}</div>
       </article>`;
@@ -1130,7 +1130,7 @@ async function loadPhotos() {
       : `<img src="${escapeHtml(signedData.signedUrl)}" alt="${escapeHtml(media.caption || "Bir anımız")}" loading="lazy">`;
     return `
       <article class="photo-card content-item" id="${escapeHtml(itemDomId("media", media.id))}" data-entry-type="photo" data-entry-date="${escapeHtml(String(media.media_date || media.created_at || "").slice(0, 10))}">
-        <details class="photo-reveal"><summary><span class="photo-closed-cover">✧</span><span>${media.media_type === "video" ? "Videoyu görüntüle" : "Fotoğrafı görüntüle"}</span></summary>${visual}<p>${escapeHtml(media.caption || "♡")}</p></details>
+        <details class="photo-reveal"><summary><span class="photo-closed-cover">${media.media_type === "video" ? "▶" : "♡"}</span><span>${media.media_type === "video" ? "Videoyu aç" : "Fotoğrafı tam ekran aç"}</span></summary>${visual}<p>${escapeHtml(media.caption || "♡")}</p></details>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(media.created_by))} ekledi · ${escapeHtml(formatDate(media.media_date || media.created_at))}</span>
         <div class="content-actions">${favoriteButton("media", media.id)}${media.created_by === currentUser?.id ? `<button type="button" data-delete-table="couple_media" data-delete-type="media" data-delete-id="${escapeHtml(media.id)}" data-delete-path="${escapeHtml(media.storage_path)}" data-delete-bucket="couple-media">Sil</button>` : ""}</div>
       </article>`;
