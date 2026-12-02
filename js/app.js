@@ -82,15 +82,40 @@ function applyWorldTheme(theme) {
 }
 function installWorldThemePicker() {
   const right = document.querySelector('.topbar-right');
-  if (!right || document.getElementById('worldThemeSelect')) return;
-  const wrapper = document.createElement('label');
-  wrapper.className = 'theme-picker-wrap';
-  wrapper.innerHTML = '<span>Atmosfer</span><select id="worldThemeSelect" aria-label="Dünya temasını seç"><option value="forest">Kuzey ışıkları</option><option value="rose">Gül bahçesi</option><option value="midnight">Gece göğü</option></select>';
-  right.insertBefore(wrapper, right.firstChild);
-  wrapper.querySelector('select').addEventListener('change', event => applyWorldTheme(event.target.value));
+  if (!right) return;
+  if (!document.getElementById('worldThemeSelect')) {
+    const wrapper = document.createElement('label');
+    wrapper.className = 'theme-picker-wrap';
+    wrapper.innerHTML = '<span>Atmosfer</span><select id="worldThemeSelect" aria-label="Dünya temasını seç"><option value="forest">Kuzey ışıkları</option><option value="rose">Gül bahçesi</option><option value="midnight">Gece göğü</option></select>';
+    right.insertBefore(wrapper, right.firstChild);
+    wrapper.querySelector('select').addEventListener('change', event => applyWorldTheme(event.target.value));
+  }
   let saved = 'forest';
   try { saved = localStorage.getItem('little-world-theme') || 'forest'; } catch {}
   applyWorldTheme(saved);
+  installDashboardLandscapePicker();
+}
+function applyDashboardLandscape(index, remember = true) {
+  const photo = openingLandscapes[Number(index)];
+  if (!photo) return;
+  document.documentElement.style.setProperty('--dashboard-wallpaper', `url("${photo.url}")`);
+  const picker = document.getElementById('dashboardLandscapeSelect');
+  if (picker) picker.value = String(index);
+  if (remember) { try { localStorage.setItem('dashboard-landscape-index', String(index)); } catch {} }
+}
+function installDashboardLandscapePicker() {
+  const right = document.querySelector('.topbar-right');
+  if (!right || document.getElementById('dashboardLandscapeSelect')) return;
+  const wrapper = document.createElement('label');
+  wrapper.className = 'theme-picker-wrap landscape-picker-wrap';
+  wrapper.innerHTML = '<span>Manzara</span><select id="dashboardLandscapeSelect" aria-label="Ana sayfa arka planını seç"></select>';
+  const select = wrapper.querySelector('select');
+  select.innerHTML = openingLandscapes.map((photo, index) => `<option value="${index}">${photo.name}</option>`).join('');
+  select.addEventListener('change', event => applyDashboardLandscape(event.target.value));
+  right.insertBefore(wrapper, right.firstChild);
+  let saved = 0;
+  try { saved = Number(localStorage.getItem('dashboard-landscape-index') ?? 0); } catch {}
+  applyDashboardLandscape(Number.isInteger(saved) && saved >= 0 && saved < openingLandscapes.length ? saved : 0, false);
 }
 
 /* =========================================
@@ -350,16 +375,17 @@ const romanticMessages = [
 ];
 
 const openingLandscapes = [
-  { name: "Göl kıyısında gün batımı", url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Altın saatlerde dağlar", url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Sisli sabah ışığı", url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Ormanın derinlikleri", url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Dağ gölü", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Bulutların üzerindeki zirveler", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Yeşil orman yolu", url: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Ağaçların arasından gün ışığı", url: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Uzak dağ manzarası", url: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1920&q=85" },
-  { name: "Romantik doğa kaçamağı", url: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1920&q=85" }
+  { name: "Ay ışıklı gül bahçesi", url: "img/romantic-garden.png" },
+  { name: "Göl kıyısında gün batımı", url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Altın saatlerde dağlar", url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Sisli sabah ışığı", url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Ormanın derinlikleri", url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Dağ gölü", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Bulutların üzerindeki zirveler", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Yeşil orman yolu", url: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Ağaçların arasından gün ışığı", url: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Uzak dağ manzarası", url: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2560&q=90" },
+  { name: "Romantik doğa kaçamağı", url: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2560&q=90" }
 ];
 
 function selectOpeningLandscape(index, remember = true) {
@@ -380,7 +406,7 @@ function initOpeningGallery() {
   if (!openingPhotoOptions) return;
   openingPhotoOptions.innerHTML = openingLandscapes.map((photo, index) => `
     <button type="button" class="opening-photo-choice" data-photo-index="${index}" aria-label="${photo.name}" title="${photo.name}">
-      <img src="${photo.url.replace("w=1920", "w=220").replace("q=85", "q=65")}" alt="" loading="lazy">
+      <img src="${(photo.url.startsWith("http") ? photo.url.replace("w=2560", "w=320").replace("q=90", "q=75") : photo.url)}" alt="" loading="lazy">
       <span>${photo.name}</span>
     </button>
   `).join("");
@@ -388,11 +414,12 @@ function initOpeningGallery() {
     const button = event.target.closest("[data-photo-index]");
     if (button) selectOpeningLandscape(Number(button.dataset.photoIndex));
   });
-  let previous = -1;
-  try { previous = Number(localStorage.getItem("opening-landscape-index")); } catch {}
-  let next = Math.floor(Math.random() * openingLandscapes.length);
-  if (openingLandscapes.length > 1 && next === previous) next = (next + 1 + Math.floor(Math.random() * (openingLandscapes.length - 1))) % openingLandscapes.length;
-  selectOpeningLandscape(next);
+  let saved = -1;
+  try { saved = Number(localStorage.getItem("opening-landscape-index")); } catch {}
+  const selected = Number.isInteger(saved) && saved >= 0 && saved < openingLandscapes.length
+    ? saved
+    : Math.floor(Math.random() * openingLandscapes.length);
+  selectOpeningLandscape(selected);
   // Preload the full-size images so changing the scene feels immediate.
   openingLandscapes.forEach(photo => { const image = new Image(); image.src = photo.url; });
 }
