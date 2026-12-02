@@ -2292,3 +2292,43 @@ button {
   .dashboard::before,.hero::before,.hero-heart,.folder-grid .feature-card,.folder-cover span,
   .collection-section,.collection-section::before { animation:none !important; transition:none !important; }
 }
+
+
+/* VISIBILITY FIX — keep the photographic wallpaper above the dashboard paint layer */
+.dashboard { position:relative; isolation:isolate; }
+.dashboard::before {
+  z-index:0 !important;
+  opacity:1;
+}
+.dashboard::after {
+  z-index:0 !important;
+}
+.dashboard > .ambient-background {
+  z-index:1 !important;
+}
+.dashboard > header,
+.dashboard > .hero,
+.dashboard > main,
+.dashboard > footer {
+  position:relative;
+  z-index:2 !important;
+}
+.dashboard::before {
+  background:
+    linear-gradient(180deg,rgba(5,11,20,.20),rgba(7,12,22,.48) 52%,rgba(5,10,18,.72)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88") center/cover no-repeat !important;
+}
+.hero {
+  background:
+    linear-gradient(90deg,rgba(5,12,20,.38),rgba(5,12,20,.04) 58%,rgba(5,12,20,.16)),
+    linear-gradient(0deg,rgba(5,11,20,.40),transparent 50%),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=90") center 48%/cover no-repeat !important;
+}
+.folder-cover {
+  background-size:cover !important;
+  background-position:center !important;
+  min-height:190px;
+}
+.folder-cover::after {
+  background:linear-gradient(180deg,rgba(5,14,9,.02),rgba(5,14,9,.34)) !important;
+}
