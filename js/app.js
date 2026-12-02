@@ -351,12 +351,9 @@ const romanticMessages = [
 ];
 
 function applyOpeningChoices() {
-  const theme = localStorage.getItem("opening-world-theme") || "forest";
-  const lamp = localStorage.getItem("opening-lamp-style") || "classic";
+  const theme = "rose";
   scene.dataset.openingTheme = theme;
-  openingLamp.dataset.lampStyle = lamp;
-  if (openingThemeSelect) openingThemeSelect.value = theme;
-  if (openingLampSelect) openingLampSelect.value = lamp;
+  openingLamp.dataset.lampStyle = "romantic";
 }
 
 openingThemeSelect?.addEventListener("change", () => {
