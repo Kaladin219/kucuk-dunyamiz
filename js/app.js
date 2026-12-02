@@ -23,8 +23,7 @@ const pull = document.getElementById("pull");
 const pullHint = document.getElementById("pullHint");
 const openingLamp = document.getElementById("openingLamp");
 const romanticMessage = document.getElementById("romanticMessage");
-const openingThemeSelect = document.getElementById("openingThemeSelect");
-const openingLampSelect = document.getElementById("openingLampSelect");
+const openingPhotoOptions = document.getElementById("openingPhotoOptions");
 
 const login = document.getElementById("login");
 const loginForm = document.getElementById("loginForm");
@@ -350,23 +349,55 @@ const romanticMessages = [
   "Bu ışık her yandığında hatırla: burada seni bekleyen biri var. ♡"
 ];
 
-function applyOpeningChoices() {
-  const theme = "rose";
-  scene.dataset.openingTheme = theme;
-  openingLamp.dataset.lampStyle = "romantic";
+const openingLandscapes = [
+  { name: "Göl kıyısında gün batımı", url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Altın saatlerde dağlar", url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Sisli sabah ışığı", url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Ormanın derinlikleri", url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Dağ gölü", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Bulutların üzerindeki zirveler", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Yeşil orman yolu", url: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Ağaçların arasından gün ışığı", url: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Uzak dağ manzarası", url: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1920&q=85" },
+  { name: "Romantik doğa kaçamağı", url: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1920&q=85" }
+];
+
+function selectOpeningLandscape(index, remember = true) {
+  const photo = openingLandscapes[index];
+  if (!photo) return;
+  scene.style.setProperty("--opening-photo", `url("${photo.url}")`);
+  scene.dataset.photoIndex = String(index);
+  openingPhotoOptions?.querySelectorAll("button").forEach((button, i) => {
+    button.classList.toggle("is-selected", i === index);
+    button.setAttribute("aria-pressed", String(i === index));
+  });
+  if (remember) {
+    try { localStorage.setItem("opening-landscape-index", String(index)); } catch {}
+  }
 }
 
-openingThemeSelect?.addEventListener("change", () => {
-  scene.dataset.openingTheme = openingThemeSelect.value;
-  localStorage.setItem("opening-world-theme", openingThemeSelect.value);
-});
+function initOpeningGallery() {
+  if (!openingPhotoOptions) return;
+  openingPhotoOptions.innerHTML = openingLandscapes.map((photo, index) => `
+    <button type="button" class="opening-photo-choice" data-photo-index="${index}" aria-label="${photo.name}" title="${photo.name}">
+      <img src="${photo.url.replace("w=1920", "w=220").replace("q=85", "q=65")}" alt="" loading="lazy">
+      <span>${photo.name}</span>
+    </button>
+  `).join("");
+  openingPhotoOptions.addEventListener("click", event => {
+    const button = event.target.closest("[data-photo-index]");
+    if (button) selectOpeningLandscape(Number(button.dataset.photoIndex));
+  });
+  let previous = -1;
+  try { previous = Number(localStorage.getItem("opening-landscape-index")); } catch {}
+  let next = Math.floor(Math.random() * openingLandscapes.length);
+  if (openingLandscapes.length > 1 && next === previous) next = (next + 1 + Math.floor(Math.random() * (openingLandscapes.length - 1))) % openingLandscapes.length;
+  selectOpeningLandscape(next);
+  // Preload the full-size images so changing the scene feels immediate.
+  openingLandscapes.forEach(photo => { const image = new Image(); image.src = photo.url; });
+}
 
-openingLampSelect?.addEventListener("change", () => {
-  openingLamp.dataset.lampStyle = openingLampSelect.value;
-  localStorage.setItem("opening-lamp-style", openingLampSelect.value);
-});
-
-applyOpeningChoices();
+initOpeningGallery();
 
 function lightUpWorld() {
   if (lampIsOn) return;
