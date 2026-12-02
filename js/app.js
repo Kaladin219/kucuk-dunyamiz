@@ -403,7 +403,7 @@ function selectOpeningLandscape(index, remember = true) {
     button.setAttribute("aria-pressed", String(i === index));
   });
   if (remember) {
-    try { localStorage.setItem("opening-landscape-index", String(index)); } catch {}
+    try { localStorage.setItem("opening-landscape-index-v2", String(index)); } catch {}
   }
 }
 
@@ -420,10 +420,10 @@ function initOpeningGallery() {
     if (button) selectOpeningLandscape(Number(button.dataset.photoIndex));
   });
   let saved = -1;
-  try { saved = Number(localStorage.getItem("opening-landscape-index")); } catch {}
+  try { saved = Number(localStorage.getItem("opening-landscape-index-v2")); } catch {}
   const selected = Number.isInteger(saved) && saved >= 0 && saved < openingLandscapes.length
     ? saved
-    : Math.floor(Math.random() * openingLandscapes.length);
+    : 0;
   selectOpeningLandscape(selected);
   // Preload the full-size images so changing the scene feels immediate.
   openingLandscapes.forEach(photo => { const image = new Image(); image.src = photo.url; });
