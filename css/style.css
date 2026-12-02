@@ -2581,3 +2581,6 @@ button {
  .vinyl-record { flex-basis:112px; width:112px; height:112px; }
  .photo-lightbox { padding:54px 10px 20px; }
 }
+
+.photo-reveal summary .photo-thumb { display:block; flex:0 0 96px; width:96px; height:66px; object-fit:cover; border-radius:9px; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+.photo-reveal summary span:not(.photo-closed-cover) { font-weight:600; }
