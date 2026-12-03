@@ -2874,3 +2874,89 @@ button {
 
 /* Keep the first impression cinematic and uncluttered; landscape selection remains in the dashboard. */
 .scene .opening-photo-picker { display:none !important; }
+
+
+/* FIX: use the supplied moonlit rose garden in both views; retire unrelated scenery. */
+:root { --green-dark:#071019; --green:#10211f; --green-soft:#1d302d; --gold:#dfbd7c; --gold-light:#f7e6bd; --line:rgba(230,199,142,.28); }
+:root[data-theme="rose"] { --theme-panel:rgba(27,24,33,.76); --theme-accent:#e8c68b; --theme-glow:rgba(220,166,115,.20); }
+.garden-scene {
+  z-index:0 !important; inset:-2% !important;
+  background:
+    linear-gradient(90deg,rgba(3,8,14,.12),rgba(4,10,16,.10) 48%,rgba(3,8,14,.34)),
+    var(--opening-photo,url("../img/romantic-garden.png")) center 48%/cover no-repeat !important;
+  animation:entry-garden-breathe 30s ease-in-out infinite alternate;
+  transition:filter 1.8s ease,transform 2.2s ease,background-image .5s ease !important;
+}
+.scene:not(.lit) .garden-scene { filter:saturate(1.08) brightness(.76) blur(0) !important; transform:scale(1.035) !important; }
+.scene.lit .garden-scene { filter:saturate(1.16) brightness(1.02) blur(0) !important; transform:scale(1.08) !important; }
+.scene:not(.lit) .dark-curtain {
+  opacity:.64 !important;
+  background:linear-gradient(90deg,rgba(3,8,14,.10),rgba(4,9,15,.10) 48%,rgba(3,8,14,.46)),linear-gradient(0deg,rgba(3,8,14,.24),transparent 58%,rgba(3,8,14,.16)) !important;
+}
+.scene.lit .dark-curtain { opacity:.22 !important; }
+.scene::before {
+  content:""; position:absolute; inset:-10%; z-index:2; pointer-events:none; opacity:.42;
+  background:
+    radial-gradient(ellipse at 30% 26%,rgba(255,221,167,.13),transparent 36%),
+    radial-gradient(ellipse at 76% 74%,rgba(231,154,179,.10),transparent 34%),
+    radial-gradient(2px 2px at 14% 20%,#fff0cf 45%,transparent 70%),
+    radial-gradient(1px 1px at 37% 68%,#fff 45%,transparent 70%),
+    radial-gradient(2px 2px at 83% 18%,#fff0cf 45%,transparent 70%),
+    radial-gradient(1px 1px at 74% 82%,#fff 45%,transparent 70%);
+  filter:blur(1px); animation:rose-moonlight 18s ease-in-out infinite alternate;
+}
+.scene.lit::before { opacity:.68; }
+@keyframes rose-moonlight { to { transform:translate3d(1.5%,-1%,0) scale(1.025); } }
+.opening-photo-picker {
+  display:block !important; z-index:8 !important;
+  top:auto !important; right:auto !important; left:clamp(18px,4vw,64px) !important; bottom:22px !important;
+  width:min(440px,44vw) !important;
+  border-color:rgba(238,211,167,.35); background:rgba(5,12,18,.66);
+}
+.opening-photo-picker-heading { color:#f8e6c6; }
+.opening-photo-picker-heading small { color:rgba(255,242,220,.76); }
+.opening-photo-options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.opening-photo-choice { height:68px; border-radius:11px; }
+.opening-photo-choice span { opacity:1; font-size:8px; }
+.opening-photo-choice.is-selected { outline-color:#f5dba4; }
+.dashboard { background:#071019 !important; }
+.dashboard::before {
+  background:
+    linear-gradient(180deg,rgba(5,10,18,.28),rgba(7,12,20,.62) 55%,rgba(7,12,20,.9)),
+    var(--dashboard-wallpaper,url("../img/romantic-garden.png")) center/cover fixed no-repeat !important;
+  opacity:1;
+}
+.dashboard .hero {
+  background:
+    linear-gradient(180deg,rgba(4,9,16,.22),rgba(4,9,16,.62)),
+    var(--dashboard-wallpaper,url("../img/romantic-garden.png")) center 48%/cover no-repeat !important;
+  animation:hero-scene-arrive 28s ease-in-out infinite alternate;
+}
+@keyframes hero-scene-arrive { to { background-position:center 55%; } }
+.ambient-background::after { display:none !important; }
+.ambient-background::before {
+  opacity:.55;
+  background-image:
+    radial-gradient(circle,rgba(255,231,185,.92) 0 1.5px,transparent 8px),
+    radial-gradient(circle,rgba(246,192,174,.85) 0 1px,transparent 7px),
+    radial-gradient(circle,rgba(255,240,207,.82) 0 1.5px,transparent 8px),
+    radial-gradient(circle,rgba(240,202,165,.8) 0 1px,transparent 7px);
+}
+.ambient-glow--one { background:#ba8b5a; }
+.ambient-glow--two { background:#9c617d; }
+.feature-card { background:linear-gradient(145deg,rgba(29,25,32,.78),rgba(16,25,29,.72)); border-color:rgba(230,199,142,.25); }
+.feature-card:hover { background:linear-gradient(145deg,rgba(48,34,41,.86),rgba(19,34,37,.82)); border-color:rgba(247,220,170,.58); }
+.home-soundtrack,.content-item { background:linear-gradient(145deg,rgba(27,26,34,.86),rgba(12,24,30,.9)); }
+@media(max-width:760px) {
+  .opening-photo-picker { top:10px !important; left:10px !important; right:10px !important; bottom:auto !important; width:auto !important; }
+  .opening-photo-options { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .opening-photo-choice { height:54px; }
+  .scene .opening-lamp { top:18% !important; width:clamp(120px,34vw,165px) !important; }
+  .scene .pull-hint { top:calc(18% + 235px) !important; }
+  .scene .romantic-message { top:57% !important; }
+  .scene .login { bottom:4% !important; }
+  .dashboard::before { background-attachment:scroll !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .garden-scene,.scene::before,.dashboard .hero,.ambient-background::before { animation:none !important; }
+}
