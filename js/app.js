@@ -392,6 +392,8 @@ function selectOpeningLandscape(index, remember = true) {
   picker?.style.setProperty("display", "block", "important");
   scene.dataset.photoIndex = String(index);
   scene.classList.toggle("aurora-active", Boolean(photo.aurora));
+  document.getElementById("openingPhotoCurrent")?.replaceChildren(document.createTextNode(photo.name));
+  setOpeningPhotoPickerOpen(false);
   openingPhotoOptions?.querySelectorAll("button").forEach((button, i) => {
     button.classList.toggle("is-selected", i === index);
     button.setAttribute("aria-pressed", String(i === index));
@@ -400,8 +402,25 @@ function selectOpeningLandscape(index, remember = true) {
     try { localStorage.setItem("opening-landscape-index-v2", String(index)); } catch {}
   }
 }
+function setOpeningPhotoPickerOpen(isOpen) {
+  const panel = document.getElementById("openingPhotoPanel");
+  const toggle = document.getElementById("openingPhotoToggle");
+  const picker = document.getElementById("openingPhotoPicker");
+  if (!panel || !toggle) return;
+  panel.hidden = !isOpen;
+  toggle.setAttribute("aria-expanded", String(isOpen));
+  picker?.classList.toggle("is-open", isOpen);
+}
+
 function initOpeningGallery() {
   if (!openingPhotoOptions) return;
+  const toggle = document.getElementById("openingPhotoToggle");
+  toggle?.addEventListener("click", () => {
+    const panel = document.getElementById("openingPhotoPanel");
+    setOpeningPhotoPickerOpen(Boolean(panel?.hidden));
+  });
+  document.getElementById("closeOpeningPhotoPicker")?.addEventListener("click", () => setOpeningPhotoPickerOpen(false));
+  setOpeningPhotoPickerOpen(false);
   openingPhotoOptions.innerHTML = openingLandscapes.map((photo, index) => `
     <button type="button" class="opening-photo-choice" data-photo-index="${index}" aria-label="${photo.name}" title="${photo.name}">
       <img src="${(photo.url.startsWith("http") ? photo.url.replace("w=2560", "w=320").replace("q=90", "q=75") : photo.url)}" alt="" loading="lazy">

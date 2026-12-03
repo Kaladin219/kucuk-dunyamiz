@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07110d">
   <title>Küçük Dünyamız ❤️</title>
-  <link rel="stylesheet" href="css/style.css?v=winter-scenes-20261203-1">
+  <link rel="stylesheet" href="css/style.css?v=winter-scenes-20261203-2">
 </head>
 <body>
 
@@ -15,9 +15,20 @@
 
   <div class="garden-scene"></div>
   <div class="dark-curtain" id="darkCurtain"></div>
-  <section class="opening-photo-picker" id="openingPhotoPicker" aria-label="Giriş arka planı fotoğrafları">
-    <div class="opening-photo-picker-heading"><span>HİKÂYEMİZDEN MANZARALAR</span><small>Bir fotoğraf seç veya her açılışta yenisini gör</small></div>
-    <div class="opening-photo-options" id="openingPhotoOptions"></div>
+  <section class="opening-photo-picker" id="openingPhotoPicker" aria-label="Giriş manzarası seçimi">
+    <button type="button" class="opening-photo-toggle" id="openingPhotoToggle" aria-expanded="false" aria-controls="openingPhotoPanel">
+      <span class="opening-photo-toggle-icon" aria-hidden="true">✦</span>
+      <span class="opening-photo-toggle-label">Manzara seç</span>
+      <span class="opening-photo-current" id="openingPhotoCurrent" aria-live="polite">Ay ışıklı gül bahçesi</span>
+      <span class="opening-photo-toggle-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="opening-photo-panel" id="openingPhotoPanel" hidden>
+      <div class="opening-photo-picker-heading">
+        <span>HİKÂYEMİZDEN MANZARALAR</span>
+        <button type="button" class="opening-photo-close" id="closeOpeningPhotoPicker" aria-label="Manzara seçeneklerini kapat">×</button>
+      </div>
+      <div class="opening-photo-options" id="openingPhotoOptions"></div>
+    </div>
   </section>
 
 
@@ -633,7 +644,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/app.js?v=winter-scenes-20261203-1"></script>
+<script src="js/app.js?v=winter-scenes-20261203-2"></script>
 
 </body>
 </html>
