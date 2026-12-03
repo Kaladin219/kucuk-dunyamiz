@@ -88,7 +88,9 @@ function installWorldThemePicker() {
 function applyDashboardLandscape(index, remember = true) {
   const photo = openingLandscapes[Number(index)];
   if (!photo) return;
-  document.documentElement.style.setProperty("--dashboard-wallpaper", `url("${photo.url}")`);
+  const wallpaper = `url("${photo.url}")`;
+  document.documentElement.style.setProperty("--dashboard-wallpaper", wallpaper);
+  dashboard.style.setProperty("--dashboard-wallpaper", wallpaper);
   const picker = document.getElementById("dashboardLandscapeSelect");
   if (picker) picker.value = String(index);
   if (remember) { try { localStorage.setItem("dashboard-landscape-index", String(index)); } catch {} }
@@ -372,7 +374,17 @@ const openingLandscapes = [
 function selectOpeningLandscape(index, remember = true) {
   const photo = openingLandscapes[index];
   if (!photo) return;
-  scene.style.setProperty("--opening-photo", `url("${photo.url}")`);
+  const image = `url("${photo.url}")`;
+  scene.style.setProperty("--opening-photo", image);
+  const garden = scene.querySelector(".garden-scene");
+  if (garden) {
+    garden.style.setProperty("background-image", `linear-gradient(90deg,rgba(2,8,13,.18),rgba(3,8,16,.05) 52%,rgba(2,7,13,.28)),linear-gradient(180deg,rgba(2,7,12,.12),rgba(2,7,12,.18) 50%,rgba(2,7,12,.52)),${image}`, "important");
+    garden.style.setProperty("background-size", "cover,cover,cover", "important");
+    garden.style.setProperty("background-position", "center center,center center,center center", "important");
+    garden.style.setProperty("background-repeat", "no-repeat,no-repeat,no-repeat", "important");
+  }
+  const picker = document.getElementById("openingPhotoPicker");
+  picker?.style.setProperty("display", "block", "important");
   scene.dataset.photoIndex = String(index);
   openingPhotoOptions?.querySelectorAll("button").forEach((button, i) => {
     button.classList.toggle("is-selected", i === index);
@@ -382,7 +394,6 @@ function selectOpeningLandscape(index, remember = true) {
     try { localStorage.setItem("opening-landscape-index-v2", String(index)); } catch {}
   }
 }
-
 function initOpeningGallery() {
   if (!openingPhotoOptions) return;
   openingPhotoOptions.innerHTML = openingLandscapes.map((photo, index) => `
