@@ -366,9 +366,7 @@ const romanticMessages = [
 
 const openingLandscapes = [
   { name: "Ay ışıklı gül bahçesi", url: "img/romantic-garden.png" },
-  { name: "Güllerle çevrili taş yol", url: "https://images.unsplash.com/photo-1781438150201-50aae7557825?auto=format&fit=crop&w=2560&q=88" },
-  { name: "Gece bahçesinde fenerler", url: "https://images.unsplash.com/photo-1781946024474-85cb7b297def?auto=format&fit=crop&w=2560&q=88" },
-  { name: "Çiçekler arasında sıcak ışık", url: "https://images.unsplash.com/photo-1673161465152-14769f9380da?auto=format&fit=crop&w=2560&q=88" }
+  { name: "Lambalı bahçe sahnesi", url: "img/sahne.jpg" }
 ];
 
 function selectOpeningLandscape(index, remember = true) {
