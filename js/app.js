@@ -90,6 +90,7 @@ function applyDashboardLandscape(index, remember = true) {
   if (!photo) return;
   const wallpaper = `url("${photo.url}")`;
   document.documentElement.style.setProperty("--dashboard-wallpaper", wallpaper);
+  dashboard.classList.toggle("aurora-active", Boolean(photo.aurora));
   dashboard.style.setProperty("--dashboard-wallpaper", wallpaper);
   const picker = document.getElementById("dashboardLandscapeSelect");
   if (picker) picker.value = String(index);
@@ -368,7 +369,11 @@ const romanticMessages = [
 
 const openingLandscapes = [
   { name: "Ay ışıklı gül bahçesi", url: "img/romantic-garden.png" },
-  { name: "Lambalı bahçe sahnesi", url: "img/lambali-bahce.png" }
+  { name: "Lambalı bahçe sahnesi", url: "img/lambali-bahce.png" },
+  { name: "Kutup ışıkları", url: "img/aurora-mountains.png", aurora: true },
+  { name: "Buzlu göl aurorası", url: "img/frozen-lake.png", aurora: true },
+  { name: "Karlı dağ evi", url: "img/winter-cabin.png", aurora: true },
+  { name: "Kış gülleri", url: "img/frosted-roses.png", aurora: true }
 ];
 
 function selectOpeningLandscape(index, remember = true) {
@@ -386,6 +391,7 @@ function selectOpeningLandscape(index, remember = true) {
   const picker = document.getElementById("openingPhotoPicker");
   picker?.style.setProperty("display", "block", "important");
   scene.dataset.photoIndex = String(index);
+  scene.classList.toggle("aurora-active", Boolean(photo.aurora));
   openingPhotoOptions?.querySelectorAll("button").forEach((button, i) => {
     button.classList.toggle("is-selected", i === index);
     button.setAttribute("aria-pressed", String(i === index));
