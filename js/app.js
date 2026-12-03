@@ -368,7 +368,7 @@ const romanticMessages = [
 
 const openingLandscapes = [
   { name: "Ay ışıklı gül bahçesi", url: "img/romantic-garden.png" },
-  { name: "Lambalı bahçe sahnesi", url: "img/sahne.jpg" }
+  { name: "Lambalı bahçe sahnesi", url: "img/lambali-bahce.png" }
 ];
 
 function selectOpeningLandscape(index, remember = true) {

@@ -2986,3 +2986,8 @@ button {
 .dashboard > .hero,
 .dashboard > main,
 .dashboard > footer { z-index:2 !important; }
+
+
+/* The two requested landscape choices should be shown side by side. */
+.opening-photo-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (max-width:760px) { .opening-photo-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
