@@ -71,50 +71,40 @@ const specialDayForm = document.getElementById("specialDayForm");
 
 const toast = document.getElementById("toast");
 
-/* Kişiselleştirilebilir dünya temaları */
-const worldThemes = { forest: true, rose: true, midnight: true };
-function applyWorldTheme(theme) {
-  const safeTheme = Object.prototype.hasOwnProperty.call(worldThemes, theme) ? theme : 'forest';
-  document.documentElement.dataset.theme = safeTheme;
-  try { localStorage.setItem('little-world-theme', safeTheme); } catch {}
-  const picker = document.getElementById('worldThemeSelect');
-  if (picker) picker.value = safeTheme;
+/* Tek dünya: romantik gül bahçesi */
+const worldThemes = { rose: true };
+function applyWorldTheme() {
+  document.documentElement.dataset.theme = "rose";
+  try { localStorage.setItem("little-world-theme", "rose"); } catch {}
+  document.getElementById("worldThemeSelect")?.closest(".theme-picker-wrap")?.remove();
 }
 function installWorldThemePicker() {
-  const right = document.querySelector('.topbar-right');
+  const right = document.querySelector(".topbar-right");
   if (!right) return;
-  if (!document.getElementById('worldThemeSelect')) {
-    const wrapper = document.createElement('label');
-    wrapper.className = 'theme-picker-wrap';
-    wrapper.innerHTML = '<span>Atmosfer</span><select id="worldThemeSelect" aria-label="Dünya temasını seç"><option value="forest">Kuzey ışıkları</option><option value="rose">Gül bahçesi</option><option value="midnight">Gece göğü</option></select>';
-    right.insertBefore(wrapper, right.firstChild);
-    wrapper.querySelector('select').addEventListener('change', event => applyWorldTheme(event.target.value));
-  }
-  let saved = 'forest';
-  try { saved = localStorage.getItem('little-world-theme') || 'forest'; } catch {}
-  applyWorldTheme(saved);
+  document.getElementById("worldThemeSelect")?.closest(".theme-picker-wrap")?.remove();
+  applyWorldTheme("rose");
   installDashboardLandscapePicker();
 }
 function applyDashboardLandscape(index, remember = true) {
   const photo = openingLandscapes[Number(index)];
   if (!photo) return;
-  document.documentElement.style.setProperty('--dashboard-wallpaper', `url("${photo.url}")`);
-  const picker = document.getElementById('dashboardLandscapeSelect');
+  document.documentElement.style.setProperty("--dashboard-wallpaper", `url("${photo.url}")`);
+  const picker = document.getElementById("dashboardLandscapeSelect");
   if (picker) picker.value = String(index);
-  if (remember) { try { localStorage.setItem('dashboard-landscape-index', String(index)); } catch {} }
+  if (remember) { try { localStorage.setItem("dashboard-landscape-index", String(index)); } catch {} }
 }
 function installDashboardLandscapePicker() {
-  const right = document.querySelector('.topbar-right');
-  if (!right || document.getElementById('dashboardLandscapeSelect')) return;
-  const wrapper = document.createElement('label');
-  wrapper.className = 'theme-picker-wrap landscape-picker-wrap';
+  const right = document.querySelector(".topbar-right");
+  if (!right || document.getElementById("dashboardLandscapeSelect")) return;
+  const wrapper = document.createElement("label");
+  wrapper.className = "theme-picker-wrap landscape-picker-wrap";
   wrapper.innerHTML = '<span>Manzara</span><select id="dashboardLandscapeSelect" aria-label="Ana sayfa arka planını seç"></select>';
-  const select = wrapper.querySelector('select');
-  select.innerHTML = openingLandscapes.map((photo, index) => `<option value="${index}">${photo.name}</option>`).join('');
-  select.addEventListener('change', event => applyDashboardLandscape(event.target.value));
+  const select = wrapper.querySelector("select");
+  select.innerHTML = openingLandscapes.map((photo, index) => `<option value="${index}">${photo.name}</option>`).join("");
+  select.addEventListener("change", event => applyDashboardLandscape(event.target.value));
   right.insertBefore(wrapper, right.firstChild);
   let saved = 0;
-  try { saved = Number(localStorage.getItem('dashboard-landscape-index') ?? 0); } catch {}
+  try { saved = Number(localStorage.getItem("dashboard-landscape-index") ?? 0); } catch {}
   applyDashboardLandscape(Number.isInteger(saved) && saved >= 0 && saved < openingLandscapes.length ? saved : 0, false);
 }
 
@@ -376,21 +366,9 @@ const romanticMessages = [
 
 const openingLandscapes = [
   { name: "Ay ışıklı gül bahçesi", url: "img/romantic-garden.png" },
-  { name: "Göl kıyısında gün batımı", url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Altın saatlerde dağlar", url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Sisli sabah ışığı", url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Ormanın derinlikleri", url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Dağ gölü", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Bulutların üzerindeki zirveler", url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Yeşil orman yolu", url: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Ağaçların arasından gün ışığı", url: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Uzak dağ manzarası", url: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Romantik doğa kaçamağı", url: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Güller içinde gizli patika", url: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Orman şelalesi", url: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Lavanta tarlasında gün batımı", url: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Yıldızlı gece", url: "https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=2560&q=90" },
-  { name: "Sessiz sahil", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2560&q=90" }
+  { name: "Güllerle çevrili taş yol", url: "https://images.unsplash.com/photo-1781438150201-50aae7557825?auto=format&fit=crop&w=2560&q=88" },
+  { name: "Gece bahçesinde fenerler", url: "https://images.unsplash.com/photo-1781946024474-85cb7b297def?auto=format&fit=crop&w=2560&q=88" },
+  { name: "Çiçekler arasında sıcak ışık", url: "https://images.unsplash.com/photo-1673161465152-14769f9380da?auto=format&fit=crop&w=2560&q=88" }
 ];
 
 function selectOpeningLandscape(index, remember = true) {
