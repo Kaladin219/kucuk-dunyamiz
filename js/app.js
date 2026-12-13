@@ -1126,7 +1126,7 @@ async function loadMemories() {
 
   const { data, error } = await supabaseClient
     .from("memories")
-    .select("id, title, description, memory_date, created_by, partner_id, created_at")
+    .select("id, title, description, memory_date, created_by, partner_id, created_at, photo_path")
     .order("memory_date", { ascending: false });
 
   if (error) {
@@ -1145,20 +1145,24 @@ async function loadMemories() {
     return;
   }
 
-  memoriesList.innerHTML = data.map(memory => {
+  const memoryCards = await Promise.all(data.map(async memory => {
     rememberFavoriteItem("memory", memory);
+    let photoMarkup = "";
+    if (memory.photo_path) {
+      const { data: signed } = await supabaseClient.storage.from(PHOTO_BUCKET).createSignedUrl(memory.photo_path, 3600);
+      if (signed?.signedUrl) photoMarkup = '<img class="memory-photo" src="' + escapeHtml(signed.signedUrl) + '" alt="' + escapeHtml(memory.title || "Anı fotoğrafı") + '" loading="lazy">';
+    }
     return `
-    <article class="content-item" id="${escapeHtml(itemDomId("memory", memory.id))}" data-entry-type="memory" data-entry-date="${escapeHtml(String(memory.memory_date || memory.created_at || "").slice(0, 10))}">
-      <h3>✧ Kapalı bir anı</h3>
-      <p class="content-teaser">Bu anının hikâyesi burada saklı. ♡</p><details class="memory-reveal"><summary>Anının hikâyesini oku</summary><p>${escapeHtml(memory.description || "Bu anıya henüz bir not eklenmemiş.")}</p></details>
-      <span class="content-meta">
-        ${escapeHtml(formatDate(memory.memory_date))}
-      </span>
+    <article class="content-item memory-journal-entry" id="${escapeHtml(itemDomId("memory", memory.id))}" data-entry-type="memory" data-entry-date="${escapeHtml(String(memory.memory_date || memory.created_at || "").slice(0, 10))}">
+      <span class="journal-date">${escapeHtml(formatDate(memory.memory_date))}</span>
+      <h3>✧ ${escapeHtml(memory.title || "Kapalı bir anı")}</h3>
+      <details class="memory-reveal"><summary>Anının hikâyesini oku</summary><p>${escapeHtml(memory.description || "Bu anıya henüz bir not eklenmemiş.")}</p>${photoMarkup}</details>
       <span class="content-meta content-author">${escapeHtml(getCreatorName(memory.created_by))} ekledi · ${escapeHtml(formatDate(memory.created_at))}</span>
       <div class="content-actions">${favoriteButton("memory", memory.id)}${memory.created_by === currentUser?.id ? `<button type="button" data-delete-table="memories" data-delete-type="memory" data-delete-id="${escapeHtml(memory.id)}">Sil</button>` : ""}</div>
     </article>
   `;
-  }).join("");
+  }));
+  memoriesList.innerHTML = memoryCards.join("");
   bindFavoriteButtons(memoriesList);
   bindDeleteButtons(memoriesList);
   applyCollectionFilters();
@@ -1190,31 +1194,34 @@ memoryForm.addEventListener("submit", async event => {
     return;
   }
 
-  const submitButton = memoryForm.querySelector(
-    'button[type="submit"]'
-  );
-
+  const submitButton = memoryForm.querySelector('button[type="submit"]');
+  const photoFile = document.getElementById("memoryPhoto")?.files?.[0] || null;
+  if (photoFile && (!photoFile.type.startsWith("image/") || photoFile.size > 10 * 1024 * 1024)) {
+    setFormMessage("memoryMessage", "En fazla 10 MB boyutunda bir fotoğraf seç.");
+    return;
+  }
   submitButton.disabled = true;
-
-  setFormMessage("memoryMessage", "Anı saklanıyor...");
-
-  const { error } = await supabaseClient
-    .from("memories")
-    .insert({
-      created_by: currentUser.id,
-      partner_id: currentProfile?.partner_id || null,
-      title,
-      description,
-      memory_date: memoryDate
-    });
-
+  setFormMessage("memoryMessage", photoFile ? "Anı ve fotoğrafı saklıyorum..." : "Anı saklanıyor...");
+  let photoPath = null;
+  if (photoFile) {
+    const extension = photoFile.name.split(".").pop().toLowerCase();
+    const safeExtension = ["jpg","jpeg","png","webp"].includes(extension) ? extension : "jpg";
+    photoPath = `${currentUser.id}/memories/${crypto.randomUUID()}.${safeExtension}`;
+    const { error: uploadError } = await supabaseClient.storage.from(PHOTO_BUCKET).upload(photoPath, photoFile, { cacheControl:"3600", upsert:false, contentType:photoFile.type });
+    if (uploadError) {
+      submitButton.disabled = false;
+      setFormMessage("memoryMessage", "Anı fotoğrafı yüklenemedi: " + getErrorMessage(uploadError));
+      return;
+    }
+  }
+  const { error } = await supabaseClient.from("memories").insert({
+    created_by: currentUser.id, partner_id: currentProfile?.partner_id || null,
+    title, description, memory_date: memoryDate, photo_path: photoPath
+  });
   submitButton.disabled = false;
-
   if (error) {
-    setFormMessage(
-      "memoryMessage",
-      "Anı kaydedilemedi: " + getErrorMessage(error)
-    );
+    if (photoPath) await supabaseClient.storage.from(PHOTO_BUCKET).remove([photoPath]);
+    setFormMessage("memoryMessage", "Anı kaydedilemedi: " + getErrorMessage(error));
     return;
   }
 
