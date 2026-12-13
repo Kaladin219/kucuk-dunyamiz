@@ -3206,3 +3206,18 @@ button {
 .memory-journal-entry h3{font:500 1.35rem Georgia,serif;color:#f4e8cf}
 .journal-date{display:inline-block;margin-bottom:8px;color:#dfc276;font-size:.8rem;letter-spacing:.08em}
 .memory-photo{display:block;width:min(100%,520px);max-height:360px;object-fit:cover;margin:14px 0 2px;border-radius:12px;box-shadow:0 14px 32px #0005}
+
+/* Generated folder-cover contact sheet, split with precise sprite positions */
+.folder-grid .folder-cover{background-image:url("../img/folder-covers.jpg");background-size:400% 200%;background-repeat:no-repeat;filter:saturate(.95);transition:transform .4s ease,filter .4s ease}
+.folder-grid .feature-card:hover .folder-cover{filter:saturate(1.08) brightness(1.07)}
+.folder-grid .folder-cover::after{background:linear-gradient(180deg,rgba(5,14,9,.02),rgba(5,14,9,.38))}
+.folder-grid .folder-cover span{visibility:hidden}
+.folder-grid .folder-cover--photos{background-position:0 0}
+.folder-grid .folder-cover--videos{background-position:33.333% 0}
+.folder-grid .folder-cover--memories{background-position:66.667% 0}
+.folder-grid .folder-cover--letters{background-position:100% 0}
+.folder-grid .folder-cover--music{background-position:0 100%}
+.folder-grid .folder-cover--notifications{background-position:33.333% 100%}
+.folder-grid .folder-cover--favorites{background-position:66.667% 100%}
+.folder-grid .folder-cover--special-days{background-position:100% 100%}
+@media(max-width:620px){.folder-grid .folder-cover{height:126px}}
