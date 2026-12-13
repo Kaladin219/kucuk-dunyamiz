@@ -187,15 +187,15 @@ document.addEventListener("click", async event => {
   if (closeComments) {
     const widget = closeComments.closest(".comment-widget");
     const panel = widget.querySelector(".comment-panel");
-    panel.hidden = true; widget.querySelector(".comment-toggle").setAttribute("aria-expanded", "false");
+    panel.hidden = true; widget.closest(".content-item")?.classList.remove("comments-open"); widget.querySelector(".comment-toggle").setAttribute("aria-expanded", "false");
   }
   if (toggle) {
     const widget = toggle.closest(".comment-widget");
     const panel = widget.querySelector(".comment-panel");
     const open = panel.hidden;
-    document.querySelectorAll(".comment-panel:not([hidden])").forEach(other => other.hidden = true);
+    document.querySelectorAll(".comment-panel:not([hidden])").forEach(other => { other.hidden = true; other.closest(".comment-widget")?.closest(".content-item")?.classList.remove("comments-open"); });
     document.querySelectorAll(".comment-toggle[aria-expanded=true]").forEach(button => button.setAttribute("aria-expanded", "false"));
-    panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open; widget.closest(".content-item")?.classList.toggle("comments-open", open); toggle.setAttribute("aria-expanded", String(open));
     if (open) await fetchCommentThread(widget);
   }
   const reply = event.target.closest("[data-reply-comment]");
