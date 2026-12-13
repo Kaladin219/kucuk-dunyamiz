@@ -145,9 +145,9 @@ function installCommentWidgets(root = document) {
     let type = card.dataset.commentType || "";
     let id = card.dataset.commentId || "";
     if (!type && card.id) {
-      const dash = card.id.indexOf("-");
-      const prefix = dash >= 0 ? card.id.slice(0, dash) : "";
-      id = dash >= 0 ? card.id.slice(dash + 1) : "";
+      const parts = card.id.split("-");
+      const prefix = parts[0] === "item" ? parts[1] : parts[0];
+      id = parts[0] === "item" ? parts.slice(2).join("-") : parts.slice(1).join("-");
       type = ({ letter: "letters", memory: "memories", photo: "photos", media: "couple_media", music: "music" })[prefix] || "";
     }
     if (!type || !id || id === "undefined") return;
