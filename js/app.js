@@ -1158,7 +1158,7 @@ async function loadMemories() {
       <h3>✧ ${escapeHtml(memory.title || "Kapalı bir anı")}</h3>
       <details class="memory-reveal"><summary>Anının hikâyesini oku</summary><p>${escapeHtml(memory.description || "Bu anıya henüz bir not eklenmemiş.")}</p>${photoMarkup}</details>
       <span class="content-meta content-author">${escapeHtml(getCreatorName(memory.created_by))} ekledi · ${escapeHtml(formatDate(memory.created_at))}</span>
-      <div class="content-actions">${favoriteButton("memory", memory.id)}${memory.created_by === currentUser?.id ? `<button type="button" data-delete-table="memories" data-delete-type="memory" data-delete-id="${escapeHtml(memory.id)}">Sil</button>` : ""}</div>
+      <div class="content-actions">${favoriteButton("memory", memory.id)}${memory.created_by === currentUser?.id ? `<button type="button" data-delete-table="memories" data-delete-type="memory" data-delete-id="${escapeHtml(memory.id)}" data-delete-path="${escapeHtml(memory.photo_path || "")}" data-delete-bucket="${PHOTO_BUCKET}">Sil</button>` : ""}</div>
     </article>
   `;
   }));
