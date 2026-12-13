@@ -3191,3 +3191,6 @@ button {
 .comment-form>button{padding:10px 14px;border:1px solid rgba(226,190,118,.35);border-radius:999px;color:#f7ecd5;background:rgba(107,83,42,.35);cursor:pointer}
 .comment-form>button:disabled{opacity:.55;cursor:wait}.comment-empty,.comment-error,.comment-loading{color:#c8c0af;font-size:.85rem}
 @media(max-width:520px){.comment-form{grid-template-columns:1fr}.comment-form>button{justify-self:end}}
+
+.letter-unread{border-color:rgba(222,185,109,.72)!important;box-shadow:0 12px 32px rgba(185,147,76,.12)!important}
+.letter-unread::before{content:"YENİ · OKUNMADI";display:inline-flex;align-self:start;margin:-2px 0 11px;padding:5px 10px;border:1px solid rgba(222,185,109,.48);border-radius:999px;color:#edcf82;font-size:.67rem;letter-spacing:.12em}
