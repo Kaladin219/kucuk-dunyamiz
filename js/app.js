@@ -130,6 +130,7 @@ let availableMusicRows = [];
 let specialDayReminderFunctionAvailable = false;
 let favoriteRows = [];
 let photoAlbums = [];
+let activeAlbumId = "__loose";
 let readLetterIds = new Set();
 let renderedMedia = [];
 const favoriteCatalog = new Map();
@@ -1281,11 +1282,16 @@ function renderPhotoAlbumLibrary(warnings = []) {
   photosList.querySelectorAll("[data-open-album]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(button.dataset.openAlbum)));
 }
 
-function renderPhotoAlbum(albumId) {
+function renderPhotoAlbum(albumId, page = 0) {
+  activeAlbumId = albumId;
   const album = photoAlbums.find(item => item.id === albumId);
   const title = album?.title || "İlk anılarımız";
   const items = renderedMedia.filter(item => item.media_type !== "video" && (albumId === "__loose" ? !item.album_id : item.album_id === albumId));
-  const html = items.map(item => {
+  const pageSize = 6;
+  const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+  const pageNumber = Math.min(Math.max(0, page), totalPages - 1);
+  const visibleItems = items.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize);
+  const html = visibleItems.map(item => {
     rememberFavoriteItem(item.type === "legacy" ? "photo" : "media", { ...item, title: item.caption || "Bir fotoğrafımız" });
     const date = item.media_date || item.created_at;
     return '<article id="' + escapeHtml(itemDomId(item.type === "legacy" ? "photo" : "media", item.id)) + '" class="album-print content-item" data-comment-type="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="photo" data-entry-date="' + escapeHtml(String(date || "").slice(0,10)) + '">' +
@@ -1295,8 +1301,9 @@ function renderPhotoAlbum(albumId) {
       (item.created_by === currentUser?.id ? '<button type="button" data-delete-table="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-delete-type="' + (item.type === "legacy" ? "photo" : "media") + '" data-delete-id="' + escapeHtml(item.id) + '" data-delete-path="' + escapeHtml(item.storage_path) + '" data-delete-bucket="' + (item.type === "legacy" ? PHOTO_BUCKET : "couple-media") + '">Sil</button>' : '') + '</div></article>';
   });
   photosList.innerHTML = '<div class="album-open-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM FOTOĞRAF KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><span>' + items.length + ' kare</span></div>' +
-    (html.length ? '<div class="album-page-grid">' + html.join("") + '</div>' : '<p class="empty-state">Bu albümde henüz kare yok. İlk fotoğrafınızı ekleyin. ♡</p>');
+    (html.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div><div class="album-page-grid album-page-turn">' + html.join("") + '</div>' : '<p class="empty-state">Bu albümde henüz kare yok. İlk fotoğrafınızı ekleyin. ♡</p>');
   document.getElementById("albumBackButton").addEventListener("click", () => renderPhotoAlbumLibrary());
+  photosList.querySelectorAll("[data-album-page]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(activeAlbumId, Number(button.dataset.albumPage))));
   bindFavoriteButtons(photosList); bindDeleteButtons(photosList);
   applyCollectionFilters();
 }
