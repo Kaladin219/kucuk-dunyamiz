@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07110d">
   <title>Küçük Dünyamız ❤️</title>
-  <link rel="stylesheet" href="css/style.css?v=phase1-routes-20261213-1">
+  <link rel="stylesheet" href="css/style.css?v=phase2-albums-videos-20261213-1">
 </head>
 <body>
 
@@ -243,6 +243,14 @@
       </article>
 
       <article class="feature-card">
+        <div class="folder-cover folder-cover--photos"><span>▶</span></div>
+        <div class="feature-icon">▶</div>
+        <h3>Video arşivimiz</h3>
+        <p><span id="videoFolderCount">0 video</span> · Hareketli anılarımız.</p>
+        <button data-scroll="videosSection">Videoları izle</button>
+      </article>
+
+      <article class="feature-card">
         <div class="folder-cover folder-cover--music"><span>♫</span></div>
         <div class="feature-icon">♫</div>
         <h3>Bizim şarkılarımız</h3>
@@ -336,14 +344,24 @@
           <span class="eyebrow">KARELERE SIĞAN HİKÂYEMİZ</span>
           <h2>Fotoğraf albümümüz</h2>
         </div>
-        <button class="add-button" data-open="photoModal">
-          + Fotoğraf veya video ekle
-        </button>
+        <div class="album-heading-actions"><button class="soft-button" id="newAlbumButton" type="button">+ Yeni albüm</button><button class="add-button" data-open="photoModal">
+          + Fotoğraf ekle
+        </button></div>
       </div>
 
       <div class="photo-grid" id="photosList">
         <p class="empty-state">Fotoğraflar yükleniyor...</p>
       </div>
+    </section>
+
+    <!-- ŞARKILAR -->
+    <section class="collection-section is-hidden" id="videosSection">
+      <div class="section-heading">
+        <div><span class="eyebrow">HAREKETLİ HATIRALAR</span><h2>Video arşivimiz</h2></div>
+        <button class="add-button" data-open="photoModal">+ Video ekle</button>
+      </div>
+      <p class="album-intro">Birlikte yaşadığımız anlar, yeniden izlemek için burada saklı.</p>
+      <div class="video-archive-grid" id="videosList"><p class="empty-state">Videolar yükleniyor...</p></div>
     </section>
 
     <!-- ŞARKILAR -->
@@ -606,7 +624,18 @@
 </dialog>
 
 
-<!-- FOTOĞRAF EKLEME PENCERESİ -->
+<!-- FOTOĞRAF EKLEME PENCERESİ --><!-- YENİ ALBÜM -->
+<dialog class="app-modal" id="albumModal">
+  <form id="albumForm" class="modal-content">
+    <button type="button" class="modal-close" data-close>×</button>
+    <span class="eyebrow">BİRLİKTE BİRİKTİRELİM</span><h2>Yeni fotoğraf albümü</h2>
+    <label for="albumTitle">Albüm adı</label><input id="albumTitle" maxlength="100" required placeholder="Örn. Yaz akşamları">
+    <label for="albumDescription">Kısa not</label><textarea id="albumDescription" maxlength="500" rows="3" placeholder="Bu albümün hikâyesi..."></textarea>
+    <p class="form-message" id="albumMessage"></p><button class="submit-button" type="submit">Albümü oluştur ♡</button>
+  </form>
+</dialog>
+
+
 <dialog class="app-modal" id="photoModal">
   <form id="photoForm" class="modal-content">
     <button type="button" class="modal-close" data-close>×</button>
@@ -620,6 +649,8 @@
       accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
       required
     >
+
+    <label for="photoAlbum">Albüme ekle</label><select id="photoAlbum"><option value="">Albüm seç</option></select>
 
     <label for="photoDate">Anının tarihi</label>
     <input type="date" id="photoDate">
