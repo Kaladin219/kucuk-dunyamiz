@@ -3146,3 +3146,31 @@ button {
     margin-bottom:16px;
   }
 }
+
+
+/* Photo book and private video archive */
+.album-heading-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.album-intro{max-width:680px;margin:-8px 0 28px;color:rgba(245,235,215,.78);font-family:Georgia,serif;font-size:1.04rem}
+.soft-button{border:1px solid rgba(226,190,118,.35);border-radius:999px;padding:11px 18px;background:rgba(25,41,33,.52);color:#f5e9cf;cursor:pointer;transition:background .25s,transform .25s}
+.soft-button:hover{background:rgba(114,91,49,.55);transform:translateY(-2px)}
+.album-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.album-shelf-card{position:relative;display:grid;grid-template-columns:110px 1fr;align-items:center;gap:18px;min-height:145px;padding:14px;text-align:left;color:#f8efd9;background:linear-gradient(135deg,rgba(37,54,41,.93),rgba(17,30,31,.96));border:1px solid rgba(222,185,109,.38);border-radius:16px;box-shadow:0 16px 38px rgba(0,0,0,.24);cursor:pointer;overflow:hidden;transition:transform .32s,box-shadow .32s}
+.album-shelf-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(0,0,0,.35),0 0 24px rgba(226,190,118,.12)}
+.album-shelf-card>img,.album-shelf-placeholder{width:110px;height:112px;object-fit:cover;border-radius:10px;box-shadow:0 5px 16px #0007}
+.album-shelf-placeholder{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#b69452,#3a513c 52%,#172b2b);font-size:2.5rem;color:#ffe8b1}
+.album-shelf-copy{display:grid;gap:8px}.album-shelf-copy strong{font:500 1.25rem Georgia,serif}.album-shelf-copy small{color:#d7cdb5;line-height:1.5}.album-shelf-mark{position:absolute;right:17px;bottom:13px;color:#e3c47d;font-size:.8rem}
+.album-open-toolbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin:6px 0 24px;padding-bottom:18px;border-bottom:1px solid rgba(226,190,118,.25)}
+.album-open-toolbar h3{margin:5px 0 0;font:500 clamp(1.4rem,3vw,2rem) Georgia,serif;color:#f7ecd5}
+.album-open-toolbar>span{color:#d4bf93;font-size:.9rem}
+.album-page-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:24px}
+.album-print{padding:12px 12px 16px;background:#f5f0e2;border-radius:3px;color:#292a22;box-shadow:0 13px 28px #0004;transform:rotate(var(--album-tilt,0deg));transition:transform .3s,box-shadow .3s;animation:collection-arrive .55s both}
+.album-print:nth-child(3n){--album-tilt:1deg}.album-print:nth-child(3n+1){--album-tilt:-.8deg}.album-print:hover{transform:translateY(-5px) rotate(0);box-shadow:0 19px 36px #0006}
+.album-photo-open{position:relative;width:100%;padding:0;border:0;background:#172522;cursor:zoom-in;overflow:hidden}.album-photo-open img{display:block;width:100%;height:230px;object-fit:cover;transition:transform .55s}.album-photo-open:hover img{transform:scale(1.04)}.album-photo-open span{position:absolute;right:10px;bottom:9px;color:white;background:#101b18b5;padding:4px 8px;border-radius:8px}
+.album-print-caption{margin:12px 3px 4px;font:1rem Georgia,serif}.album-print>small{margin-left:3px;color:#666;font-size:.75rem}.album-print .content-actions{margin-top:8px}
+.video-archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.video-memory-card{overflow:hidden;border:1px solid rgba(226,190,118,.3);border-radius:18px;background:linear-gradient(145deg,rgba(24,43,41,.96),rgba(13,25,32,.98));box-shadow:0 18px 40px #0003;animation:collection-arrive .5s both}
+.video-memory-player{background:#071311;aspect-ratio:16/9}.video-memory-player video{width:100%;height:100%;object-fit:contain}.video-memory-copy{padding:18px 20px 20px}.video-memory-copy h3{margin:6px 0 8px;color:#f5e9cf;font:500 1.3rem Georgia,serif}.video-memory-copy p{color:#c9c1ae;font-size:.88rem}.video-memory-copy .eyebrow{color:#ddc27c}
+#videosSection::before{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=88")}
+.collection-room-intro[data-room="videosSection"]::before{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85")}
+@media(max-width:620px){.album-shelf-card{grid-template-columns:82px 1fr;min-height:120px;gap:12px;padding:11px}.album-shelf-card>img,.album-shelf-placeholder{width:82px;height:92px}.album-open-toolbar{grid-template-columns:1fr auto}.album-open-toolbar>div{grid-column:1/-1;grid-row:1}.album-page-grid{gap:16px}.album-photo-open img{height:210px}.album-heading-actions{width:100%}.album-heading-actions>*{flex:1}}
+@media(prefers-reduced-motion:reduce){.album-shelf-card,.album-print,.video-memory-card{animation:none;transition:none}}
