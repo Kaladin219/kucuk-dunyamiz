@@ -811,6 +811,7 @@ async function openUserWorld() {
   renderFavorites();
   updateFolderCounts();
   applyCollectionFilters();
+  restoreDashboardRouteFromHash();
 }
 
 /* =========================================
@@ -1975,7 +1976,7 @@ collectionSections.forEach(section => {
   const backButton = document.createElement("button");
   backButton.type = "button";
   backButton.className = "back-to-folders";
-  backButton.textContent = "← Klasörlere dön";
+  backButton.textContent = "← Ana sayfaya dön";
   backButton.addEventListener("click", showFolders);
   section.prepend(backButton);
 });
@@ -2100,3 +2101,64 @@ async function initializeApp() {
 }
 
 initializeApp();
+
+
+/* Hash routes give every collection an independent address on static hosting. */
+function dashboardRouteForSection(section) {
+  return section.id
+    .replace(/Section$/, "")
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .toLowerCase();
+}
+const dashboardSectionByRoute = new Map(
+  collectionSections.map(section => [dashboardRouteForSection(section), section])
+);
+
+function renderDashboardRoute(route, scrollTarget = null) {
+  const section = dashboardSectionByRoute.get(route);
+  const isHome = !section;
+  dashboard.dataset.view = isHome ? "home" : route;
+  folderGrid?.classList.toggle("is-hidden", !isHome);
+  collectionSections.forEach(item => item.classList.toggle("is-hidden", item !== section));
+  collectionTools?.classList.toggle("is-hidden", isHome);
+  if (section) ensureCollectionRoom(section);
+  const pageHeading = section?.querySelector(".section-heading h2")?.textContent?.trim();
+  document.title = pageHeading ? `${pageHeading} · Küçük Dünyamız` : "Küçük Dünyamız ❤️";
+  requestAnimationFrame(() => {
+    if (scrollTarget instanceof Element) {
+      scrollTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+}
+
+function navigateDashboardRoute(route, { push = true, scrollTarget = null } = {}) {
+  const requested = String(route || "home").split("/").filter(Boolean).pop()?.toLowerCase() || "home";
+  const normalized = dashboardSectionByRoute.has(requested) ? requested : "home";
+  const nextHash = `#/${normalized}`;
+  if (window.location.hash !== nextHash) {
+    const method = push ? "pushState" : "replaceState";
+    window.history[method]({ dashboardRoute: normalized }, "", nextHash);
+  }
+  renderDashboardRoute(normalized, scrollTarget);
+}
+
+function restoreDashboardRouteFromHash() {
+  if (!currentUser || dashboard.hidden) return;
+  const requested = window.location.hash.slice(1).split("?")[0].split("/").filter(Boolean).pop() || "home";
+  navigateDashboardRoute(requested, { push: false });
+}
+
+function openCollection(sectionId, scrollTarget = null) {
+  const section = document.getElementById(sectionId);
+  if (!section || !section.classList.contains("collection-section")) return;
+  navigateDashboardRoute(dashboardRouteForSection(section), { push: true, scrollTarget });
+}
+
+function showFolders() {
+  navigateDashboardRoute("home", { push: true });
+}
+
+window.addEventListener("hashchange", restoreDashboardRouteFromHash);
+window.addEventListener("popstate", restoreDashboardRouteFromHash);

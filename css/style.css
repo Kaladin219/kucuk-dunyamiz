@@ -3098,3 +3098,51 @@ button {
   .opening-photo-toggle { max-width:min(100%,380px); }
   .opening-photo-current { max-width:34vw; }
 }
+
+
+/* Route shell: a collection reads as its own page, not a lower section of home. */
+.dashboard[data-view]:not([data-view="home"]) .hero,
+.dashboard[data-view]:not([data-view="home"]) .dashboard-content > .welcome-section,
+.dashboard[data-view]:not([data-view="home"]) .dashboard-content > .home-soundtrack,
+.dashboard[data-view]:not([data-view="home"]) .dashboard-content > .folder-grid,
+.dashboard[data-view]:not([data-view="home"]) .dashboard-footer {
+  display:none !important;
+}
+.dashboard[data-view]:not([data-view="home"]) .dashboard-content {
+  padding-top:clamp(16px,3vw,34px);
+}
+.dashboard[data-view]:not([data-view="home"]) .collection-section:not(.is-hidden) {
+  min-height:calc(100vh - 110px);
+  margin:0 auto 30px;
+  animation:collection-page-arrive .42s ease both;
+}
+.back-to-folders {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 22px;
+  padding:10px 15px;
+  border:1px solid rgba(233,202,158,.38);
+  border-radius:999px;
+  color:var(--cream);
+  background:rgba(255,255,255,.07);
+  font:600 13px/1.2 Arial,sans-serif;
+  cursor:pointer;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.back-to-folders:hover {
+  transform:translateX(-3px);
+  border-color:rgba(245,219,164,.75);
+  background:rgba(255,255,255,.12);
+}
+@keyframes collection-page-arrive {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media(max-width:760px) {
+  .dashboard[data-view]:not([data-view="home"]) .dashboard-content { padding:14px 10px 22px; }
+  .dashboard[data-view]:not([data-view="home"]) .collection-section:not(.is-hidden) {
+    min-height:calc(100svh - 92px);
+    margin-bottom:16px;
+  }
+}
