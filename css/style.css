@@ -3200,3 +3200,9 @@ button {
 .album-page-turn{animation:album-page-turn .42s ease both}
 @keyframes album-page-turn{from{opacity:.55;transform:translateX(12px) rotateY(-2deg)}to{opacity:1;transform:translateX(0) rotateY(0)}}
 @media(max-width:520px){.album-page-nav{gap:7px;justify-content:space-between}.album-page-nav .soft-button{padding:9px 10px;font-size:.78rem}}
+
+.memory-journal-entry{position:relative;padding-left:clamp(18px,4vw,36px);border-left:2px solid rgba(208,177,111,.34)}
+.memory-journal-entry::before{content:"";position:absolute;left:-7px;top:24px;width:11px;height:11px;border-radius:50%;background:#dfc276;box-shadow:0 0 16px rgba(223,194,118,.5)}
+.memory-journal-entry h3{font:500 1.35rem Georgia,serif;color:#f4e8cf}
+.journal-date{display:inline-block;margin-bottom:8px;color:#dfc276;font-size:.8rem;letter-spacing:.08em}
+.memory-photo{display:block;width:min(100%,520px);max-height:360px;object-fit:cover;margin:14px 0 2px;border-radius:12px;box-shadow:0 14px 32px #0005}
