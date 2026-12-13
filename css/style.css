@@ -3174,3 +3174,20 @@ button {
 .collection-room-intro[data-room="videosSection"]::before{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85")}
 @media(max-width:620px){.album-shelf-card{grid-template-columns:82px 1fr;min-height:120px;gap:12px;padding:11px}.album-shelf-card>img,.album-shelf-placeholder{width:82px;height:92px}.album-open-toolbar{grid-template-columns:1fr auto}.album-open-toolbar>div{grid-column:1/-1;grid-row:1}.album-page-grid{gap:16px}.album-photo-open img{height:210px}.album-heading-actions{width:100%}.album-heading-actions>*{flex:1}}
 @media(prefers-reduced-motion:reduce){.album-shelf-card,.album-print,.video-memory-card{animation:none;transition:none}}
+
+/* Shared notes and replies on saved items */
+.comment-widget{margin-top:16px;padding-top:12px;border-top:1px solid rgba(201,173,120,.2)}
+.comment-toggle{padding:5px 0;border:0;background:transparent;color:#ddc27c;font:inherit;cursor:pointer}
+.comment-toggle:hover{color:#fff0c1}
+.comment-panel{padding-top:12px}.comment-panel[hidden]{display:none}
+.comment-list{display:grid;gap:10px;max-height:300px;overflow:auto;padding-right:3px}
+.comment-entry{padding:11px 13px;border:1px solid rgba(226,190,118,.18);border-radius:11px;background:rgba(9,19,19,.4)}
+.comment-entry>div{display:flex;justify-content:space-between;gap:10px;color:#eddfc2;font-size:.83rem}
+.comment-entry time{color:#acaa9d;font-size:.72rem}.comment-entry p{margin:8px 0;color:#e3ddcf;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.comment-reply-button{border:0;background:none;color:#d9bd7a;padding:0;cursor:pointer;font-size:.78rem}
+.comment-reply{margin:10px 0 0 14px;background:rgba(70,75,56,.25)}
+.comment-form{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;margin-top:12px}
+.comment-form textarea{min-height:42px;resize:vertical;border:1px solid rgba(226,190,118,.3);border-radius:11px;padding:10px 12px;color:#f3ead9;background:rgba(5,14,15,.55);font:inherit}
+.comment-form>button{padding:10px 14px;border:1px solid rgba(226,190,118,.35);border-radius:999px;color:#f7ecd5;background:rgba(107,83,42,.35);cursor:pointer}
+.comment-form>button:disabled{opacity:.55;cursor:wait}.comment-empty,.comment-error,.comment-loading{color:#c8c0af;font-size:.85rem}
+@media(max-width:520px){.comment-form{grid-template-columns:1fr}.comment-form>button{justify-self:end}}
