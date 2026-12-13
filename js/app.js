@@ -215,6 +215,11 @@ document.addEventListener("submit", async event => {
   });
   button.disabled = false;
   if (error) { showToast("Yorum kaydedilemedi: " + getErrorMessage(error)); return; }
+  const notificationType = ({ letters: "letter", memories: "memory", photos: "photo", couple_media: "media", music: "music" })[widget.dataset.commentType];
+  if (currentProfile?.partner_id && notificationType) {
+    const { error: notificationError } = await supabaseClient.from("notifications").insert({ recipient_id: currentProfile.partner_id, actor_id: currentUser.id, item_type: notificationType, item_id: widget.dataset.commentId, title: "Yeni bir yorum", message: body, is_read: false });
+    if (notificationError) console.info("Yorum bildirimi kaydedilemedi:", notificationError.message);
+  }
   form.reset(); form.elements.body.placeholder = "Bu anıya bir şey bırak...";
   await fetchCommentThread(widget);
   showToast("Notun anının yanına bırakıldı. ♡");
@@ -1283,7 +1288,7 @@ function renderPhotoAlbum(albumId) {
   const html = items.map(item => {
     rememberFavoriteItem(item.type === "legacy" ? "photo" : "media", { ...item, title: item.caption || "Bir fotoğrafımız" });
     const date = item.media_date || item.created_at;
-    return '<article class="album-print content-item" data-comment-type="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="photo" data-entry-date="' + escapeHtml(String(date || "").slice(0,10)) + '">' +
+    return '<article id="' + escapeHtml(itemDomId(item.type === "legacy" ? "photo" : "media", item.id)) + '" class="album-print content-item" data-comment-type="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="photo" data-entry-date="' + escapeHtml(String(date || "").slice(0,10)) + '">' +
       '<button class="album-photo-open" type="button" data-photo-url="' + escapeHtml(item.url) + '" data-photo-caption="' + escapeHtml(item.caption || "♡") + '"><img src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.caption || "Bir anımız") + '" loading="lazy"><span>⤢</span></button>' +
       '<p class="album-print-caption">' + escapeHtml(item.caption || "Bir anımız") + '</p><small>' + escapeHtml(getCreatorName(item.created_by)) + ' · ' + escapeHtml(formatDate(date)) + '</small>' +
       '<div class="content-actions">' + favoriteButton(item.type === "legacy" ? "photo" : "media", item.id) +
@@ -1301,7 +1306,7 @@ function renderVideoArchive() {
   const videos = renderedMedia.filter(item => item.media_type === "video");
   videosList.innerHTML = videos.length ? videos.map(item => {
     rememberFavoriteItem("media", { ...item, title: item.caption || "Bir videomuz" });
-    return '<article class="video-memory-card content-item" data-comment-type="couple_media" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="media" data-entry-date="' + escapeHtml(String(item.media_date || item.created_at || "").slice(0,10)) + '">' +
+    return '<article id="' + escapeHtml(itemDomId("media", item.id)) + '" class="video-memory-card content-item" data-comment-type="couple_media" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="media" data-entry-date="' + escapeHtml(String(item.media_date || item.created_at || "").slice(0,10)) + '">' +
       '<div class="video-memory-player"><video src="' + escapeHtml(item.url) + '" controls playsinline preload="metadata" aria-label="' + escapeHtml(item.caption || "Anı videosu") + '"></video></div>' +
       '<div class="video-memory-copy"><span class="eyebrow">HAREKETLİ ANI</span><h3>' + escapeHtml(item.caption || "Birlikte geçirdiğimiz bir an") + '</h3><p>' + escapeHtml(getCreatorName(item.created_by)) + ' · ' + escapeHtml(formatDate(item.media_date || item.created_at)) + '</p>' +
       '<div class="content-actions">' + favoriteButton("media", item.id) + (item.created_by === currentUser?.id ? '<button type="button" data-delete-table="couple_media" data-delete-type="media" data-delete-id="' + escapeHtml(item.id) + '" data-delete-path="' + escapeHtml(item.storage_path) + '" data-delete-bucket="couple-media">Sil</button>' : '') + '</div></div></article>';
@@ -1618,12 +1623,22 @@ async function loadNotifications() {
       const type = button.dataset.itemType;
       const candidates = [itemDomId(type, button.dataset.itemId)];
       if (type === "photo" || type === "media") candidates.push(itemDomId("media", button.dataset.itemId), itemDomId("photo", button.dataset.itemId));
-      const target = candidates.map(id => document.getElementById(id)).find(Boolean);
+      let target = candidates.map(id => document.getElementById(id)).find(Boolean);
+      if (!target && (type === "media" || type === "photo")) {
+        const entry = renderedMedia.find(item => String(item.id) === String(button.dataset.itemId));
+        if (entry?.media_type === "video") {
+          openCollection("videosSection");
+          target = document.getElementById(itemDomId("media", entry.id));
+        } else if (entry) {
+          openCollection("photosSection");
+          renderPhotoAlbum(entry.album_id || "__loose");
+          target = document.getElementById(itemDomId(entry.type === "legacy" ? "photo" : "media", entry.id));
+        }
+      }
       if (target) {
         const section = target.closest(".collection-section");
         if (section) openCollection(section.id, target);
-      }
-      else showToast("İlgili içerik artık görünmüyor.");
+      } else showToast("İlgili içerik artık görünmüyor.");
     });
   });
 
