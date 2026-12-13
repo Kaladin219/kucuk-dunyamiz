@@ -156,7 +156,7 @@ function installCommentWidgets(root = document) {
     widget.className = "comment-widget";
     widget.dataset.commentType = type;
     widget.dataset.commentId = id;
-    widget.innerHTML = '<button type="button" class="comment-toggle" aria-expanded="false">♡ Yorumlar <span>·</span></button><div class="comment-panel" hidden><div class="comment-list"><p class="comment-loading">Yorumlar yükleniyor...</p></div><form class="comment-form"><input type="hidden" name="parent_id" value=""><label class="sr-only">Yorum yaz</label><textarea name="body" maxlength="2000" rows="2" required placeholder="Bu anıya bir şey bırak..."></textarea><button type="submit">Gönder ♡</button></form></div>';
+    widget.innerHTML = '<button type="button" class="comment-toggle" aria-expanded="false">♡ Yorumlar <span>·</span></button><div class="comment-panel" hidden><div class="comment-panel-heading"><strong>Birbirinize not bırakın</strong><button type="button" class="comment-close" aria-label="Yorumları kapat">×</button></div><div class="comment-list"><p class="comment-loading">Yorumlar yükleniyor...</p></div><form class="comment-form"><input type="hidden" name="parent_id" value=""><label class="sr-only">Yorum yaz</label><textarea name="body" maxlength="2000" rows="2" required placeholder="Bu içeriğe bir not bırak..."></textarea><button type="submit">Gönder ♡</button></form></div>';
     card.append(widget);
   });
 }
@@ -183,10 +183,18 @@ async function fetchCommentThread(widget) {
 
 document.addEventListener("click", async event => {
   const toggle = event.target.closest(".comment-toggle");
+  const closeComments = event.target.closest(".comment-close");
+  if (closeComments) {
+    const widget = closeComments.closest(".comment-widget");
+    const panel = widget.querySelector(".comment-panel");
+    panel.hidden = true; widget.querySelector(".comment-toggle").setAttribute("aria-expanded", "false");
+  }
   if (toggle) {
     const widget = toggle.closest(".comment-widget");
     const panel = widget.querySelector(".comment-panel");
     const open = panel.hidden;
+    document.querySelectorAll(".comment-panel:not([hidden])").forEach(other => other.hidden = true);
+    document.querySelectorAll(".comment-toggle[aria-expanded=true]").forEach(button => button.setAttribute("aria-expanded", "false"));
     panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open));
     if (open) await fetchCommentThread(widget);
   }
@@ -221,7 +229,7 @@ document.addEventListener("submit", async event => {
     const { error: notificationError } = await supabaseClient.from("notifications").insert({ recipient_id: currentProfile.partner_id, actor_id: currentUser.id, item_type: notificationType, item_id: widget.dataset.commentId, title: "Yeni bir yorum", message: body, is_read: false });
     if (notificationError) console.info("Yorum bildirimi kaydedilemedi:", notificationError.message);
   }
-  form.reset(); form.elements.body.placeholder = "Bu anıya bir şey bırak...";
+  form.reset(); form.elements.body.placeholder = "Bu içeriğe bir not bırak...";
   await fetchCommentThread(widget);
   showToast("Notun anının yanına bırakıldı. ♡");
 });
@@ -2057,6 +2065,123 @@ const collectionRoomDetails = {
   specialDaysSection: ["Yıldızlı takvim", "Birlikte beklediğimiz ve kutlayacağımız özel günler", "✧"]
 };
 
+
+const collectionThemeOptions = {
+  lettersSection: [
+    { id:"envelopes", name:"Mühürlü zarf arşivi", image:"img/lambali-bahce.png", layout:"envelope" },
+    { id:"open-letter", name:"Açık mektup masası", image:"img/romantic-garden.png", layout:"letter-desk" },
+    { id:"letter-wall", name:"Zarf duvarı", image:"img/frosted-roses.png", layout:"letter-wall" }
+  ],
+  memoriesSection: [
+    { id:"timeline", name:"Zarf zaman çizgisi", image:"img/romantic-garden.png", layout:"timeline" },
+    { id:"diary-desk", name:"Günlük masası", image:"img/lambali-bahce.png", layout:"diary" },
+    { id:"winter-journal", name:"Kış günlüğü", image:"img/winter-cabin.png", layout:"winter" }
+  ],
+  photosSection: [
+    { id:"album-book", name:"Açık fotoğraf albümü", image:"img/romantic-garden.png", layout:"album" },
+    { id:"garden-string", name:"Bahçede ışık ipi", image:"img/lambali-bahce.png", layout:"string" },
+    { id:"framed-gallery", name:"Çerçeveli galeri", image:"img/frosted-roses.png", layout:"gallery" }
+  ],
+  videosSection: [
+    { id:"garden-cinema", name:"Bahçe sineması", image:"img/lambali-bahce.png", layout:"cinema" },
+    { id:"aurora-archive", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora" },
+    { id:"frozen-reels", name:"Buzlu kareler", image:"img/frozen-lake.png", layout:"frozen" }
+  ],
+  musicSection: [
+    { id:"gramophone", name:"Pikap köşesi", image:"img/lambali-bahce.png", layout:"gramophone" },
+    { id:"moonlit-vinyl", name:"Ay ışığında plak", image:"img/romantic-garden.png", layout:"moonlit" },
+    { id:"winter-melody", name:"Kış melodisi", image:"img/winter-cabin.png", layout:"winter" }
+  ],
+  notificationsSection: [
+    { id:"lantern-notes", name:"Fenerli notlar", image:"img/lambali-bahce.png", layout:"lantern" },
+    { id:"aurora-mail", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora" },
+    { id:"rose-post", name:"Gül bahçesi postası", image:"img/romantic-garden.png", layout:"rose" }
+  ],
+  favoritesSection: [
+    { id:"keepsake-box", name:"Hatıra kutusu", image:"img/frosted-roses.png", layout:"keepsake" },
+    { id:"rose-gallery", name:"Gül galerisi", image:"img/romantic-garden.png", layout:"rose" },
+    { id:"midnight-collection", name:"Gece koleksiyonu", image:"img/aurora-mountains.png", layout:"midnight" }
+  ],
+  specialDaysSection: [
+    { id:"moon-calendar", name:"Ay takvimi", image:"img/aurora-mountains.png", layout:"moon" },
+    { id:"rose-anniversary", name:"Gül günü", image:"img/romantic-garden.png", layout:"rose" },
+    { id:"winter-countdown", name:"Kış sayacı", image:"img/winter-cabin.png", layout:"winter" }
+  ]
+};
+
+function applyCollectionTheme(section, theme, save = false) {
+  if (!section || !theme) return;
+  section.dataset.collectionTheme = theme.layout;
+  section.style.setProperty("--collection-wallpaper", 'url("' + theme.image + '")');
+  const intro = section.querySelector(".collection-room-intro");
+  if (intro) {
+    intro.dataset.collectionTheme = theme.layout;
+    intro.style.setProperty("--collection-wallpaper", 'url("' + theme.image + '")');
+  }
+  if (save) {
+    try { localStorage.setItem("collection-theme:" + section.id, theme.id); } catch {}
+  }
+  const currentLabel = section.querySelector(".collection-theme-current");
+  if (currentLabel) currentLabel.textContent = theme.name;
+  section.querySelectorAll("[data-theme-choice]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme.id));
+  });
+}
+
+function installCollectionThemeSelector(section, intro) {
+  const options = collectionThemeOptions[section.id];
+  if (!options) return;
+  let savedId = "";
+  try { savedId = localStorage.getItem("collection-theme:" + section.id) || ""; } catch {}
+  const selected = options.find(option => option.id === savedId) || options[0];
+  const chooser = document.createElement("div");
+  chooser.className = "collection-theme-selector";
+  chooser.innerHTML = '<button type="button" class="collection-theme-trigger" aria-expanded="false" aria-label="Bu klasörün görünümünü seç"><span class="theme-trigger-symbol">✧</span><span class="theme-trigger-copy"><small>GÖRÜNÜMÜ SEÇ</small><strong class="collection-theme-current"></strong></span><span class="theme-trigger-arrow">⌄</span></button><div class="collection-theme-menu" hidden><div class="theme-menu-heading"><span class="eyebrow">BU KLASÖRE ÖZEL</span><button type="button" class="theme-menu-close" aria-label="Kapat">×</button></div><div class="collection-theme-options"></div></div>';
+  const list = chooser.querySelector(".collection-theme-options");
+  list.innerHTML = options.map(option => '<button type="button" class="collection-theme-option" data-theme-choice="' + escapeHtml(option.id) + '" aria-pressed="' + String(option.id === selected.id) + '"><img src="' + escapeHtml(option.image) + '" alt="" loading="lazy"><span><strong>' + escapeHtml(option.name) + '</strong><small>Önizle ve uygula</small></span><i aria-hidden="true">♡</i></button>').join("");
+  intro.append(chooser);
+  applyCollectionTheme(section, selected);
+}
+
+document.addEventListener("click", event => {
+  const trigger = event.target.closest(".collection-theme-trigger");
+  const choice = event.target.closest("[data-theme-choice]");
+  const close = event.target.closest(".theme-menu-close");
+  if (trigger) {
+    const chooser = trigger.closest(".collection-theme-selector");
+    const menu = chooser.querySelector(".collection-theme-menu");
+    const opening = menu.hidden;
+    document.querySelectorAll(".collection-theme-menu:not([hidden])").forEach(other => { other.hidden = true; other.previousElementSibling?.setAttribute("aria-expanded", "false"); });
+    if (opening) {
+      const rect = trigger.getBoundingClientRect();
+      menu.style.top = Math.max(12, Math.min(rect.bottom + 10, window.innerHeight - 330)) + "px";
+      menu.style.right = Math.max(12, window.innerWidth - rect.right) + "px";
+    }
+    menu.hidden = !opening;
+    trigger.setAttribute("aria-expanded", String(opening));
+    return;
+  }
+  if (choice) {
+    const section = choice.closest(".collection-section");
+    const option = (collectionThemeOptions[section?.id] || []).find(item => item.id === choice.dataset.themeChoice);
+    if (section && option) {
+      applyCollectionTheme(section, option, true);
+      const menu = choice.closest(".collection-theme-menu");
+      if (menu) { menu.hidden = true; menu.previousElementSibling?.setAttribute("aria-expanded", "false"); }
+      showToast(option.name + " görünümü uygulandı. ♡");
+    }
+    return;
+  }
+  if (close) {
+    const menu = close.closest(".collection-theme-menu");
+    if (menu) { menu.hidden = true; menu.previousElementSibling?.setAttribute("aria-expanded", "false"); }
+    return;
+  }
+  if (!event.target.closest(".collection-theme-selector")) {
+    document.querySelectorAll(".collection-theme-menu:not([hidden])").forEach(menu => { menu.hidden = true; menu.previousElementSibling?.setAttribute("aria-expanded", "false"); });
+  }
+});
+
 function ensureCollectionRoom(section) {
   if (!section) return;
   let intro = section.querySelector(".collection-room-intro");
@@ -2072,6 +2197,7 @@ function ensureCollectionRoom(section) {
   // Existing banner is refreshed too, so older cached markup cannot preserve broken remote images.
   intro.dataset.room = section.id;
   intro.innerHTML = `<span class="room-symbol" aria-hidden="true">${symbol}</span><div class="room-intro-copy"><span class="eyebrow">KÜÇÜK DÜNYAMIZ · ÖZEL BİR KÖŞE</span><h2>${title}</h2><p>${subtitle}</p></div><span class="room-sparkle" aria-hidden="true">✧</span>`;
+  installCollectionThemeSelector(section, intro);
 }
 
 function openPhotoLightbox(source, caption, isVideo = false) {
