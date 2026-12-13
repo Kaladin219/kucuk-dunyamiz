@@ -130,6 +130,7 @@ let availableMusicRows = [];
 let specialDayReminderFunctionAvailable = false;
 let favoriteRows = [];
 let photoAlbums = [];
+let readLetterIds = new Set();
 let renderedMedia = [];
 const favoriteCatalog = new Map();
 
@@ -140,7 +141,7 @@ const favoriteCatalog = new Map();
 
 function installCommentWidgets(root = document) {
   root.querySelectorAll("article.content-item").forEach(card => {
-    if (card.querySelector(".comment-widget")) return;
+    if (card.querySelector(".comment-widget") || card.classList.contains("future-capsule") || card.querySelector(".letter-locked-label")) return;
     let type = card.dataset.commentType || "";
     let id = card.dataset.commentId || "";
     if (!type && card.id) {
@@ -925,6 +926,10 @@ async function loadLetters() {
     return;
   }
 
+  const { data: readRows, error: readError } = await supabaseClient.from("letter_reads").select("letter_id").eq("user_id", currentUser.id);
+  if (readError) console.info("Mektup okundu bilgisi alınamadı:", readError.message);
+  readLetterIds = new Set((readRows || []).map(row => row.letter_id));
+
   // Partners may see only the existence and opening date of a locked letter.
   // The RPC returns no title or body; the underlying row remains protected by RLS.
   const { data: lockedEnvelopes, error: envelopeError } = await supabaseClient.rpc("list_locked_letter_envelopes");
@@ -949,15 +954,16 @@ async function loadLetters() {
   lettersList.innerHTML = visibleLetters.map(letter => {
     const date = letter.delivery_date || letter.created_at;
     const isLockedCapsule = isFutureDelivery(letter.delivery_date);
+    const isUnread = !isLockedCapsule && letter.created_by !== currentUser?.id && !readLetterIds.has(letter.id);
     rememberFavoriteItem("letter", letter);
 
     return `
-      <article class="content-item ${isLockedCapsule ? "future-capsule" : ""}" id="${escapeHtml(itemDomId("letter", letter.id))}" data-entry-type="letter" data-entry-date="${escapeHtml(String(letter.delivery_date || letter.created_at || "").slice(0, 10))}">
+      <article class="content-item ${isLockedCapsule ? "future-capsule" : ""} ${isUnread ? "letter-unread" : ""}" id="${escapeHtml(itemDomId("letter", letter.id))}" data-entry-type="letter" data-entry-date="${escapeHtml(String(letter.delivery_date || letter.created_at || "").slice(0, 10))}">
         <h3>${isLockedCapsule ? "🔒 Tarihli bir mektubun var" : "✉ Kapalı bir mektup"}</h3>
         <p class="content-teaser">${isLockedCapsule ? (letter.is_locked_placeholder ? `Partnerin sana bir mektup bıraktı. ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.` : `Yalnızca senin görebildiğin bu mektup ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.`) : "Mektubun satırları kitabın içinde saklı. Okumak için kitabı aç. ♡"}</p>
         <span class="content-meta">
           ${escapeHtml(formatDate(date))}
-          ${isLockedCapsule ? " · AÇILMAYI BEKLİYOR" : (letter.is_shared ? " · PAYLAŞILAN MEKTUP" : " · ÖZEL MEKTUP")}
+          ${isLockedCapsule ? " · AÇILMAYI BEKLİYOR" : (isUnread ? " · YENİ MEKTUP" : (letter.is_shared ? " · PAYLAŞILAN MEKTUP" : " · ÖZEL MEKTUP"))}
         </span>
         <span class="content-meta content-author">${escapeHtml(getCreatorName(letter.created_by))} yazdı · ${escapeHtml(formatDate(letter.created_at))}${letter.delivery_date ? " · ZAMAN KAPSÜLÜ" : ""}</span>
         <div class="content-actions">
@@ -993,7 +999,7 @@ async function loadLetters() {
    VINTAGE KİTAP MEKTUP OKUYUCU
 ========================================= */
 
-function openLetterBook(letter) {
+async function openLetterBook(letter) {
   if (!letter || isFutureDelivery(letter.delivery_date)) {
     showToast("Bu mektup henüz açılmaya hazır değil. ♡");
     return;
@@ -1013,6 +1019,11 @@ function openLetterBook(letter) {
   document.getElementById("readerContent").classList.toggle("classic-writing", letter.font_style === "classic");
   document.getElementById("bookOpenHint").textContent = "Mektubunu okumak için kitabın kapağını aç";
   document.getElementById("letterReaderModal").showModal();
+  if (letter.created_by !== currentUser?.id && !readLetterIds.has(letter.id)) {
+    const { error } = await supabaseClient.from("letter_reads").upsert({ letter_id: letter.id, user_id: currentUser.id, read_at: new Date().toISOString() }, { onConflict: "letter_id,user_id" });
+    if (!error) { readLetterIds.add(letter.id); const card = document.getElementById(itemDomId("letter", letter.id)); card?.classList.remove("letter-unread"); }
+    else console.info("Mektup okundu bilgisi kaydedilemedi:", error.message);
+  }
 }
 
 document.getElementById("bookCover").addEventListener("click", () => {
