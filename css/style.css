@@ -3194,3 +3194,9 @@ button {
 
 .letter-unread{border-color:rgba(222,185,109,.72)!important;box-shadow:0 12px 32px rgba(185,147,76,.12)!important}
 .letter-unread::before{content:"YENİ · OKUNMADI";display:inline-flex;align-self:start;margin:-2px 0 11px;padding:5px 10px;border:1px solid rgba(222,185,109,.48);border-radius:999px;color:#edcf82;font-size:.67rem;letter-spacing:.12em}
+
+.album-page-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 22px;color:#e5d6b7}
+.album-page-nav button:disabled{opacity:.42;cursor:default}
+.album-page-turn{animation:album-page-turn .42s ease both}
+@keyframes album-page-turn{from{opacity:.55;transform:translateX(12px) rotateY(-2deg)}to{opacity:1;transform:translateX(0) rotateY(0)}}
+@media(max-width:520px){.album-page-nav{gap:7px;justify-content:space-between}.album-page-nav .soft-button{padding:9px 10px;font-size:.78rem}}
