@@ -137,6 +137,88 @@ const favoriteCatalog = new Map();
    YARDIMCI FONKSİYONLAR
 ========================================= */
 
+
+function installCommentWidgets(root = document) {
+  root.querySelectorAll("article.content-item").forEach(card => {
+    if (card.querySelector(".comment-widget")) return;
+    let type = card.dataset.commentType || "";
+    let id = card.dataset.commentId || "";
+    if (!type && card.id) {
+      const dash = card.id.indexOf("-");
+      const prefix = dash >= 0 ? card.id.slice(0, dash) : "";
+      id = dash >= 0 ? card.id.slice(dash + 1) : "";
+      type = ({ letter: "letters", memory: "memories", photo: "photos", media: "couple_media", music: "music" })[prefix] || "";
+    }
+    if (!type || !id || id === "undefined") return;
+    const widget = document.createElement("section");
+    widget.className = "comment-widget";
+    widget.dataset.commentType = type;
+    widget.dataset.commentId = id;
+    widget.innerHTML = '<button type="button" class="comment-toggle" aria-expanded="false">♡ Yorumlar <span>·</span></button><div class="comment-panel" hidden><div class="comment-list"><p class="comment-loading">Yorumlar yükleniyor...</p></div><form class="comment-form"><input type="hidden" name="parent_id" value=""><label class="sr-only">Yorum yaz</label><textarea name="body" maxlength="2000" rows="2" required placeholder="Bu anıya bir şey bırak..."></textarea><button type="submit">Gönder ♡</button></form></div>';
+    card.append(widget);
+  });
+}
+
+async function fetchCommentThread(widget) {
+  const list = widget.querySelector(".comment-list");
+  const { data, error } = await supabaseClient.from("content_comments")
+    .select("id,target_type,target_id,parent_id,body,created_by,created_at")
+    .eq("target_type", widget.dataset.commentType).eq("target_id", widget.dataset.commentId)
+    .order("created_at", { ascending: true });
+  if (error) {
+    list.innerHTML = '<p class="comment-error">Yorumlar yüklenemedi.</p>';
+    return;
+  }
+  const rows = data || [];
+  widget.querySelector(".comment-toggle").innerHTML = '♡ Yorumlar <span>· ' + rows.length + '</span>';
+  const roots = rows.filter(row => !row.parent_id);
+  list.innerHTML = roots.length ? roots.map(row => {
+    const replies = rows.filter(reply => reply.parent_id === row.id);
+    return '<article class="comment-entry"><div><strong>' + escapeHtml(getCreatorName(row.created_by)) + '</strong><time>' + escapeHtml(formatDate(row.created_at)) + '</time></div><p>' + escapeHtml(row.body) + '</p><button type="button" class="comment-reply-button" data-reply-comment="' + escapeHtml(row.id) + '">Yanıtla</button>' +
+      replies.map(reply => '<article class="comment-entry comment-reply"><div><strong>' + escapeHtml(getCreatorName(reply.created_by)) + '</strong><time>' + escapeHtml(formatDate(reply.created_at)) + '</time></div><p>' + escapeHtml(reply.body) + '</p></article>').join("") + '</article>';
+  }).join("") : '<p class="comment-empty">İlk notu sen bırak. ♡</p>';
+}
+
+document.addEventListener("click", async event => {
+  const toggle = event.target.closest(".comment-toggle");
+  if (toggle) {
+    const widget = toggle.closest(".comment-widget");
+    const panel = widget.querySelector(".comment-panel");
+    const open = panel.hidden;
+    panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open));
+    if (open) await fetchCommentThread(widget);
+  }
+  const reply = event.target.closest("[data-reply-comment]");
+  if (reply) {
+    const form = reply.closest(".comment-widget").querySelector(".comment-form");
+    form.elements.parent_id.value = reply.dataset.replyComment;
+    form.elements.body.placeholder = "Yanıtını yaz...";
+    form.elements.body.focus();
+  }
+});
+
+document.addEventListener("submit", async event => {
+  const form = event.target.closest(".comment-form");
+  if (!form) return;
+  event.preventDefault();
+  if (!currentUser) return;
+  const widget = form.closest(".comment-widget");
+  const body = form.elements.body.value.trim();
+  if (!body) return;
+  const button = form.querySelector('button[type="submit"]') || form.querySelector("button");
+  button.disabled = true;
+  const { error } = await supabaseClient.from("content_comments").insert({
+    target_type: widget.dataset.commentType, target_id: widget.dataset.commentId,
+    parent_id: form.elements.parent_id.value || null, body,
+    created_by: currentUser.id, partner_id: currentProfile?.partner_id || null
+  });
+  button.disabled = false;
+  if (error) { showToast("Yorum kaydedilemedi: " + getErrorMessage(error)); return; }
+  form.reset(); form.elements.body.placeholder = "Bu anıya bir şey bırak...";
+  await fetchCommentThread(widget);
+  showToast("Notun anının yanına bırakıldı. ♡");
+});
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => {
     const entities = {
@@ -289,6 +371,7 @@ function renderFavorites() {
 }
 
 function applyCollectionFilters() {
+  installCommentWidgets();
   const query = globalSearch.value.trim().toLocaleLowerCase("tr-TR");
   const type = typeFilter.value;
   const exactDate = dateFilter.value;
@@ -1189,7 +1272,7 @@ function renderPhotoAlbum(albumId) {
   const html = items.map(item => {
     rememberFavoriteItem(item.type === "legacy" ? "photo" : "media", { ...item, title: item.caption || "Bir fotoğrafımız" });
     const date = item.media_date || item.created_at;
-    return '<article class="album-print content-item" data-entry-type="photo" data-entry-date="' + escapeHtml(String(date || "").slice(0,10)) + '">' +
+    return '<article class="album-print content-item" data-comment-type="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="photo" data-entry-date="' + escapeHtml(String(date || "").slice(0,10)) + '">' +
       '<button class="album-photo-open" type="button" data-photo-url="' + escapeHtml(item.url) + '" data-photo-caption="' + escapeHtml(item.caption || "♡") + '"><img src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.caption || "Bir anımız") + '" loading="lazy"><span>⤢</span></button>' +
       '<p class="album-print-caption">' + escapeHtml(item.caption || "Bir anımız") + '</p><small>' + escapeHtml(getCreatorName(item.created_by)) + ' · ' + escapeHtml(formatDate(date)) + '</small>' +
       '<div class="content-actions">' + favoriteButton(item.type === "legacy" ? "photo" : "media", item.id) +
@@ -1207,7 +1290,7 @@ function renderVideoArchive() {
   const videos = renderedMedia.filter(item => item.media_type === "video");
   videosList.innerHTML = videos.length ? videos.map(item => {
     rememberFavoriteItem("media", { ...item, title: item.caption || "Bir videomuz" });
-    return '<article class="video-memory-card content-item" data-entry-type="media" data-entry-date="' + escapeHtml(String(item.media_date || item.created_at || "").slice(0,10)) + '">' +
+    return '<article class="video-memory-card content-item" data-comment-type="couple_media" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="media" data-entry-date="' + escapeHtml(String(item.media_date || item.created_at || "").slice(0,10)) + '">' +
       '<div class="video-memory-player"><video src="' + escapeHtml(item.url) + '" controls playsinline preload="metadata" aria-label="' + escapeHtml(item.caption || "Anı videosu") + '"></video></div>' +
       '<div class="video-memory-copy"><span class="eyebrow">HAREKETLİ ANI</span><h3>' + escapeHtml(item.caption || "Birlikte geçirdiğimiz bir an") + '</h3><p>' + escapeHtml(getCreatorName(item.created_by)) + ' · ' + escapeHtml(formatDate(item.media_date || item.created_at)) + '</p>' +
       '<div class="content-actions">' + favoriteButton("media", item.id) + (item.created_by === currentUser?.id ? '<button type="button" data-delete-table="couple_media" data-delete-type="media" data-delete-id="' + escapeHtml(item.id) + '" data-delete-path="' + escapeHtml(item.storage_path) + '" data-delete-bucket="couple-media">Sil</button>' : '') + '</div></div></article>';
