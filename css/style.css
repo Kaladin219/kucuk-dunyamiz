@@ -3221,3 +3221,13 @@ button {
 .folder-grid .folder-cover--favorites{background-position:66.667% 100%}
 .folder-grid .folder-cover--special-days{background-position:100% 100%}
 @media(max-width:620px){.folder-grid .folder-cover{height:126px}}
+
+/* Override legacy cover rules that set background-size/position with !important. */
+.folder-grid .folder-cover--photos{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:0 0!important}
+.folder-grid .folder-cover--videos{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:33.333% 0!important}
+.folder-grid .folder-cover--memories{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:66.667% 0!important}
+.folder-grid .folder-cover--letters{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:100% 0!important}
+.folder-grid .folder-cover--music{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:0 100%!important}
+.folder-grid .folder-cover--notifications{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:33.333% 100%!important}
+.folder-grid .folder-cover--favorites{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:66.667% 100%!important}
+.folder-grid .folder-cover--special-days{background-image:url("../img/folder-covers.jpg")!important;background-size:400% 200%!important;background-position:100% 100%!important}
