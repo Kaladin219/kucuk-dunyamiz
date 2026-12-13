@@ -3294,3 +3294,6 @@ button {
  .comment-panel:not([hidden]){animation:comment-drawer-up .28s cubic-bezier(.2,.8,.2,1) both}
  @keyframes comment-drawer-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 }
+
+/* Keep fixed comment drawers viewport-aligned when a card is hovered. */
+.content-item.comments-open{transform:none!important}
