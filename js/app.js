@@ -971,22 +971,18 @@ async function loadLetters() {
     const isUnread = !isLockedCapsule && letter.created_by !== currentUser?.id && !readLetterIds.has(letter.id);
     rememberFavoriteItem("letter", letter);
 
-    return `
-      <article class="content-item ${isLockedCapsule ? "future-capsule" : ""} ${isUnread ? "letter-unread" : ""}" id="${escapeHtml(itemDomId("letter", letter.id))}" data-entry-type="letter" data-entry-date="${escapeHtml(String(letter.delivery_date || letter.created_at || "").slice(0, 10))}">
-        <h3>${isLockedCapsule ? "🔒 Tarihli bir mektubun var" : "✉ Kapalı bir mektup"}</h3>
-        <p class="content-teaser">${isLockedCapsule ? (letter.is_locked_placeholder ? `Partnerin sana bir mektup bıraktı. ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.` : `Yalnızca senin görebildiğin bu mektup ${escapeHtml(formatDate(letter.delivery_date))} tarihinde açılacak.`) : "Mektubun satırları kitabın içinde saklı. Okumak için kitabı aç. ♡"}</p>
-        <span class="content-meta">
-          ${escapeHtml(formatDate(date))}
-          ${isLockedCapsule ? " · AÇILMAYI BEKLİYOR" : (isUnread ? " · YENİ MEKTUP" : (letter.is_shared ? " · PAYLAŞILAN MEKTUP" : " · ÖZEL MEKTUP"))}
-        </span>
-        <span class="content-meta content-author">${escapeHtml(getCreatorName(letter.created_by))} yazdı · ${escapeHtml(formatDate(letter.created_at))}${letter.delivery_date ? " · ZAMAN KAPSÜLÜ" : ""}</span>
-        <div class="content-actions">
-          ${isLockedCapsule ? '<span class="letter-locked-label">🔒 Açılma tarihi bekleniyor</span>' : `<button type="button" class="letter-open-button" data-open-letter="${escapeHtml(letter.id)}">Kitabı aç ve oku ♡</button>`}
-          ${letter.is_locked_placeholder ? "" : favoriteButton("letter", letter.id)}
-          ${letter.created_by === currentUser?.id ? `<button type="button" data-delete-table="letters" data-delete-type="letter" data-delete-id="${escapeHtml(letter.id)}">Sil</button>` : ""}
-        </div>
-      </article>
-    `;
+    const letterDate = escapeHtml(formatDate(date));
+    const letterLabel = isLockedCapsule ? "Zaman kapsülü" : (isUnread ? "Yeni mektup" : "Sana bir mektup");
+    const envelopeButton = isLockedCapsule
+      ? '<button type="button" class="letter-envelope is-locked" disabled aria-label="Mektup ' + letterDate + ' tarihinde açılacak"><span class="letter-envelope-top"><small>ZAMAN KAPSÜLÜ</small><strong>Bir mektup seni bekliyor</strong><span>' + letterDate + ' tarihinde açılacak</span></span><span class="letter-envelope-flap"></span><span class="letter-envelope-seal">🔒</span></button>'
+      : '<button type="button" class="letter-envelope" data-open-letter="' + escapeHtml(letter.id) + '" aria-label="Mektubu aç, ' + letterDate + '"><span class="letter-envelope-top"><small>' + (isUnread ? "YENİ MEKTUP" : "KÜÇÜK DÜNYAMIZDAN") + '</small><strong>' + letterLabel + '</strong><span>' + escapeHtml(getCreatorName(letter.created_by)) + ' · ' + letterDate + '</span></span><span class="letter-envelope-flap"></span><span class="letter-envelope-seal">♡</span><span class="letter-envelope-hint">Zarfı aç ♡</span></button>';
+    return '<article class="content-item letter-envelope-card ' + (isLockedCapsule ? "future-capsule " : "") + (isUnread ? "letter-unread" : "") + '" id="' + escapeHtml(itemDomId("letter", letter.id)) + '" data-entry-type="letter" data-entry-date="' + escapeHtml(String(letter.delivery_date || letter.created_at || "").slice(0, 10)) + '">' +
+      envelopeButton +
+      '<div class="letter-envelope-meta"><span>' + escapeHtml(getCreatorName(letter.created_by)) + ' yazdı · ' + letterDate + (letter.delivery_date ? " · ZAMAN KAPSÜLÜ" : "") + '</span><span>' + (isLockedCapsule ? "🔒 Açılmayı bekliyor" : (isUnread ? "· YENİ MEKTUP" : (letter.is_shared ? "· PAYLAŞILAN MEKTUP" : "· ÖZEL MEKTUP"))) + '</span></div>' +
+      '<div class="content-actions">' +
+        (letter.is_locked_placeholder ? "" : favoriteButton("letter", letter.id)) +
+        (letter.created_by === currentUser?.id ? '<button type="button" data-delete-table="letters" data-delete-type="letter" data-delete-id="' + escapeHtml(letter.id) + '">Sil</button>' : '') +
+      '</div></article>'
   }).join("");
   bindFavoriteButtons(lettersList);
   bindDeleteButtons(lettersList);
@@ -1282,21 +1278,26 @@ async function loadPhotos() {
 
 function renderPhotoAlbumLibrary(warnings = []) {
   const items = renderedMedia.filter(item => item.media_type !== "video");
+  const makeAlbumPreview = albumItems => {
+    const picks = albumItems.filter(item => item.url).slice(0, 2);
+    return '<span class="album-shelf-spread">' +
+      (picks[0] ? '<span class="album-shelf-page"><img src="' + escapeHtml(picks[0].url) + '" alt="" loading="lazy"></span>' : '<span class="album-shelf-page album-shelf-empty">♡</span>') +
+      (picks[1] ? '<span class="album-shelf-page"><img src="' + escapeHtml(picks[1].url) + '" alt="" loading="lazy"></span>' : '<span class="album-shelf-page album-shelf-empty">✧</span>') +
+      '<span class="album-shelf-seam"></span></span>';
+  };
   const cards = photoAlbums.map(album => {
     const albumItems = items.filter(item => item.album_id === album.id);
-    const cover = albumItems.find(item => item.url)?.url;
     return '<button class="album-shelf-card" type="button" data-open-album="' + escapeHtml(album.id) + '">' +
-      (cover ? '<img src="' + escapeHtml(cover) + '" alt="" loading="lazy">' : '<span class="album-shelf-placeholder">♡</span>') +
-      '<span class="album-shelf-copy"><strong>' + escapeHtml(album.title) + '</strong><small>' + albumItems.length + ' kare · ' + escapeHtml(album.description || "Birlikte biriktirdiklerimiz") + '</small></span><span class="album-shelf-mark">Aç →</span></button>';
+      makeAlbumPreview(albumItems) +
+      '<span class="album-shelf-copy"><strong>' + escapeHtml(album.title) + '</strong><small>' + albumItems.length + ' kare · ' + escapeHtml(album.description || "Birlikte biriktirdiklerimiz") + '</small></span><span class="album-shelf-mark">Albümü aç →</span></button>';
   });
   const loose = items.filter(item => !item.album_id);
   cards.push('<button class="album-shelf-card" type="button" data-open-album="__loose">' +
-    (loose[0] ? '<img src="' + escapeHtml(loose[0].url) + '" alt="" loading="lazy">' : '<span class="album-shelf-placeholder">✧</span>') +
-    '<span class="album-shelf-copy"><strong>İlk anılarımız</strong><small>' + loose.length + ' kare · Albümsüz ve eski fotoğraflar</small></span><span class="album-shelf-mark">Aç →</span></button>');
+    makeAlbumPreview(loose) +
+    '<span class="album-shelf-copy"><strong>İlk anılarımız</strong><small>' + loose.length + ' kare · Albümsüz ve eski fotoğraflar</small></span><span class="album-shelf-mark">Albümü aç →</span></button>');
   photosList.innerHTML = (warnings.length ? '<p class="photo-load-warning">' + warnings.map(escapeHtml).join(" ") + '</p>' : '') + '<div class="album-shelf">' + cards.join("") + '</div>';
   photosList.querySelectorAll("[data-open-album]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(button.dataset.openAlbum)));
 }
-
 function renderPhotoAlbum(albumId, page = 0) {
   activeAlbumId = albumId;
   const album = photoAlbums.find(item => item.id === albumId);
@@ -1315,8 +1316,10 @@ function renderPhotoAlbum(albumId, page = 0) {
       '<div class="content-actions">' + favoriteButton(item.type === "legacy" ? "photo" : "media", item.id) +
       (item.created_by === currentUser?.id ? '<button type="button" data-delete-table="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-delete-type="' + (item.type === "legacy" ? "photo" : "media") + '" data-delete-id="' + escapeHtml(item.id) + '" data-delete-path="' + escapeHtml(item.storage_path) + '" data-delete-bucket="' + (item.type === "legacy" ? PHOTO_BUCKET : "couple-media") + '">Sil</button>' : '') + '</div></article>';
   });
+  const leftPage = html.slice(0, 3).join("");
+  const rightPage = html.slice(3).join("");
   photosList.innerHTML = '<div class="album-open-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM FOTOĞRAF KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><span>' + items.length + ' kare</span></div>' +
-    (html.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div><div class="album-page-grid album-page-turn">' + html.join("") + '</div>' : '<p class="empty-state">Bu albümde henüz kare yok. İlk fotoğrafınızı ekleyin. ♡</p>');
+    (html.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div><div class="open-photo-album"><div class="album-book-page album-book-page-left">' + leftPage + '</div><div class="album-book-spine" aria-hidden="true"></div><div class="album-book-page album-book-page-right">' + rightPage + '</div></div>' : '<div class="open-photo-album album-book-empty"><div class="album-book-page album-book-page-left"><p>İlk fotoğrafımızı buraya koyalım ♡</p></div><div class="album-book-spine" aria-hidden="true"></div><div class="album-book-page album-book-page-right"><p>Bu albüme fotoğraf ekleyerek sayfaları doldur</p></div></div>');
   document.getElementById("albumBackButton").addEventListener("click", () => renderPhotoAlbumLibrary());
   photosList.querySelectorAll("[data-album-page]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(activeAlbumId, Number(button.dataset.albumPage))));
   bindFavoriteButtons(photosList); bindDeleteButtons(photosList);
@@ -2133,7 +2136,9 @@ function installCollectionThemeSelector(section, intro) {
   if (!options) return;
   let savedId = "";
   try { savedId = localStorage.getItem("collection-theme:" + section.id) || ""; } catch {}
-  const selected = options.find(option => option.id === savedId) || options[0];
+  if (section.id === "lettersSection" && savedId === "envelopes") savedId = "letter-wall";
+  if (section.id === "photosSection" && savedId === "garden-string") savedId = "album-book";
+  const selected = options.find(option => option.id === savedId) || (section.id === "lettersSection" ? options[2] : options[0]);
   const chooser = document.createElement("div");
   chooser.className = "collection-theme-selector";
   chooser.innerHTML = '<button type="button" class="collection-theme-trigger" aria-expanded="false" aria-label="Bu klasörün görünümünü seç"><span class="theme-trigger-symbol">✧</span><span class="theme-trigger-copy"><small>GÖRÜNÜMÜ SEÇ</small><strong class="collection-theme-current"></strong></span><span class="theme-trigger-arrow">⌄</span></button><div class="collection-theme-menu" hidden><div class="theme-menu-heading"><span class="eyebrow">BU KLASÖRE ÖZEL</span><button type="button" class="theme-menu-close" aria-label="Kapat">×</button></div><div class="collection-theme-options"></div></div>';
