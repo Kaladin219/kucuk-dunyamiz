@@ -3346,3 +3346,12 @@ button {
 #notificationsSection[data-collection-theme="lantern"] .notification-item{border-left:3px solid #d9b469;background:linear-gradient(110deg,#b1823633,#0e1b1be0)}
 #favoritesSection[data-collection-theme="keepsake"] .content-item{border:1px solid #e2be768f;background:linear-gradient(145deg,#51432670,#101a1bf0);box-shadow:inset 0 0 0 5px #e2be7610,0 14px 32px #0006}
 #specialDaysSection[data-collection-theme="moon"] .content-item{border-top:3px solid #abc9eb;background:linear-gradient(145deg,#24375385,#0b1622f0)}
+
+/* The photo grid normally lays tiles in narrow columns; the open album must span its entire row. */
+#photosSection #photosList{display:block!important;width:100%;min-width:0}
+#photosSection #photosList>.album-open-toolbar,#photosSection #photosList>.album-page-nav,#photosSection #photosList>.open-photo-album{display:grid;width:100%;max-width:1180px;min-width:0;box-sizing:border-box;margin-left:auto;margin-right:auto}
+#photosSection #photosList>.open-photo-album{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}
+.album-book-page{min-width:0;box-sizing:border-box}
+.open-photo-album .content-item{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.open-photo-album .comment-widget{grid-column:1/-1}
+@media(max-width:760px){#photosSection #photosList>.open-photo-album{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr)}}
