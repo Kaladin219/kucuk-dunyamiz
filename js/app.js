@@ -2068,44 +2068,44 @@ const collectionRoomDetails = {
 
 const collectionThemeOptions = {
   lettersSection: [
-    { id:"envelopes", name:"Mühürlü zarf arşivi", image:"img/lambali-bahce.png", layout:"envelope" },
-    { id:"open-letter", name:"Açık mektup masası", image:"img/romantic-garden.png", layout:"letter-desk" },
-    { id:"letter-wall", name:"Zarf duvarı", image:"img/frosted-roses.png", layout:"letter-wall" }
+    { id:"envelopes", name:"Mühürlü zarf arşivi", image:"img/lambali-bahce.png", layout:"envelope", previewPosition:"0% 0%" },
+    { id:"open-letter", name:"Açık mektup masası", image:"img/romantic-garden.png", layout:"letter-desk", previewPosition:"50% 0%" },
+    { id:"letter-wall", name:"Zarf duvarı", image:"img/frosted-roses.png", layout:"letter-wall", previewPosition:"100% 0%" }
   ],
   memoriesSection: [
-    { id:"timeline", name:"Zarf zaman çizgisi", image:"img/romantic-garden.png", layout:"timeline" },
-    { id:"diary-desk", name:"Günlük masası", image:"img/lambali-bahce.png", layout:"diary" },
-    { id:"winter-journal", name:"Kış günlüğü", image:"img/winter-cabin.png", layout:"winter" }
+    { id:"timeline", name:"Zarf zaman çizgisi", image:"img/romantic-garden.png", layout:"timeline", previewPosition:"0% 50%" },
+    { id:"diary-desk", name:"Günlük masası", image:"img/lambali-bahce.png", layout:"diary", previewPosition:"50% 50%" },
+    { id:"winter-journal", name:"Kış günlüğü", image:"img/winter-cabin.png", layout:"winter", previewPosition:"100% 50%" }
   ],
   photosSection: [
-    { id:"album-book", name:"Açık fotoğraf albümü", image:"img/romantic-garden.png", layout:"album" },
-    { id:"garden-string", name:"Bahçede ışık ipi", image:"img/lambali-bahce.png", layout:"string" },
-    { id:"framed-gallery", name:"Çerçeveli galeri", image:"img/frosted-roses.png", layout:"gallery" }
+    { id:"album-book", name:"Açık fotoğraf albümü", image:"img/romantic-garden.png", layout:"album", previewPosition:"0% 100%" },
+    { id:"garden-string", name:"Bahçede ışık ipi", image:"img/lambali-bahce.png", layout:"string", previewPosition:"50% 100%" },
+    { id:"framed-gallery", name:"Çerçeveli galeri", image:"img/frosted-roses.png", layout:"gallery", previewPosition:"100% 100%" }
   ],
   videosSection: [
-    { id:"garden-cinema", name:"Bahçe sineması", image:"img/lambali-bahce.png", layout:"cinema" },
-    { id:"aurora-archive", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora" },
-    { id:"frozen-reels", name:"Buzlu kareler", image:"img/frozen-lake.png", layout:"frozen" }
+    { id:"garden-cinema", name:"Bahçe sineması", image:"img/lambali-bahce.png", layout:"cinema", previewPosition:"0% 0%" },
+    { id:"aurora-archive", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora", previewPosition:"50% 0%" },
+    { id:"frozen-reels", name:"Buzlu kareler", image:"img/frozen-lake.png", layout:"frozen", previewPosition:"100% 0%" }
   ],
   musicSection: [
-    { id:"gramophone", name:"Pikap köşesi", image:"img/lambali-bahce.png", layout:"gramophone" },
-    { id:"moonlit-vinyl", name:"Ay ışığında plak", image:"img/romantic-garden.png", layout:"moonlit" },
-    { id:"winter-melody", name:"Kış melodisi", image:"img/winter-cabin.png", layout:"winter" }
+    { id:"gramophone", name:"Pikap köşesi", image:"img/lambali-bahce.png", layout:"gramophone", previewPosition:"0% 50%" },
+    { id:"moonlit-vinyl", name:"Ay ışığında plak", image:"img/romantic-garden.png", layout:"moonlit", previewPosition:"50% 50%" },
+    { id:"winter-melody", name:"Kış melodisi", image:"img/winter-cabin.png", layout:"winter", previewPosition:"100% 50%" }
   ],
   notificationsSection: [
-    { id:"lantern-notes", name:"Fenerli notlar", image:"img/lambali-bahce.png", layout:"lantern" },
-    { id:"aurora-mail", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora" },
-    { id:"rose-post", name:"Gül bahçesi postası", image:"img/romantic-garden.png", layout:"rose" }
+    { id:"lantern-notes", name:"Fenerli notlar", image:"img/lambali-bahce.png", layout:"lantern", previewPosition:"0% 100%" },
+    { id:"aurora-mail", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora", previewPosition:"50% 100%" },
+    { id:"rose-post", name:"Gül bahçesi postası", image:"img/romantic-garden.png", layout:"rose", previewPosition:"100% 100%" }
   ],
   favoritesSection: [
-    { id:"keepsake-box", name:"Hatıra kutusu", image:"img/frosted-roses.png", layout:"keepsake" },
-    { id:"rose-gallery", name:"Gül galerisi", image:"img/romantic-garden.png", layout:"rose" },
-    { id:"midnight-collection", name:"Gece koleksiyonu", image:"img/aurora-mountains.png", layout:"midnight" }
+    { id:"keepsake-box", name:"Hatıra kutusu", image:"img/frosted-roses.png", layout:"keepsake", previewPosition:"0% 0%" },
+    { id:"rose-gallery", name:"Gül galerisi", image:"img/romantic-garden.png", layout:"rose", previewPosition:"50% 0%" },
+    { id:"midnight-collection", name:"Gece koleksiyonu", image:"img/aurora-mountains.png", layout:"midnight", previewPosition:"100% 0%" }
   ],
   specialDaysSection: [
-    { id:"moon-calendar", name:"Ay takvimi", image:"img/aurora-mountains.png", layout:"moon" },
-    { id:"rose-anniversary", name:"Gül günü", image:"img/romantic-garden.png", layout:"rose" },
-    { id:"winter-countdown", name:"Kış sayacı", image:"img/winter-cabin.png", layout:"winter" }
+    { id:"moon-calendar", name:"Ay takvimi", image:"img/aurora-mountains.png", layout:"moon", previewPosition:"0% 50%" },
+    { id:"rose-anniversary", name:"Gül günü", image:"img/romantic-garden.png", layout:"rose", previewPosition:"50% 50%" },
+    { id:"winter-countdown", name:"Kış sayacı", image:"img/winter-cabin.png", layout:"winter", previewPosition:"100% 50%" }
   ]
 };
 
@@ -2138,7 +2138,12 @@ function installCollectionThemeSelector(section, intro) {
   chooser.className = "collection-theme-selector";
   chooser.innerHTML = '<button type="button" class="collection-theme-trigger" aria-expanded="false" aria-label="Bu klasörün görünümünü seç"><span class="theme-trigger-symbol">✧</span><span class="theme-trigger-copy"><small>GÖRÜNÜMÜ SEÇ</small><strong class="collection-theme-current"></strong></span><span class="theme-trigger-arrow">⌄</span></button><div class="collection-theme-menu" hidden><div class="theme-menu-heading"><span class="eyebrow">BU KLASÖRE ÖZEL</span><button type="button" class="theme-menu-close" aria-label="Kapat">×</button></div><div class="collection-theme-options"></div></div>';
   const list = chooser.querySelector(".collection-theme-options");
-  list.innerHTML = options.map(option => '<button type="button" class="collection-theme-option" data-theme-choice="' + escapeHtml(option.id) + '" aria-pressed="' + String(option.id === selected.id) + '"><img src="' + escapeHtml(option.image) + '" alt="" loading="lazy"><span><strong>' + escapeHtml(option.name) + '</strong><small>Önizle ve uygula</small></span><i aria-hidden="true">♡</i></button>').join("");
+  list.innerHTML = options.map(option => '<button type="button" class="collection-theme-option" data-theme-choice="' + escapeHtml(option.id) + '" aria-pressed="' + String(option.id === selected.id) + '"><span class="theme-option-preview" aria-hidden="true" style="--preview-position:' + escapeHtml(option.previewPosition) + '"></span><span><strong>' + escapeHtml(option.name) + '</strong><small>Önizle ve uygula</small></span><i aria-hidden="true">♡</i></button>').join("");
+  const menu = chooser.querySelector(".collection-theme-menu");
+  chooser.dataset.sectionId = section.id;
+  menu.id = "collection-theme-menu-" + section.id;
+  menu.dataset.sectionId = section.id;
+  document.body.append(menu);
   intro.append(chooser);
   applyCollectionTheme(section, selected);
 }
@@ -2147,38 +2152,43 @@ document.addEventListener("click", event => {
   const trigger = event.target.closest(".collection-theme-trigger");
   const choice = event.target.closest("[data-theme-choice]");
   const close = event.target.closest(".theme-menu-close");
+  const setMenuOpen = (menu, open) => {
+    menu.hidden = !open;
+    const owner = document.querySelector('.collection-theme-selector[data-section-id="' + menu.dataset.sectionId + '"]');
+    owner?.querySelector(".collection-theme-trigger")?.setAttribute("aria-expanded", String(open));
+  };
   if (trigger) {
     const chooser = trigger.closest(".collection-theme-selector");
-    const menu = chooser.querySelector(".collection-theme-menu");
+    const menu = document.getElementById("collection-theme-menu-" + chooser.dataset.sectionId);
     const opening = menu.hidden;
-    document.querySelectorAll(".collection-theme-menu:not([hidden])").forEach(other => { other.hidden = true; other.previousElementSibling?.setAttribute("aria-expanded", "false"); });
+    document.querySelectorAll(".collection-theme-menu:not([hidden])").forEach(other => setMenuOpen(other, false));
     if (opening) {
+      setMenuOpen(menu, true);
       const rect = trigger.getBoundingClientRect();
-      menu.style.top = Math.max(12, Math.min(rect.bottom + 10, window.innerHeight - 330)) + "px";
+      const menuHeight = menu.getBoundingClientRect().height;
+      menu.style.top = Math.max(12, Math.min(rect.bottom + 10, window.innerHeight - menuHeight - 12)) + "px";
       menu.style.right = Math.max(12, window.innerWidth - rect.right) + "px";
     }
-    menu.hidden = !opening;
-    trigger.setAttribute("aria-expanded", String(opening));
     return;
   }
   if (choice) {
-    const section = choice.closest(".collection-section");
+    const menu = choice.closest(".collection-theme-menu");
+    const section = menu ? document.getElementById(menu.dataset.sectionId) : null;
     const option = (collectionThemeOptions[section?.id] || []).find(item => item.id === choice.dataset.themeChoice);
     if (section && option) {
       applyCollectionTheme(section, option, true);
-      const menu = choice.closest(".collection-theme-menu");
-      if (menu) { menu.hidden = true; menu.previousElementSibling?.setAttribute("aria-expanded", "false"); }
+      setMenuOpen(menu, false);
       showToast(option.name + " görünümü uygulandı. ♡");
     }
     return;
   }
   if (close) {
     const menu = close.closest(".collection-theme-menu");
-    if (menu) { menu.hidden = true; menu.previousElementSibling?.setAttribute("aria-expanded", "false"); }
+    if (menu) setMenuOpen(menu, false);
     return;
   }
-  if (!event.target.closest(".collection-theme-selector")) {
-    document.querySelectorAll(".collection-theme-menu:not([hidden])").forEach(menu => { menu.hidden = true; menu.previousElementSibling?.setAttribute("aria-expanded", "false"); });
+  if (!event.target.closest(".collection-theme-selector") && !event.target.closest(".collection-theme-menu")) {
+    document.querySelectorAll(".collection-theme-menu:not([hidden])").forEach(menu => setMenuOpen(menu, false));
   }
 });
 
