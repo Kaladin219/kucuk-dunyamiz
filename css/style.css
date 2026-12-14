@@ -3303,3 +3303,46 @@ button {
 .collection-theme-menu[hidden]{display:none!important}
 .theme-option-preview{display:block;width:100%;height:100%;min-height:62px;border-radius:8px;background-image:url("../img/folder-covers.jpg");background-size:400% 200%;background-position:var(--preview-position,50% 50%);background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(255,235,195,.18)}
 @media(max-width:680px){.collection-theme-menu{width:min(510px,calc(100vw - 24px));max-height:calc(100vh - 24px)}}
+
+/* REAL COLLECTION DESIGNS */
+#lettersSection #lettersList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px;align-items:start}
+#lettersSection #lettersList .letter-envelope-card{display:flex;flex-direction:column;gap:12px;padding:12px;background:transparent!important;border:0!important;box-shadow:none!important}
+.letter-envelope{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-height:188px;padding:32px 18px 24px;overflow:hidden;border:1px solid #eecf978c;border-radius:8px 8px 18px 18px;color:#faecd3;background:linear-gradient(145deg,#8b5943,#6a3e3d 46%,#3b2b32);box-shadow:0 18px 40px #0006;cursor:pointer;transition:transform .28s,box-shadow .28s}
+.letter-envelope:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 25px 48px #0007,0 0 24px #e9be7329}
+.letter-envelope::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(145deg,#ffe8b522,transparent 42%),linear-gradient(35deg,transparent 49.5%,#f4d7a23d 50%,transparent 50.8%),linear-gradient(-35deg,transparent 49.5%,#f4d7a233 50%,transparent 50.8%)}
+.letter-envelope-flap{position:absolute;z-index:2;inset:0 0 auto;height:56%;clip-path:polygon(0 0,100% 0,50% 88%);border-bottom:1px solid #f4d7a278;background:linear-gradient(#bd8d66,#876048);transform-origin:top;transition:transform .42s}
+.letter-envelope:hover .letter-envelope-flap{transform:rotateX(165deg)}
+.letter-envelope-top{position:relative;z-index:3;display:grid;gap:9px;justify-items:center;text-align:center;text-shadow:0 2px 6px #241412}
+.letter-envelope-top small{font-size:.58rem;letter-spacing:.2em;color:#ecd5a6}.letter-envelope-top strong{font:500 1.15rem Georgia,serif}.letter-envelope-top>span{font-size:.74rem;color:#eddfca}
+.letter-envelope-seal{position:absolute;z-index:4;left:50%;top:56%;display:grid;place-items:center;width:40px;height:40px;border:1px solid #f1d89d;border-radius:50%;color:#fff1cd;background:radial-gradient(circle at 35% 30%,#bb6470,#713744 72%);box-shadow:0 4px 14px #201011a8;transform:translate(-50%,-50%)}
+.letter-envelope-hint{position:absolute;z-index:4;bottom:15px;right:17px;color:#f5dcaa;font:italic .77rem Georgia,serif}.letter-envelope-meta{display:flex;justify-content:space-between;gap:10px;color:#d4c7b1;font-size:.72rem}.letter-envelope-card .content-actions{margin-top:0}.letter-envelope.is-locked{filter:saturate(.6);cursor:not-allowed}
+#lettersSection[data-collection-theme="letter-desk"] .letter-envelope{border:10px solid #36271e;border-radius:4px;background:linear-gradient(145deg,#e7d4ae,#b89b70);color:#403024}
+#lettersSection[data-collection-theme="letter-desk"] .letter-envelope-top{text-shadow:none}
+#lettersSection[data-collection-theme="letter-wall"] #lettersList .letter-envelope-card{padding:14px;border:1px solid #e1c18242!important;border-radius:18px;background:#0d19197a!important}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope{min-height:205px;background:linear-gradient(145deg,#d9c9a9,#b5a17f 52%,#88775f);color:#49382d}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-flap{background:linear-gradient(#ede2c9,#c4b18e)}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-top{text-shadow:none}
+#photosSection .album-shelf-card{grid-template-columns:1fr;grid-template-rows:auto auto;gap:12px;min-height:0;padding:16px;border-radius:18px;background:linear-gradient(145deg,#30261cf5,#111a1af7);border-color:#dfbe8566}
+.album-shelf-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;height:164px;overflow:hidden;border:5px solid #4d3526;border-radius:5px 9px 9px 5px;background:#d6c6a9;box-shadow:0 12px 25px #0006,inset 0 0 0 1px #fff5}
+.album-shelf-page{position:relative;min-width:0;overflow:hidden;background:linear-gradient(135deg,#f0e4cc,#d1bd98)}.album-shelf-page img{display:block;width:100%;height:100%;object-fit:cover;padding:7px;background:#f2e8d5}.album-shelf-empty{display:grid;place-items:center;color:#987b51;font:1.5rem Georgia,serif}
+.album-shelf-seam{position:absolute;inset:0 auto 0 50%;width:7px;background:linear-gradient(90deg,#4c382a,#e2d1af 48%,#594432);transform:translateX(-50%);box-shadow:0 0 10px #43301f66}
+.open-photo-album{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);max-width:1180px;min-height:440px;margin:14px auto 30px;padding:18px 16px;border:1px solid #e0c39180;border-radius:16px;background:linear-gradient(135deg,#72563c,#3c2b21 48%,#72563c);box-shadow:0 30px 65px #0008,inset 0 0 0 5px #d0b18024;perspective:1600px}
+.album-book-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:18px;min-width:0;padding:24px 22px 34px;background:repeating-linear-gradient(0deg,#70522f09 0 1px,transparent 1px 5px),linear-gradient(135deg,#f4ead6,#dfceb0);color:#483625;box-shadow:inset 0 0 25px #5d40231f}
+.album-book-page-left{border-radius:9px 2px 2px 9px;transform:rotateY(1deg)}.album-book-page-right{border-radius:2px 9px 9px 2px;transform:rotateY(-1deg)}
+.album-book-spine{z-index:2;margin:0 -1px;background:linear-gradient(90deg,#36271c,#b08b5b 45%,#3c2b20);box-shadow:0 0 15px #332416}
+.open-photo-album .album-print{align-self:start;min-width:0;padding:8px!important;border:1px solid #c8b38f!important;border-radius:3px!important;color:#503b2b!important;background:#fff9ed!important;box-shadow:0 5px 13px #57442b2b!important}
+.open-photo-album .album-photo-open img{height:clamp(115px,14vw,185px);object-fit:cover}.open-photo-album .album-print-caption,.open-photo-album .album-print>small{color:#604b35!important}
+.album-book-empty .album-book-page{align-content:center;justify-items:center;text-align:center;color:#775d3f;font:italic 1.1rem Georgia,serif}
+@media(max-width:760px){.open-photo-album{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr);padding:9px 7px;min-height:320px}.album-book-page{grid-template-columns:1fr;gap:12px;padding:14px 9px}.open-photo-album .album-photo-open img{height:115px}.album-shelf-spread{height:130px}}
+#memoriesSection[data-collection-theme="timeline"] .memory-journal-entry{border-left:2px solid #dfbd79;border-radius:3px 20px 20px 3px}
+#memoriesSection[data-collection-theme="timeline"] .memory-journal-entry::before{content:"✧";position:absolute;left:-13px;top:22px;color:#f2d18a}
+#memoriesSection[data-collection-theme="winter"] .memory-journal-entry{border:1px solid #add5e966;background:linear-gradient(145deg,#446f8747,#0c1a27b8);backdrop-filter:blur(8px)}
+#videosSection[data-collection-theme="cinema"] .video-memory-card{background:linear-gradient(145deg,#211b19,#080c12);box-shadow:0 14px 35px #0008}
+#videosSection[data-collection-theme="cinema"] .video-memory-player{border:8px solid #211b19;outline:1px solid #d6ad70}
+#videosSection[data-collection-theme="frozen"] .video-memory-card{border-radius:24px;background:linear-gradient(145deg,#b4d9eb29,#12222fde)}
+#musicSection[data-collection-theme="gramophone"] .music-item{position:relative;padding-left:104px}
+#musicSection[data-collection-theme="gramophone"] .music-item::before{content:"";position:absolute;left:20px;top:50%;width:62px;height:62px;border:4px solid #b78b53;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#37302a 3px 4px,#141210 5px 7px);box-shadow:inset 0 0 0 9px #241e19,0 5px 14px #0008;transform:translateY(-50%)}
+#musicSection[data-collection-theme="moonlit"] .music-item{border-radius:32px;background:linear-gradient(135deg,#273a8755,#0e1827e6);box-shadow:0 0 28px #8baee51f}
+#notificationsSection[data-collection-theme="lantern"] .notification-item{border-left:3px solid #d9b469;background:linear-gradient(110deg,#b1823633,#0e1b1be0)}
+#favoritesSection[data-collection-theme="keepsake"] .content-item{border:1px solid #e2be768f;background:linear-gradient(145deg,#51432670,#101a1bf0);box-shadow:inset 0 0 0 5px #e2be7610,0 14px 32px #0006}
+#specialDaysSection[data-collection-theme="moon"] .content-item{border-top:3px solid #abc9eb;background:linear-gradient(145deg,#24375385,#0b1622f0)}
