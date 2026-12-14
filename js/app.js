@@ -2069,43 +2069,43 @@ const collectionRoomDetails = {
 const collectionThemeOptions = {
   lettersSection: [
     { id:"envelopes", name:"Mühürlü zarf arşivi", image:"img/lambali-bahce.png", layout:"envelope", previewPosition:"0% 0%" },
-    { id:"open-letter", name:"Açık mektup masası", image:"img/romantic-garden.png", layout:"letter-desk", previewPosition:"50% 0%" },
-    { id:"letter-wall", name:"Zarf duvarı", image:"img/frosted-roses.png", layout:"letter-wall", previewPosition:"100% 0%" }
+    { id:"open-letter", name:"Açık mektup masası", image:"img/romantic-garden.png", layout:"letter-desk", previewPosition:"0% 0%" },
+    { id:"letter-wall", name:"Zarf duvarı", image:"img/frosted-roses.png", layout:"letter-wall", previewPosition:"50% 100%" }
   ],
   memoriesSection: [
-    { id:"timeline", name:"Zarf zaman çizgisi", image:"img/romantic-garden.png", layout:"timeline", previewPosition:"0% 50%" },
-    { id:"diary-desk", name:"Günlük masası", image:"img/lambali-bahce.png", layout:"diary", previewPosition:"50% 50%" },
-    { id:"winter-journal", name:"Kış günlüğü", image:"img/winter-cabin.png", layout:"winter", previewPosition:"100% 50%" }
+    { id:"timeline", name:"Zarf zaman çizgisi", image:"img/romantic-garden.png", layout:"timeline", previewPosition:"50% 100%" },
+    { id:"diary-desk", name:"Günlük masası", image:"img/lambali-bahce.png", layout:"diary", previewPosition:"50% 0%" },
+    { id:"winter-journal", name:"Kış günlüğü", image:"img/winter-cabin.png", layout:"winter", previewPosition:"0% 100%" }
   ],
   photosSection: [
-    { id:"album-book", name:"Açık fotoğraf albümü", image:"img/romantic-garden.png", layout:"album", previewPosition:"0% 100%" },
-    { id:"garden-string", name:"Bahçede ışık ipi", image:"img/lambali-bahce.png", layout:"string", previewPosition:"50% 100%" },
+    { id:"album-book", name:"Açık fotoğraf albümü", image:"img/romantic-garden.png", layout:"album", previewPosition:"50% 0%" },
+    { id:"garden-string", name:"Bahçede ışık ipi", image:"img/lambali-bahce.png", layout:"string", previewPosition:"100% 0%" },
     { id:"framed-gallery", name:"Çerçeveli galeri", image:"img/frosted-roses.png", layout:"gallery", previewPosition:"100% 100%" }
   ],
   videosSection: [
-    { id:"garden-cinema", name:"Bahçe sineması", image:"img/lambali-bahce.png", layout:"cinema", previewPosition:"0% 0%" },
-    { id:"aurora-archive", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora", previewPosition:"50% 0%" },
-    { id:"frozen-reels", name:"Buzlu kareler", image:"img/frozen-lake.png", layout:"frozen", previewPosition:"100% 0%" }
+    { id:"garden-cinema", name:"Bahçe sineması", image:"img/lambali-bahce.png", layout:"cinema", previewPosition:"100% 0%" },
+    { id:"aurora-archive", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora", previewPosition:"100% 100%" },
+    { id:"frozen-reels", name:"Buzlu kareler", image:"img/frozen-lake.png", layout:"frozen", previewPosition:"50% 100%" }
   ],
   musicSection: [
     { id:"gramophone", name:"Pikap köşesi", image:"img/lambali-bahce.png", layout:"gramophone", previewPosition:"0% 50%" },
-    { id:"moonlit-vinyl", name:"Ay ışığında plak", image:"img/romantic-garden.png", layout:"moonlit", previewPosition:"50% 50%" },
-    { id:"winter-melody", name:"Kış melodisi", image:"img/winter-cabin.png", layout:"winter", previewPosition:"100% 50%" }
+    { id:"moonlit-vinyl", name:"Ay ışığında plak", image:"img/romantic-garden.png", layout:"moonlit", previewPosition:"100% 100%" },
+    { id:"winter-melody", name:"Kış melodisi", image:"img/winter-cabin.png", layout:"winter", previewPosition:"50% 50%" }
   ],
   notificationsSection: [
-    { id:"lantern-notes", name:"Fenerli notlar", image:"img/lambali-bahce.png", layout:"lantern", previewPosition:"0% 100%" },
-    { id:"aurora-mail", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora", previewPosition:"50% 100%" },
-    { id:"rose-post", name:"Gül bahçesi postası", image:"img/romantic-garden.png", layout:"rose", previewPosition:"100% 100%" }
+    { id:"lantern-notes", name:"Fenerli notlar", image:"img/lambali-bahce.png", layout:"lantern", previewPosition:"50% 100%" },
+    { id:"aurora-mail", name:"Kutup ışıkları", image:"img/aurora-mountains.png", layout:"aurora", previewPosition:"0% 100%" },
+    { id:"rose-post", name:"Gül bahçesi postası", image:"img/romantic-garden.png", layout:"rose", previewPosition:"50% 50%" }
   ],
   favoritesSection: [
-    { id:"keepsake-box", name:"Hatıra kutusu", image:"img/frosted-roses.png", layout:"keepsake", previewPosition:"0% 0%" },
-    { id:"rose-gallery", name:"Gül galerisi", image:"img/romantic-garden.png", layout:"rose", previewPosition:"50% 0%" },
-    { id:"midnight-collection", name:"Gece koleksiyonu", image:"img/aurora-mountains.png", layout:"midnight", previewPosition:"100% 0%" }
+    { id:"keepsake-box", name:"Hatıra kutusu", image:"img/frosted-roses.png", layout:"keepsake", previewPosition:"100% 50%" },
+    { id:"rose-gallery", name:"Gül galerisi", image:"img/romantic-garden.png", layout:"rose", previewPosition:"0% 0%" },
+    { id:"midnight-collection", name:"Gece koleksiyonu", image:"img/aurora-mountains.png", layout:"midnight", previewPosition:"100% 100%" }
   ],
   specialDaysSection: [
-    { id:"moon-calendar", name:"Ay takvimi", image:"img/aurora-mountains.png", layout:"moon", previewPosition:"0% 50%" },
-    { id:"rose-anniversary", name:"Gül günü", image:"img/romantic-garden.png", layout:"rose", previewPosition:"50% 50%" },
-    { id:"winter-countdown", name:"Kış sayacı", image:"img/winter-cabin.png", layout:"winter", previewPosition:"100% 50%" }
+    { id:"moon-calendar", name:"Ay takvimi", image:"img/aurora-mountains.png", layout:"moon", previewPosition:"0% 100%" },
+    { id:"rose-anniversary", name:"Gül günü", image:"img/romantic-garden.png", layout:"rose", previewPosition:"100% 100%" },
+    { id:"winter-countdown", name:"Kış sayacı", image:"img/winter-cabin.png", layout:"winter", previewPosition:"50% 50%" }
   ]
 };
 
