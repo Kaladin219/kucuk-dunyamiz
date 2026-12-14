@@ -3301,5 +3301,5 @@ button {
 /* Theme picker previews use the approved folder template contact sheet, not login backgrounds. */
 .collection-theme-menu{position:fixed!important;z-index:10000;right:auto;top:12px;width:min(510px,calc(100vw - 32px));max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain}
 .collection-theme-menu[hidden]{display:none!important}
-.theme-option-preview{display:block;width:100%;height:100%;min-height:62px;border-radius:8px;background-image:url("../img/folder-covers.jpg");background-size:300% 300%;background-position:var(--preview-position,50% 50%);background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(255,235,195,.18)}
+.theme-option-preview{display:block;width:100%;height:100%;min-height:62px;border-radius:8px;background-image:url("../img/folder-covers.jpg");background-size:400% 200%;background-position:var(--preview-position,50% 50%);background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(255,235,195,.18)}
 @media(max-width:680px){.collection-theme-menu{width:min(510px,calc(100vw - 24px));max-height:calc(100vh - 24px)}}
