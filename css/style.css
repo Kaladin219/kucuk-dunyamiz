@@ -3358,3 +3358,16 @@ button {
 
 #photosSection #photosList{grid-column:1/-1!important}
 #photosSection #photosList>.album-open-toolbar,#photosSection #photosList>.album-page-nav,#photosSection #photosList>.open-photo-album{grid-column:1/-1!important}
+
+/* Refine the chosen envelope archive: readable labels, centered seal, and roomier cards. */
+#lettersSection #lettersList{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.letter-envelope-top{transform:translateY(-13px)}
+.letter-envelope-seal{top:auto;bottom:15px;transform:translateX(-50%)}
+.letter-envelope-hint{left:16px;right:auto;bottom:14px;font-size:.68rem}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope{color:#49382d}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-top{color:#49382d;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-top small{color:#785d42}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-top strong{color:#49382d}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-top>span{color:#735c48}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-hint{color:#5d4434}
+#lettersSection[data-collection-theme="letter-wall"] .letter-envelope-seal{bottom:13px}
