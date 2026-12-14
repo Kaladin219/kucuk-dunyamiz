@@ -2073,7 +2073,7 @@ const collectionThemeOptions = {
   lettersSection: [
     { id:"envelopes", name:"Mühürlü zarf arşivi", image:"img/lambali-bahce.png", layout:"envelope", previewPosition:"66.67% 0%" },
     { id:"open-letter", name:"Açık mektup masası", image:"img/romantic-garden.png", layout:"letter-desk", previewPosition:"100% 0%" },
-    { id:"letter-wall", name:"Zarf duvarı", image:"img/frosted-roses.png", layout:"letter-wall", previewPosition:"33.33% 100%" }
+    { id:"letter-wall", name:"Mektup zarf arşivi", image:"img/frosted-roses.png", layout:"letter-wall", previewPosition:"33.33% 100%" }
   ],
   memoriesSection: [
     { id:"timeline", name:"Zarf zaman çizgisi", image:"img/romantic-garden.png", layout:"timeline", previewPosition:"0% 0%" },
