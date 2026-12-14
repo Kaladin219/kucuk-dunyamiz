@@ -3355,3 +3355,6 @@ button {
 .open-photo-album .content-item{min-width:0;overflow-wrap:anywhere;word-break:normal}
 .open-photo-album .comment-widget{grid-column:1/-1}
 @media(max-width:760px){#photosSection #photosList>.open-photo-album{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr)}}
+
+#photosSection #photosList{grid-column:1/-1!important}
+#photosSection #photosList>.album-open-toolbar,#photosSection #photosList>.album-page-nav,#photosSection #photosList>.open-photo-album{grid-column:1/-1!important}
