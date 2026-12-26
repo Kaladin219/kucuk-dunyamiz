@@ -142,23 +142,34 @@ const favoriteCatalog = new Map();
 
 function installCommentWidgets(root = document) {
   root.querySelectorAll("article.content-item").forEach(card => {
-    if (card.querySelector(".comment-widget") || card.classList.contains("future-capsule") || card.querySelector(".letter-locked-label")) return;
-    let type = card.dataset.commentType || "";
-    let id = card.dataset.commentId || "";
-    if (!type && card.id) {
-      const parts = card.id.split("-");
-      const prefix = parts[0] === "item" ? parts[1] : parts[0];
-      id = parts[0] === "item" ? parts.slice(2).join("-") : parts.slice(1).join("-");
-      type = ({ letter: "letters", memory: "memories", photo: "photos", media: "couple_media", music: "music" })[prefix] || "";
+    if (card.classList.contains("future-capsule") || card.querySelector(".letter-locked-label")) return;
+    let widget = card.querySelector(".comment-widget");
+    if (!widget) {
+      let type = card.dataset.commentType || "";
+      let id = card.dataset.commentId || "";
+      if (!type && card.id) {
+        const parts = card.id.split("-");
+        const prefix = parts[0] === "item" ? parts[1] : parts[0];
+        id = parts[0] === "item" ? parts.slice(2).join("-") : parts.slice(1).join("-");
+        type = ({ letter: "letters", memory: "memories", photo: "photos", media: "couple_media", music: "music" })[prefix] || "";
+      }
+      if (!type || !id || id === "undefined") return;
+      widget = document.createElement("section");
+      widget.className = "comment-widget";
+      widget.dataset.commentType = type;
+      widget.dataset.commentId = id;
+      widget.innerHTML = '<div class="comment-panel"><div class="comment-panel-heading"><strong>♡ Yorumlar</strong></div><div class="comment-list"><p class="comment-loading">Yorumlar yükleniyor...</p></div><form class="comment-form"><input type="hidden" name="parent_id" value=""><label class="sr-only">Yorum yaz</label><textarea name="body" maxlength="2000" rows="2" required placeholder="Bu fotoğrafa bir not bırak..."></textarea><button type="submit">Gönder ♡</button></form></div>';
+      card.append(widget);
     }
-    if (!type || !id || id === "undefined") return;
-    const widget = document.createElement("section");
-    widget.className = "comment-widget";
-    widget.dataset.commentType = type;
-    widget.dataset.commentId = id;
-    widget.innerHTML = '<div class="comment-panel"><div class="comment-panel-heading"><strong>♡ Yorumlar</strong></div><div class="comment-list"><p class="comment-loading">Yorumlar yükleniyor...</p></div><form class="comment-form"><input type="hidden" name="parent_id" value=""><label class="sr-only">Yorum yaz</label><textarea name="body" maxlength="2000" rows="2" required placeholder="Bu fotoğrafa bir not bırak..."></textarea><button type="submit">Gönder ♡</button></form></div>';
-    card.append(widget);
-    fetchCommentThread(widget);
+    // Eski açılır yorum penceresini her yüklemede kalıcı, kart içi görünüme dönüştür.
+    widget.querySelectorAll(".comment-toggle,.comment-close").forEach(el => el.remove());
+    const panel = widget.querySelector(".comment-panel");
+    if (panel) {
+      panel.hidden = false;
+      panel.removeAttribute("hidden");
+      panel.style.cssText = "position:static!important;inset:auto!important;display:flex!important;transform:none!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0!important;box-shadow:none!important;animation:none!important;";
+    }
+    if (!widget.dataset.commentsLoaded) fetchCommentThread(widget);
   });
 }
 
@@ -173,6 +184,7 @@ async function fetchCommentThread(widget) {
     return;
   }
   const rows = data || [];
+  widget.dataset.commentsLoaded = "true";
   const toggle = widget.querySelector(".comment-toggle");
   if (toggle) toggle.innerHTML = '♡ Yorumlar <span>· ' + rows.length + '</span>';
   const roots = rows.filter(row => !row.parent_id);
@@ -189,7 +201,7 @@ document.addEventListener("click", async event => {
   if (closeComments) {
     const widget = closeComments.closest(".comment-widget");
     const panel = widget.querySelector(".comment-panel");
-    panel.hidden = true; widget.closest(".content-item")?.classList.remove("comments-open"); widget.querySelector(".comment-toggle").setAttribute("aria-expanded", "false");
+    panel.hidden = true; widget.closest(".content-item")?.classList.remove("comments-open");
   }
   if (toggle) {
     const widget = toggle.closest(".comment-widget");
