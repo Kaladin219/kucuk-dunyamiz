@@ -3385,3 +3385,31 @@ button {
 .folder-grid .folder-cover--notifications{background-position:33.333% 100%!important}
 .folder-grid .folder-cover--favorites{background-position:66.667% 100%!important}
 .folder-grid .folder-cover--special-days{background-position:100% 100%!important}
+
+
+/* Photo album: one large photograph per turned page */
+#photosSection #photosList>.open-photo-album.single-photo-page{
+  display:block!important;max-width:1000px;min-height:0;padding:20px;
+}
+#photosSection .album-book-page-single{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:560px;padding:clamp(20px,4vw,48px);
+  border-radius:9px;transform:none;
+}
+#photosSection .album-book-page-single .album-print{
+  width:min(100%,760px);margin:0 auto;transform:none!important;
+  padding:16px!important;
+}
+#photosSection .album-book-page-single .album-photo-open{display:block;width:100%;background:#172522}
+#photosSection .album-book-page-single .album-photo-open img{
+  width:100%;height:clamp(320px,58vh,680px);object-fit:contain;background:#172522;
+}
+#photosSection .album-book-page-single .album-print-caption{font-size:1.15rem;text-align:center}
+#photosSection .album-book-page-single .album-print>small{display:block;text-align:center}
+#photosSection .album-book-page-single .content-actions{justify-content:center}
+#photosSection .album-book-empty .album-book-page-single{color:#775d3f;font:italic 1.15rem Georgia,serif;text-align:center}
+@media(max-width:760px){
+ #photosSection #photosList>.open-photo-album.single-photo-page{padding:9px}
+ #photosSection .album-book-page-single{min-height:360px;padding:14px}
+ #photosSection .album-book-page-single .album-photo-open img{height:clamp(260px,52vh,480px)}
+}
