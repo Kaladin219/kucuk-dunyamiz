@@ -3529,18 +3529,13 @@ button {
 @media(max-width:760px){.album-luxe-preview-spread{height:105px;width:100%;padding:6px}.album-luxe-preview-page{padding:3px}}
 
 
-/* Dedicated photographic covers for all eight existing home folders */
-.folder-grid .folder-cover{background-image:url("../img/folder-covers-new.jpg")!important;background-size:400% 200%!important;background-repeat:no-repeat!important;background-color:#10271b!important}
-.folder-grid .folder-cover--photos{background-position:0 0!important}
-.folder-grid .folder-cover--videos{background-position:33.333% 0!important}
-.folder-grid .folder-cover--memories{background-position:66.667% 0!important}
-.folder-grid .folder-cover--letters{background-position:100% 0!important}
-.folder-grid .folder-cover--music{background-position:0 100%!important}
-.folder-grid .folder-cover--notifications{background-position:33.333% 100%!important}
-.folder-grid .folder-cover--favorites{background-position:66.667% 100%!important}
-.folder-grid .folder-cover--special-days{background-position:100% 100%!important}
-
-
-/* Favorites cover: prominent romantic heart motif */
-.folder-grid .folder-cover--favorites{position:relative!important;overflow:hidden}
-.folder-grid .folder-cover--favorites::before{content:"♥";position:absolute;inset:0;z-index:3;display:grid;place-items:center;font-family:Georgia,serif;font-size:clamp(58px,8vw,92px);line-height:1;color:#b51f35;text-shadow:0 2px 0 #4b1018,0 0 8px #f4d18a,0 0 22px #b88a43;pointer-events:none}
+/* Individual photographic cover files for the eight home folders */
+.folder-grid .folder-cover{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#10271b!important}
+.folder-grid .folder-cover--photos{background-image:url("../img/photos.jpg")!important}
+.folder-grid .folder-cover--videos{background-image:url("../img/videos.jpg")!important}
+.folder-grid .folder-cover--memories{background-image:url("../img/memories.jpg")!important}
+.folder-grid .folder-cover--letters{background-image:url("../img/letters.jpg")!important}
+.folder-grid .folder-cover--music{background-image:url("../img/music.jpg")!important}
+.folder-grid .folder-cover--notifications{background-image:url("../img/notifications.jpg")!important}
+.folder-grid .folder-cover--favorites{background-image:url("../img/favorites.png")!important}
+.folder-grid .folder-cover--special-days{background-image:url("../img/special-days.jpg")!important}
