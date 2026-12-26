@@ -3527,3 +3527,15 @@ button {
 .album-luxe-preview-empty{display:grid;place-items:center;color:#9c7948;font-size:1.6rem}
 .album-luxe-preview-seam{position:absolute;top:0;bottom:0;left:50%;width:5px;transform:translateX(-50%);background:linear-gradient(90deg,#785632,#f3e3c2,#785632);box-shadow:0 0 5px #38251566}
 @media(max-width:760px){.album-luxe-preview-spread{height:105px;width:100%;padding:6px}.album-luxe-preview-page{padding:3px}}
+
+
+/* Dedicated photographic covers for all eight existing home folders */
+.folder-grid .folder-cover{background-image:url("../img/folder-covers-new.jpg")!important;background-size:400% 200%!important;background-repeat:no-repeat!important;background-color:#10271b!important}
+.folder-grid .folder-cover--photos{background-position:0 0!important}
+.folder-grid .folder-cover--videos{background-position:33.333% 0!important}
+.folder-grid .folder-cover--memories{background-position:66.667% 0!important}
+.folder-grid .folder-cover--letters{background-position:100% 0!important}
+.folder-grid .folder-cover--music{background-position:0 100%!important}
+.folder-grid .folder-cover--notifications{background-position:33.333% 100%!important}
+.folder-grid .folder-cover--favorites{background-position:66.667% 100%!important}
+.folder-grid .folder-cover--special-days{background-position:100% 100%!important}
