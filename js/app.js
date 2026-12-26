@@ -156,8 +156,9 @@ function installCommentWidgets(root = document) {
     widget.className = "comment-widget";
     widget.dataset.commentType = type;
     widget.dataset.commentId = id;
-    widget.innerHTML = '<button type="button" class="comment-toggle" aria-expanded="false">♡ Yorumlar <span>·</span></button><div class="comment-panel" hidden><div class="comment-panel-heading"><strong>Birbirinize not bırakın</strong><button type="button" class="comment-close" aria-label="Yorumları kapat">×</button></div><div class="comment-list"><p class="comment-loading">Yorumlar yükleniyor...</p></div><form class="comment-form"><input type="hidden" name="parent_id" value=""><label class="sr-only">Yorum yaz</label><textarea name="body" maxlength="2000" rows="2" required placeholder="Bu içeriğe bir not bırak..."></textarea><button type="submit">Gönder ♡</button></form></div>';
+    widget.innerHTML = '<div class="comment-panel"><div class="comment-panel-heading"><strong>♡ Yorumlar</strong></div><div class="comment-list"><p class="comment-loading">Yorumlar yükleniyor...</p></div><form class="comment-form"><input type="hidden" name="parent_id" value=""><label class="sr-only">Yorum yaz</label><textarea name="body" maxlength="2000" rows="2" required placeholder="Bu fotoğrafa bir not bırak..."></textarea><button type="submit">Gönder ♡</button></form></div>';
     card.append(widget);
+    fetchCommentThread(widget);
   });
 }
 
