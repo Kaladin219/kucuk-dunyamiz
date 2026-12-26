@@ -173,7 +173,8 @@ async function fetchCommentThread(widget) {
     return;
   }
   const rows = data || [];
-  widget.querySelector(".comment-toggle").innerHTML = '♡ Yorumlar <span>· ' + rows.length + '</span>';
+  const toggle = widget.querySelector(".comment-toggle");
+  if (toggle) toggle.innerHTML = '♡ Yorumlar <span>· ' + rows.length + '</span>';
   const roots = rows.filter(row => !row.parent_id);
   list.innerHTML = roots.length ? roots.map(row => {
     const replies = rows.filter(reply => reply.parent_id === row.id);
