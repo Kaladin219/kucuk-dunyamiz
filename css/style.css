@@ -3373,3 +3373,15 @@ button {
 #lettersSection[data-collection-theme="letter-wall"] .letter-envelope-seal{bottom:13px}
 
 /* Cache refresh for folder and media updates */
+
+
+/* 4K crisp vector folder covers */
+.folder-grid .folder-cover{background-image:url("../img/folder-covers-4k.svg")!important;background-size:400% 200%!important;background-repeat:no-repeat!important}
+.folder-grid .folder-cover--photos{background-position:0 0!important}
+.folder-grid .folder-cover--videos{background-position:33.333% 0!important}
+.folder-grid .folder-cover--memories{background-position:66.667% 0!important}
+.folder-grid .folder-cover--letters{background-position:100% 0!important}
+.folder-grid .folder-cover--music{background-position:0 100%!important}
+.folder-grid .folder-cover--notifications{background-position:33.333% 100%!important}
+.folder-grid .folder-cover--favorites{background-position:66.667% 100%!important}
+.folder-grid .folder-cover--special-days{background-position:100% 100%!important}
