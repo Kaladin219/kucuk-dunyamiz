@@ -1291,26 +1291,12 @@ async function loadPhotos() {
 }
 
 function renderPhotoAlbumLibrary(warnings = []) {
-  const items = renderedMedia.filter(item => item.media_type !== "video");
-  const makeAlbumPreview = albumItems => {
-    const picks = albumItems.filter(item => item.url).slice(0, 2);
-    return '<span class="album-shelf-spread">' +
-      (picks[0] ? '<span class="album-shelf-page"><img src="' + escapeHtml(picks[0].url) + '" alt="" loading="lazy"></span>' : '<span class="album-shelf-page album-shelf-empty">♡</span>') +
-      (picks[1] ? '<span class="album-shelf-page"><img src="' + escapeHtml(picks[1].url) + '" alt="" loading="lazy"></span>' : '<span class="album-shelf-page album-shelf-empty">✧</span>') +
-      '<span class="album-shelf-seam"></span></span>';
-  };
-  const cards = photoAlbums.map(album => {
-    const albumItems = items.filter(item => item.album_id === album.id);
-    return '<button class="album-shelf-card" type="button" data-open-album="' + escapeHtml(album.id) + '">' +
-      makeAlbumPreview(albumItems) +
-      '<span class="album-shelf-copy"><strong>' + escapeHtml(album.title) + '</strong><small>' + albumItems.length + ' kare · ' + escapeHtml(album.description || "Birlikte biriktirdiklerimiz") + '</small></span><span class="album-shelf-mark">Albümü aç →</span></button>';
-  });
-  const loose = items.filter(item => !item.album_id);
-  cards.push('<button class="album-shelf-card" type="button" data-open-album="__loose">' +
-    makeAlbumPreview(loose) +
-    '<span class="album-shelf-copy"><strong>İlk anılarımız</strong><small>' + loose.length + ' kare · Albümsüz ve eski fotoğraflar</small></span><span class="album-shelf-mark">Albümü aç →</span></button>');
-  photosList.innerHTML = (warnings.length ? '<p class="photo-load-warning">' + warnings.map(escapeHtml).join(" ") + '</p>' : '') + '<div class="album-shelf">' + cards.join("") + '</div>';
-  photosList.querySelectorAll("[data-open-album]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(button.dataset.openAlbum)));
+ const items=renderedMedia.filter(item=>item.media_type!=="video");
+ const cover=(arr,id,name,desc)=>{const p=arr.find(x=>x.url);return '<button class="album-luxe-cover" type="button" data-open-album="' + escapeHtml(id) + '"><span class="album-luxe-cover-frame"><span class="album-luxe-title">Küçük Dünyamız</span>' + (p?'<span class="album-luxe-photo"><img src="' + escapeHtml(p.url) + '" alt="" loading="lazy"></span>':'<span class="album-luxe-photo album-luxe-photo-empty">♡</span>') + '<span class="album-luxe-name">' + escapeHtml(name) + '</span><span class="album-luxe-ornament">❧</span></span><span class="album-luxe-meta"><strong>' + escapeHtml(name) + '</strong><small>' + arr.length + ' fotoğraf · ' + escapeHtml(desc||"Birlikte biriktirdiklerimiz") + '</small><em>♧ Albümü Aç</em></span></button>'};
+ const cards=photoAlbums.map(album=>cover(items.filter(x=>x.album_id===album.id),album.id,album.title,album.description));
+ const loose=items.filter(x=>!x.album_id);cards.push(cover(loose,"__loose","İlk anılarımız","Albümümüze henüz yerleşmemiş anılar"));
+ photosList.innerHTML=(warnings.length?'<p class="photo-load-warning">' + warnings.map(escapeHtml).join(" ") + '</p>':'')+'<div class="album-luxe-intro"><span>♡ BİRLİKTE BİRİKTİRDİKLERİMİZ ♡</span><h3>Hatıra Kitaplığımız</h3><p>Her sayfasında bize ait bir anı saklı.</p></div><div class="album-luxe-library">' + cards.join("") + '</div>';
+ photosList.querySelectorAll("[data-open-album]").forEach(button=>button.addEventListener("click",()=>renderPhotoAlbum(button.dataset.openAlbum)));
 }
 function renderPhotoAlbum(albumId, page = 0, editMode = false) {
   activeAlbumId = albumId;
@@ -1341,10 +1327,8 @@ function renderPhotoAlbum(albumId, page = 0, editMode = false) {
   const editor = editMode ? '<p class="album-reorder-hint">Fotoğrafları tutup sürükleyerek sırala. Sıralama bu cihazda saklanır. ♡</p><div class="album-reorder-grid">' + items.map((item,index) =>
     '<div class="album-reorder-item" draggable="true" data-reorder-id="' + escapeHtml(item.id) + '"><span class="album-reorder-number">' + (index + 1) + '</span><img src="' + escapeHtml(item.url) + '" alt="" loading="lazy"><span class="album-reorder-caption">' + escapeHtml(item.caption || "Anımız") + '</span><span class="album-reorder-grip">⠿ Sürükle</span></div>'
   ).join("") + '</div>' : "";
-  const book = currentItem ? '<div class="open-photo-album single-photo-page"><div class="album-book-page album-book-page-single">' + photoCard(currentItem) + '</div></div>' :
-    '<div class="open-photo-album single-photo-page album-book-empty"><div class="album-book-page album-book-page-single"><p>İlk fotoğrafımızı buraya koyalım ♡<br>Bu albüme fotoğraf ekleyerek sayfaları doldur.</p></div></div>';
-  photosList.innerHTML = '<div class="album-open-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM FOTOĞRAF KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><button type="button" class="soft-button" id="albumReorderToggle">' + (editMode ? "Kitap görünümüne dön" : "Fotoğrafları sırala ↕") + '</button></div>' +
-    (editMode ? editor : (items.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div>' + book : book));
+  const book=currentItem?'<div class="album-luxe-book"><div class="album-luxe-page album-luxe-page-left">' + photoCard(currentItem) + '</div><div class="album-luxe-gutter"></div><div class="album-luxe-page album-luxe-page-right"><div class="album-page-flower">❧</div><div class="album-page-heading">♡ Birbirinize not bırakın ♡</div><div class="album-page-subtitle">Bu anının yanına küçük bir iz bırak.</div></div></div>':'<div class="album-luxe-book album-luxe-empty"><div class="album-luxe-page album-luxe-page-left">İlk fotoğrafımızı buraya koyalım ♡</div><div class="album-luxe-gutter"></div><div class="album-luxe-page album-luxe-page-right">Bu sayfalar birlikte doldurulmayı bekliyor.</div></div>';
+  photosList.innerHTML='<div class="album-open-toolbar album-luxe-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM HATIRA KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><button type="button" class="soft-button" id="albumReorderToggle">' + (editMode?"Kitap görünümüne dön":"Fotoğrafları sırala ↕") + '</button></div>'+(editMode?editor:(items.length?'<div class="album-luxe-pagination"><button type="button" class="album-luxe-arrow" data-album-page="' + (pageNumber-1) + '"' + (pageNumber===0?' disabled':'') + '>‹</button><span>' + (pageNumber+1) + ' / ' + totalPages + '</span><button type="button" class="album-luxe-arrow" data-album-page="' + (pageNumber+1) + '"' + (pageNumber>=totalPages-1?' disabled':'') + '>›</button></div>'+book:book));
   document.getElementById("albumBackButton").addEventListener("click", () => renderPhotoAlbumLibrary());
   document.getElementById("albumReorderToggle").addEventListener("click", () => renderPhotoAlbum(activeAlbumId, pageNumber, !editMode));
   photosList.querySelectorAll("[data-album-page]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(activeAlbumId, Number(button.dataset.albumPage))));
