@@ -1327,7 +1327,7 @@ function renderPhotoAlbum(albumId, page = 0, editMode = false) {
   const editor = editMode ? '<p class="album-reorder-hint">Fotoğrafları tutup sürükleyerek sırala. Sıralama bu cihazda saklanır. ♡</p><div class="album-reorder-grid">' + items.map((item,index) =>
     '<div class="album-reorder-item" draggable="true" data-reorder-id="' + escapeHtml(item.id) + '"><span class="album-reorder-number">' + (index + 1) + '</span><img src="' + escapeHtml(item.url) + '" alt="" loading="lazy"><span class="album-reorder-caption">' + escapeHtml(item.caption || "Anımız") + '</span><span class="album-reorder-grip">⠿ Sürükle</span></div>'
   ).join("") + '</div>' : "";
-  const book=currentItem?'<div class="album-luxe-book"><div class="album-luxe-page album-luxe-page-left">' + photoCard(currentItem) + '</div><div class="album-luxe-gutter"></div><div class="album-luxe-page album-luxe-page-right"><div class="album-page-flower">❧</div><div class="album-page-heading">♡ Birbirinize not bırakın ♡</div><div class="album-page-subtitle">Bu anının yanına küçük bir iz bırak.</div></div></div>':'<div class="album-luxe-book album-luxe-empty"><div class="album-luxe-page album-luxe-page-left">İlk fotoğrafımızı buraya koyalım ♡</div><div class="album-luxe-gutter"></div><div class="album-luxe-page album-luxe-page-right">Bu sayfalar birlikte doldurulmayı bekliyor.</div></div>';
+  const book=currentItem?'<div class="album-luxe-book"><div class="album-luxe-page album-luxe-page-left">' + photoCard(currentItem) + '</div><div class="album-luxe-gutter"></div><div class="album-luxe-page album-luxe-page-right" id="albumCommentsPage"><div class="album-page-flower">❧</div><div class="album-page-heading">♡ Birbirinize not bırakın ♡</div><div class="album-page-subtitle">Bu anının yanına küçük bir iz bırak.</div></div></div>':'<div class="album-luxe-book album-luxe-empty"><div class="album-luxe-page album-luxe-page-left">İlk fotoğrafımızı buraya koyalım ♡</div><div class="album-luxe-gutter"></div><div class="album-luxe-page album-luxe-page-right">Bu sayfalar birlikte doldurulmayı bekliyor.</div></div>';
   photosList.innerHTML='<div class="album-open-toolbar album-luxe-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM HATIRA KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><button type="button" class="soft-button" id="albumReorderToggle">' + (editMode?"Kitap görünümüne dön":"Fotoğrafları sırala ↕") + '</button></div>'+(editMode?editor:(items.length?'<div class="album-luxe-pagination"><button type="button" class="album-luxe-arrow" data-album-page="' + (pageNumber-1) + '"' + (pageNumber===0?' disabled':'') + '>‹</button><span>' + (pageNumber+1) + ' / ' + totalPages + '</span><button type="button" class="album-luxe-arrow" data-album-page="' + (pageNumber+1) + '"' + (pageNumber>=totalPages-1?' disabled':'') + '>›</button></div>'+book:book));
   document.getElementById("albumBackButton").addEventListener("click", () => renderPhotoAlbumLibrary());
   document.getElementById("albumReorderToggle").addEventListener("click", () => renderPhotoAlbum(activeAlbumId, pageNumber, !editMode));
@@ -1355,6 +1355,14 @@ function renderPhotoAlbum(albumId, page = 0, editMode = false) {
   }
   bindFavoriteButtons(photosList); bindDeleteButtons(photosList);
   applyCollectionFilters();
+  const commentsPage = document.getElementById("albumCommentsPage");
+  const commentWidget = photosList.querySelector(".album-print .comment-widget");
+  if (commentsPage && commentWidget) {
+    commentsPage.querySelectorAll(".album-page-flower,.album-page-heading,.album-page-subtitle").forEach(el => el.remove());
+    commentsPage.append(commentWidget);
+  }
+  const spread = photosList.querySelector(".album-luxe-book");
+  if (spread) spread.classList.add("album-luxe-ready");
 }
 
 function renderVideoArchive() {
