@@ -3371,3 +3371,5 @@ button {
 #lettersSection[data-collection-theme="letter-wall"] .letter-envelope-top>span{color:#735c48}
 #lettersSection[data-collection-theme="letter-wall"] .letter-envelope-hint{color:#5d4434}
 #lettersSection[data-collection-theme="letter-wall"] .letter-envelope-seal{bottom:13px}
+
+/* Cache refresh for folder and media updates */
