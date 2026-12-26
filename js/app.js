@@ -1298,16 +1298,24 @@ function renderPhotoAlbumLibrary(warnings = []) {
   photosList.innerHTML = (warnings.length ? '<p class="photo-load-warning">' + warnings.map(escapeHtml).join(" ") + '</p>' : '') + '<div class="album-shelf">' + cards.join("") + '</div>';
   photosList.querySelectorAll("[data-open-album]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(button.dataset.openAlbum)));
 }
-function renderPhotoAlbum(albumId, page = 0) {
+function renderPhotoAlbum(albumId, page = 0, editMode = false) {
   activeAlbumId = albumId;
   const album = photoAlbums.find(item => item.id === albumId);
   const title = album?.title || "İlk anılarımız";
-  const items = renderedMedia.filter(item => item.media_type !== "video" && (albumId === "__loose" ? !item.album_id : item.album_id === albumId));
-  const pageSize = 1;
-  const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
-  const pageNumber = Math.min(Math.max(0, page), totalPages - 1);
-  const visibleItems = items.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize);
-  const html = visibleItems.map(item => {
+  let items = renderedMedia.filter(item => item.media_type !== "video" && (albumId === "__loose" ? !item.album_id : item.album_id === albumId));
+  const orderKey = "kucuk-dunyamiz-photo-order-" + albumId;
+  let savedOrder = [];
+  try { savedOrder = JSON.parse(localStorage.getItem(orderKey) || "[]"); } catch (_) {}
+  const rank = new Map(savedOrder.map((id, index) => [String(id), index]));
+  items.sort((a, b) => {
+    const ar = rank.has(String(a.id)) ? rank.get(String(a.id)) : Number.MAX_SAFE_INTEGER;
+    const br = rank.has(String(b.id)) ? rank.get(String(b.id)) : Number.MAX_SAFE_INTEGER;
+    return ar - br;
+  });
+  const totalPages = Math.max(1, items.length);
+  const pageNumber = Math.min(Math.max(0, page), Math.max(0, totalPages - 1));
+  const currentItem = items[pageNumber];
+  const photoCard = item => {
     rememberFavoriteItem(item.type === "legacy" ? "photo" : "media", { ...item, title: item.caption || "Bir fotoğrafımız" });
     const date = item.media_date || item.created_at;
     return '<article id="' + escapeHtml(itemDomId(item.type === "legacy" ? "photo" : "media", item.id)) + '" class="album-print content-item" data-comment-type="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-comment-id="' + escapeHtml(item.id) + '" data-entry-type="photo" data-entry-date="' + escapeHtml(String(date || "").slice(0,10)) + '">' +
@@ -1315,12 +1323,38 @@ function renderPhotoAlbum(albumId, page = 0) {
       '<p class="album-print-caption">' + escapeHtml(item.caption || "Bir anımız") + '</p><small>' + escapeHtml(getCreatorName(item.created_by)) + ' · ' + escapeHtml(formatDate(date)) + '</small>' +
       '<div class="content-actions">' + favoriteButton(item.type === "legacy" ? "photo" : "media", item.id) +
       (item.created_by === currentUser?.id ? '<button type="button" data-delete-table="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-delete-type="' + (item.type === "legacy" ? "photo" : "media") + '" data-delete-id="' + escapeHtml(item.id) + '" data-delete-path="' + escapeHtml(item.storage_path) + '" data-delete-bucket="' + (item.type === "legacy" ? PHOTO_BUCKET : "couple-media") + '">Sil</button>' : '') + '</div></article>';
-  });
-  const singlePage = html.join("");
-  photosList.innerHTML = '<div class="album-open-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM FOTOĞRAF KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><span>' + items.length + ' kare</span></div>' +
-    (html.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div><div class="open-photo-album"><div class="album-book-page album-book-page-left">' + leftPage + '</div><div class="album-book-spine" aria-hidden="true"></div><div class="album-book-page album-book-page-right">' + rightPage + '</div></div>' : '<div class="open-photo-album single-photo-page album-book-empty"><div class="album-book-page album-book-page-single"><p>İlk fotoğrafımızı buraya koyalım ♡<br>Bu albüme fotoğraf ekleyerek sayfaları doldur.</p></div></div>');
+  };
+  const editor = editMode ? '<p class="album-reorder-hint">Fotoğrafları tutup sürükleyerek sırala. Sıralama bu cihazda saklanır. ♡</p><div class="album-reorder-grid">' + items.map((item,index) =>
+    '<div class="album-reorder-item" draggable="true" data-reorder-id="' + escapeHtml(item.id) + '"><span class="album-reorder-number">' + (index + 1) + '</span><img src="' + escapeHtml(item.url) + '" alt="" loading="lazy"><span class="album-reorder-caption">' + escapeHtml(item.caption || "Anımız") + '</span><span class="album-reorder-grip">⠿ Sürükle</span></div>'
+  ).join("") + '</div>' : "";
+  const book = currentItem ? '<div class="open-photo-album single-photo-page"><div class="album-book-page album-book-page-single">' + photoCard(currentItem) + '</div></div>' :
+    '<div class="open-photo-album single-photo-page album-book-empty"><div class="album-book-page album-book-page-single"><p>İlk fotoğrafımızı buraya koyalım ♡<br>Bu albüme fotoğraf ekleyerek sayfaları doldur.</p></div></div>';
+  photosList.innerHTML = '<div class="album-open-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM FOTOĞRAF KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><button type="button" class="soft-button" id="albumReorderToggle">' + (editMode ? "Kitap görünümüne dön" : "Fotoğrafları sırala ↕") + '</button></div>' +
+    (editMode ? editor : (items.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div>' + book : book));
   document.getElementById("albumBackButton").addEventListener("click", () => renderPhotoAlbumLibrary());
+  document.getElementById("albumReorderToggle").addEventListener("click", () => renderPhotoAlbum(activeAlbumId, pageNumber, !editMode));
   photosList.querySelectorAll("[data-album-page]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(activeAlbumId, Number(button.dataset.albumPage))));
+  if (editMode) {
+    let dragged = null;
+    const grid = photosList.querySelector(".album-reorder-grid");
+    grid?.querySelectorAll("[data-reorder-id]").forEach(card => {
+      card.addEventListener("dragstart", event => { dragged = card; card.classList.add("is-dragging"); event.dataTransfer.effectAllowed = "move"; });
+      card.addEventListener("dragend", () => { card.classList.remove("is-dragging"); grid.querySelectorAll(".is-drop-target").forEach(el => el.classList.remove("is-drop-target")); });
+      card.addEventListener("dragover", event => { event.preventDefault(); if (dragged && dragged !== card) card.classList.add("is-drop-target"); });
+      card.addEventListener("dragleave", () => card.classList.remove("is-drop-target"));
+      card.addEventListener("drop", event => {
+        event.preventDefault(); card.classList.remove("is-drop-target");
+        if (!dragged || dragged === card) return;
+        const nodes = [...grid.querySelectorAll("[data-reorder-id]")];
+        const from = nodes.indexOf(dragged), to = nodes.indexOf(card);
+        if (from < to) card.after(dragged); else card.before(dragged);
+        const ids = [...grid.querySelectorAll("[data-reorder-id]")].map(el => el.dataset.reorderId);
+        try { localStorage.setItem(orderKey, JSON.stringify(ids)); } catch (_) {}
+        dragged = null;
+        grid.querySelectorAll(".album-reorder-number").forEach((el,index) => el.textContent = String(index + 1));
+      });
+    });
+  }
   bindFavoriteButtons(photosList); bindDeleteButtons(photosList);
   applyCollectionFilters();
 }
