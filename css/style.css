@@ -3539,3 +3539,8 @@ button {
 .folder-grid .folder-cover--notifications{background-position:33.333% 100%!important}
 .folder-grid .folder-cover--favorites{background-position:66.667% 100%!important}
 .folder-grid .folder-cover--special-days{background-position:100% 100%!important}
+
+
+/* Favorites cover: prominent romantic heart motif */
+.folder-grid .folder-cover--favorites{position:relative!important;overflow:hidden}
+.folder-grid .folder-cover--favorites::before{content:"♥";position:absolute;inset:0;z-index:3;display:grid;place-items:center;font-family:Georgia,serif;font-size:clamp(58px,8vw,92px);line-height:1;color:#b51f35;text-shadow:0 2px 0 #4b1018,0 0 8px #f4d18a,0 0 22px #b88a43;pointer-events:none}
