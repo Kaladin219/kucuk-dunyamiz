@@ -1788,7 +1788,8 @@ photoForm.addEventListener("submit", async event => {
   const videoExtensions = ["mp4", "webm", "mov", "m4v"];
   const imageExtensions = ["jpg", "jpeg", "png", "webp"];
   const isVideo = file.type.startsWith("video/") || videoExtensions.includes(extension);
-  const allowedImage = ["image/jpeg", "image/png", "image/webp"].includes(file.type) && imageExtensions.includes(extension);
+  const allowedImageMime = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
+  const allowedImage = imageExtensions.includes(extension) && (allowedImageMime || !file.type || file.type === "application/octet-stream");
   const allowedVideoMime = ["video/mp4", "video/webm", "video/quicktime", "video/x-m4v"].includes(file.type);
   const allowedVideo = isVideo && (allowedVideoMime || (videoExtensions.includes(extension) && (!file.type || file.type === "application/octet-stream")));
 
