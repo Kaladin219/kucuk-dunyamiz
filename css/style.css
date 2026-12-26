@@ -3461,3 +3461,21 @@ button {
 .folder-grid .folder-cover--notifications{background-position:33.333% 100%!important}
 .folder-grid .folder-cover--favorites{background-position:66.667% 100%!important}
 .folder-grid .folder-cover--special-days{background-position:100% 100%!important}
+
+/* Comments are always visible directly beneath each saved item */
+.comment-widget{display:block!important;justify-content:initial!important;width:100%;margin-top:16px;padding-top:13px;border-top:1px solid rgba(201,173,120,.24)}
+.comment-widget .comment-panel,
+.comment-widget .comment-panel:not([hidden]){
+  position:static!important;inset:auto!important;display:block!important;
+  width:100%!important;max-width:none!important;max-height:none!important;
+  overflow:visible!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;transform:none!important;backdrop-filter:none!important;
+  animation:none!important;
+}
+.comment-widget .comment-panel-heading{padding:0 0 9px;border:0;color:#e8d7b6}
+.comment-widget .comment-list{display:grid;gap:9px;min-height:0;max-height:none!important;overflow:visible!important;padding:0}
+.comment-widget .comment-entry{background:rgba(9,19,19,.34)}
+.comment-widget .comment-form{margin-top:11px}
+.comment-widget .comment-form textarea{min-width:0}
+.comment-widget .comment-toggle,.comment-widget .comment-close{display:none!important}
