@@ -3491,9 +3491,31 @@ button {
 .album-page-heading{text-align:center;color:#604322;font:italic 1.4rem Georgia,serif}.album-page-subtitle{text-align:center;margin-top:12px;color:#856b4b;font:italic .95rem Georgia,serif}.album-page-flower{position:absolute;top:15px;right:25px;color:#96734a;font-size:2rem}.album-luxe-pagination{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 auto 12px;color:#e8cf99;font:1rem Georgia,serif}.album-luxe-arrow{width:42px;height:42px;border:1px solid #c59a56;border-radius:50%;background:#10241b;color:#edcf91;font:2rem Georgia,serif;cursor:pointer}.album-luxe-arrow:disabled{opacity:.3}.album-luxe-empty{color:#735b3c;text-align:center;font:italic 1.2rem Georgia,serif}
 @media(max-width:760px){.album-luxe-library{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.album-luxe-cover{padding:9px;gap:9px}.album-luxe-cover-frame{min-height:245px;padding:15px 9px;gap:10px}.album-luxe-photo{width:105px;height:88px}.album-luxe-meta small{font-size:.72rem}.album-luxe-book{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr);min-height:0;padding:8px}.album-luxe-page{padding:12px 8px}.album-luxe-book .album-print{display:flex!important;flex-direction:column;gap:8px;min-height:0}.album-luxe-book .album-photo-open img{height:clamp(190px,42vw,310px)}.album-luxe-book .comment-widget{padding:8px 0 0;border-left:0;border-top:1px solid #9b795044}.album-luxe-book .comment-widget .comment-entry{padding:8px;font-size:.8rem}.album-luxe-book .comment-widget .comment-entry p{font-size:.8rem}}@media(max-width:430px){.album-luxe-library{grid-template-columns:1fr}.album-luxe-book{grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr);padding:6px}.album-luxe-page{padding:10px 6px}.album-luxe-book .album-photo-open img{height:180px}}
 
-/* Spread layout: the photo and comments occupy opposite book pages */
-.album-luxe-book{display:block!important}
-.album-luxe-book .album-luxe-page-left{display:block;min-height:570px;padding:clamp(20px,3vw,42px)}
-.album-luxe-book .album-luxe-gutter,.album-luxe-book .album-luxe-page-right{display:none!important}
-.album-luxe-book .album-print{width:100%;max-width:none}
-@media(max-width:760px){.album-luxe-book .album-luxe-page-left{min-height:0;padding:14px 10px}}
+/* Real two-page heirloom book: photograph left, live comments right */
+.album-luxe-book{display:grid!important;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)!important;align-items:stretch;overflow:hidden}
+.album-luxe-book .album-luxe-page-left{display:block;min-width:0;min-height:590px;padding:clamp(20px,3vw,42px)}
+.album-luxe-book .album-luxe-page-right{display:block!important;min-width:0;min-height:590px;padding:clamp(24px,3vw,42px)}
+.album-luxe-book .album-luxe-gutter{display:block!important;min-height:100%;background:linear-gradient(90deg,#2c1e16,#b18a51 35%,#4a3524 65%,#211a13);box-shadow:0 0 18px #24170e}
+.album-luxe-book .album-print{display:flex!important;flex-direction:column;align-items:stretch;width:100%;max-width:none;min-height:0}
+.album-luxe-book .album-print .album-photo-open{width:100%}
+.album-luxe-book .album-print .album-photo-open img{height:clamp(280px,35vw,470px);object-fit:contain;background:#18251e}
+.album-luxe-book .album-print .album-print-caption{margin-top:16px}
+.album-luxe-book .album-luxe-page-right .comment-widget{display:block!important;width:100%;margin:12px 0 0;padding:0;border:0}
+.album-luxe-book .album-luxe-page-right .comment-widget .comment-panel{display:block!important;position:static!important;width:100%!important;max-height:none!important;overflow:visible!important}
+.album-luxe-book .album-luxe-page-right .comment-widget .comment-list{max-height:none!important;overflow:visible!important}
+.album-luxe-book .album-luxe-page-right .comment-widget .comment-entry{margin-bottom:10px}
+.album-luxe-book.album-luxe-ready{animation:albumBookSettle .55s ease both}
+@keyframes albumBookSettle{from{opacity:0;transform:perspective(1400px) rotateY(-5deg) translateY(10px)}to{opacity:1;transform:perspective(1400px) rotateY(0) translateY(0)}}
+@media(max-width:760px){
+ .album-luxe-book{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr)!important;padding:8px}
+ .album-luxe-book .album-luxe-page-left,.album-luxe-book .album-luxe-page-right{min-height:0;padding:14px 10px}
+ .album-luxe-book .album-print .album-photo-open img{height:clamp(190px,42vw,310px)}
+ .album-luxe-book .album-luxe-page-right .comment-widget .comment-entry{padding:8px;font-size:.8rem}
+ .album-luxe-book .album-luxe-page-right .comment-widget .comment-entry p{font-size:.8rem}
+ .album-luxe-book .album-luxe-page-right .comment-widget .comment-form textarea{font-size:.8rem}
+}
+@media(max-width:430px){
+ .album-luxe-book{grid-template-columns:minmax(0,1fr) 5px minmax(0,1fr)!important;padding:5px}
+ .album-luxe-book .album-luxe-page-left,.album-luxe-book .album-luxe-page-right{padding:9px 6px}
+ .album-luxe-book .album-print .album-photo-open img{height:180px}
+}
