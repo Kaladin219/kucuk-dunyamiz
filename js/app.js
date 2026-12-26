@@ -1784,27 +1784,27 @@ photoForm.addEventListener("submit", async event => {
     return;
   }
 
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "video/mp4",
-    "video/webm"
-  ];
+  const extension = file.name.split(".").pop().toLowerCase();
+  const videoExtensions = ["mp4", "webm", "mov", "m4v"];
+  const imageExtensions = ["jpg", "jpeg", "png", "webp"];
+  const isVideo = file.type.startsWith("video/") || videoExtensions.includes(extension);
+  const allowedImage = ["image/jpeg", "image/png", "image/webp"].includes(file.type) && imageExtensions.includes(extension);
+  const allowedVideoMime = ["video/mp4", "video/webm", "video/quicktime", "video/x-m4v"].includes(file.type);
+  const allowedVideo = isVideo && (allowedVideoMime || (videoExtensions.includes(extension) && (!file.type || file.type === "application/octet-stream")));
 
-  if (!allowedTypes.includes(file.type)) {
+  if (!(allowedImage || allowedVideo)) {
     setFormMessage(
       "photoMessage",
-      "JPG, PNG, WEBP, MP4 veya WEBM dosyası seçebilirsin."
+      "JPG, PNG, WEBP fotoğrafları veya MP4, WEBM, MOV, M4V videoları seçebilirsin."
     );
     return;
   }
 
-  const maxSize = file.type.startsWith("video/") ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
+  const maxSize = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
   if (file.size > maxSize) {
     setFormMessage(
       "photoMessage",
-      file.type.startsWith("video/") ? "Video en fazla 50 MB olabilir." : "Fotoğraf en fazla 10 MB olabilir."
+      isVideo ? "Video en fazla 50 MB olabilir." : "Fotoğraf en fazla 10 MB olabilir."
     );
     return;
   }
@@ -1815,20 +1815,13 @@ photoForm.addEventListener("submit", async event => {
 
   submitButton.disabled = true;
 
-  setFormMessage("photoMessage", file.type.startsWith("video/") ? "Video arşive yükleniyor..." : "Fotoğraf albüme yükleniyor...");
+  setFormMessage("photoMessage", isVideo ? "Video arşive yükleniyor..." : "Fotoğraf albüme yükleniyor...");
 
-  const extension = file.name.split(".").pop().toLowerCase();
-
-  const safeExtension = [
-    "jpg",
-    "jpeg",
-    "png",
-    "webp",
-    "mp4",
-    "webm"
-  ].includes(extension)
-    ? extension
-    : "jpg";
+  const safeExtension = [...imageExtensions, ...videoExtensions].includes(extension) ? extension : "jpg";
+  const contentType = file.type || ({
+    jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
+    mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", m4v: "video/x-m4v"
+  })[safeExtension];
 
   const filePath =
     `${currentUser.id}/media/${crypto.randomUUID()}.${safeExtension}`;
@@ -1839,7 +1832,7 @@ photoForm.addEventListener("submit", async event => {
       .upload(filePath, file, {
         cacheControl: "3600",
         upsert: false,
-        contentType: file.type
+        contentType
       });
 
   if (uploadError) {
@@ -1858,8 +1851,8 @@ photoForm.addEventListener("submit", async event => {
       .insert({
         created_by: currentUser.id,
         partner_id: currentProfile?.partner_id || null,
-        media_type: file.type.startsWith("video/") ? "video" : "image",
-        album_id: file.type.startsWith("video/") ? null : (document.getElementById("photoAlbum")?.value || null),
+        media_type: isVideo ? "video" : "image",
+        album_id: isVideo ? null : (document.getElementById("photoAlbum")?.value || null),
         storage_path: filePath,
         caption: captionInput.value.trim(),
         media_date: document.getElementById("photoDate").value || getLocalDate()
