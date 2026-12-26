@@ -1303,7 +1303,7 @@ function renderPhotoAlbum(albumId, page = 0) {
   const album = photoAlbums.find(item => item.id === albumId);
   const title = album?.title || "İlk anılarımız";
   const items = renderedMedia.filter(item => item.media_type !== "video" && (albumId === "__loose" ? !item.album_id : item.album_id === albumId));
-  const pageSize = 6;
+  const pageSize = 1;
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
   const pageNumber = Math.min(Math.max(0, page), totalPages - 1);
   const visibleItems = items.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize);
@@ -1316,10 +1316,9 @@ function renderPhotoAlbum(albumId, page = 0) {
       '<div class="content-actions">' + favoriteButton(item.type === "legacy" ? "photo" : "media", item.id) +
       (item.created_by === currentUser?.id ? '<button type="button" data-delete-table="' + (item.type === "legacy" ? "photos" : "couple_media") + '" data-delete-type="' + (item.type === "legacy" ? "photo" : "media") + '" data-delete-id="' + escapeHtml(item.id) + '" data-delete-path="' + escapeHtml(item.storage_path) + '" data-delete-bucket="' + (item.type === "legacy" ? PHOTO_BUCKET : "couple-media") + '">Sil</button>' : '') + '</div></article>';
   });
-  const leftPage = html.slice(0, 3).join("");
-  const rightPage = html.slice(3).join("");
+  const singlePage = html.join("");
   photosList.innerHTML = '<div class="album-open-toolbar"><button type="button" class="soft-button" id="albumBackButton">← Albümlere dön</button><div><span class="eyebrow">BİZİM FOTOĞRAF KİTABIMIZ</span><h3>' + escapeHtml(title) + '</h3></div><span>' + items.length + ' kare</span></div>' +
-    (html.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div><div class="open-photo-album"><div class="album-book-page album-book-page-left">' + leftPage + '</div><div class="album-book-spine" aria-hidden="true"></div><div class="album-book-page album-book-page-right">' + rightPage + '</div></div>' : '<div class="open-photo-album album-book-empty"><div class="album-book-page album-book-page-left"><p>İlk fotoğrafımızı buraya koyalım ♡</p></div><div class="album-book-spine" aria-hidden="true"></div><div class="album-book-page album-book-page-right"><p>Bu albüme fotoğraf ekleyerek sayfaları doldur</p></div></div>');
+    (html.length ? '<div class="album-page-nav"><button type="button" class="soft-button" data-album-page="' + (pageNumber - 1) + '"' + (pageNumber === 0 ? ' disabled' : '') + '>← Önceki sayfa</button><span>Sayfa ' + (pageNumber + 1) + ' / ' + totalPages + '</span><button type="button" class="soft-button" data-album-page="' + (pageNumber + 1) + '"' + (pageNumber >= totalPages - 1 ? ' disabled' : '') + '>Sonraki sayfa →</button></div><div class="open-photo-album"><div class="album-book-page album-book-page-left">' + leftPage + '</div><div class="album-book-spine" aria-hidden="true"></div><div class="album-book-page album-book-page-right">' + rightPage + '</div></div>' : '<div class="open-photo-album single-photo-page album-book-empty"><div class="album-book-page album-book-page-single"><p>İlk fotoğrafımızı buraya koyalım ♡<br>Bu albüme fotoğraf ekleyerek sayfaları doldur.</p></div></div>');
   document.getElementById("albumBackButton").addEventListener("click", () => renderPhotoAlbumLibrary());
   photosList.querySelectorAll("[data-album-page]").forEach(button => button.addEventListener("click", () => renderPhotoAlbum(activeAlbumId, Number(button.dataset.albumPage))));
   bindFavoriteButtons(photosList); bindDeleteButtons(photosList);
