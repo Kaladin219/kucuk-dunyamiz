@@ -3427,3 +3427,20 @@ button {
 .album-reorder-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:1rem Georgia,serif}
 .album-reorder-grip{text-align:center;color:#795d3b;font-size:.82rem}
 @media(max-width:520px){.album-reorder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.album-reorder-item{padding:7px}.album-reorder-item img{height:130px}}
+
+
+/* Definitive folder-cover restore: use the original 3x3 PNG sprite */
+.folder-grid .folder-cover{
+  background-image:url("../img/folder-covers.png")!important;
+  background-size:300% 300%!important;
+  background-repeat:no-repeat!important;
+  background-color:#10271b;
+}
+.folder-grid .folder-cover--letters{background-position:0% 0%!important}
+.folder-grid .folder-cover--memories{background-position:50% 0%!important}
+.folder-grid .folder-cover--photos{background-position:100% 0%!important}
+.folder-grid .folder-cover--music{background-position:0% 50%!important}
+.folder-grid .folder-cover--notifications{background-position:50% 50%!important}
+.folder-grid .folder-cover--favorites{background-position:100% 50%!important}
+.folder-grid .folder-cover--special-days{background-position:0% 100%!important}
+.folder-grid .folder-cover--videos{background-position:50% 100%!important}
